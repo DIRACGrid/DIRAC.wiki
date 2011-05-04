@@ -2,4 +2,4 @@
 DIRAC Project
 ===========================
 
-`DIRAC Tutorials [[DiracTutorials]]`_
+`DIRAC Tutorials [[DiracTutorials]]`
