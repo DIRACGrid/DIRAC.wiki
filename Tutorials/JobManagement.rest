@@ -1,6 +1,6 @@
-==============================
-3. JDLs
-==============================
+====================================
+3. JDLs and Job Management Basic
+====================================
  
 JDL stands for Job Description Language and it is the standard way of job description in the gLite environment.
 DIRAC does not use the JDL objects internally but allows the job description using the JDL syntax. An important

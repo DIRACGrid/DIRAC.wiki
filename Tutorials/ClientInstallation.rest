@@ -1,5 +1,5 @@
 ==================================
-1. Installing DIRAC client 
+1. Client Instalation
 ==================================
 
 The DIRAC client installation procedure consists of several steps. This example is destinated for tutorials. 
