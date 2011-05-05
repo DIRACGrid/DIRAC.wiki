@@ -19,3 +19,4 @@ Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot 
 Interesting Links:
 
 `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
+`DIRAC Shared Development Installation <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Shared-Development>`_.
