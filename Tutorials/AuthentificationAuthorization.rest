@@ -1,5 +1,5 @@
 ========================================
-2. Managing user credentials 
+2. Managing user credentials
 ========================================
 
 This section assumes that the DIRAC client is already installed and configured.
