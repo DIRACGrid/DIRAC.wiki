@@ -4,5 +4,4 @@ DIRAC Project
 
 `DIRAC Tutorials [[DiracTutorials]]`
 
-test 111
-vanessa
+
