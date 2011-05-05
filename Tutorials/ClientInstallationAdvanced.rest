@@ -1,0 +1,14 @@
+=================================
+Client Installation Advanced
+=================================
+
+
+Compiling DIRAC in your own platform
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+In case your platform is not available between the pre-compiled you are able to compile DIRAC for your own distribution if you have python installed. To do this use dirac_install command with the option -b::
+
+       $ ./dirac-install -b
+
+After you can configure as usual.
+
