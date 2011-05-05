@@ -18,4 +18,4 @@ Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot 
 
 Interesting Links:
 
-`DIRAC Tutorials [[DiracTutorials]]`
+`[[DiracTutorials]]`
