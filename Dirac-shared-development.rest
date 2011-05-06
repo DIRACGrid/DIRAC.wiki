@@ -7,7 +7,7 @@ This document describes how several developers can share a common DIRAC installa
 1. Standard Installation
 ----------------------------
 
-Using a **shared** account (i.e., dirac) follow the procedure described on the DIRAC documentation to do an installation of a new DIRAC setup (in the following steps it is assumed to be installed in /opt/dirac). It should include all the necessary services, agents and databases that are necessary for the functionalities that you want to develop. This is the reference installation **shared** by all developers.
+Using a **shared** account (i.e., dirac) follow the procedure described on the DIRAC documentation to do an installation of a new DIRAC setup (in the following steps it is assumed to be installed in /opt/dirac). It should include all the necessary services, agents and databases that are necessary for the functionalities that developers require. This is the reference installation **shared** by all developers.
 
 2. Fixes to the Standard Installation
 ----------------------------------------
@@ -43,7 +43,7 @@ Then, access to the **runit** directory has to be given to the **dirac** user. I
 5.- Starting the new Component
 -------------------------------
 
-The last step is to stop the **shared** component and replace it with the developer's own **private* component. As **dirac** go to /opt/dirac/startup, remove the link of the component to the *runit* directory and make a new link to the developer's *runit*::
+The last step is to stop the **shared** component and replace it with the developer's own **private** component. As **dirac** go to /opt/dirac/startup, remove the link of the component to the *runit* directory and make a new link to the developer's *runit*::
 
  /opt/dirac/startup > rm Configuration_Server
  /opt/dirac/startup > ln -s /opt/[username]/runit/Configuration/Server Configuration_Server
