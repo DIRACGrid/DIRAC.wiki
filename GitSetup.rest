@@ -172,32 +172,7 @@ That's it! You have a nice development installation set up :)
 Setting up a working set for the DIRAC workspace
 --------------------------------------------------
 
-Eclipse can manage several projects and developers may need have more than one development installation. It is useful to set up a view per installation. To define different views for each installation we will use Eclipse's *working sets*. A *working set* is nothing more than a group of projects. By defining a *working set* Eclipse can hide the rest of the projects so only the projects in the current *working set* are shown. To define a *working set*:
-
- 1. Click on the small arrow on the package explorer and then on *Select working set...*
- 
- .. image:: images/workingsets-01.png
-  :align: center
-  
- 2. Click on *New...* and then selecte *Resource* and then click *Next>*
- 
- .. image:: images/workingsets-02.png
-  :align: center
-  
- 3. Give it a meaningful name and select all the projects you want to include in the *working set* and click *Finish*
- 
- .. image:: images/workingsets-03.png
-  :align: center
-  
- 4. Now the new working set will appear. If you want to activate it just select it and click *OK*
- 
- .. image:: images/workingsets-04.png
-  :align: center
- 
-Now, to change the active working set or to disable them:
-
- 1. Click again on the small arrow on the package explorer and then on *Select working set...* as before
- 2. Select the working set you want to activate or select *No working sets* to deactivate them
+Please check out `this page <http://diracgrid.org/files/docs/DeveloperGuide/DevelopmentEnvironment/index.html#setting-up-a-working-set-for-the-dirac-workspace>`_
  
  
  
