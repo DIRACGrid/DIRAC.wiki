@@ -18,7 +18,7 @@ Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot 
 
 Interesting Links:
 
-`How to set up a Dev environment with Git <<https://github.com/DIRACGrid/DIRAC/wiki/GitSetup>`_
+`How to set up a Dev environment with Git <https://github.com/DIRACGrid/DIRAC/wiki/GitSetup>`_
 
 `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
 
