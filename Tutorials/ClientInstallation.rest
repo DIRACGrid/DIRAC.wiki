@@ -8,9 +8,9 @@ For more information about various options of installing DIRAC Client see the `G
 1.1 Install script
 ---------------------
 
-Download the *dirac-install* script from `here <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/dirac-install>`_::
+Download the *dirac-install* script from `here <https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py>`_::
 
-  wget -np http://cern.ch/lhcbproject/dist/Dirac_project/dirac-install
+  wget -np https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py --no-check-certificate
   chmod +x dirac-install
 
 
