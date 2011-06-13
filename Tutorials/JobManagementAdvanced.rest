@@ -8,7 +8,7 @@
 A parametric job allows to submit a set of jobs in one submission command by specifying parameters for each job.
 
 
-To define this parameter the attribute ÒParametersÓ must be defined in the JDL, the values that it can take are:
+To define this parameter the attribute ï¿½Parametersï¿½ must be defined in the JDL, the values that it can take are:
   - A list (strings or numbers).
   - Or, an integer, in this case the attributes ParameterStart and ParameterStep must be defined as integers 
     to create the list of job parameters. 
@@ -34,7 +34,7 @@ contain "%s" placeholder. For each generated job this placeholder will be replac
 In the next example, the JDL attribute values are used to create a list of 20 integers starting from 1 (ParameterStart) with a step 2 (ParameterStep):::
 
    Executable = "testParametricJob.sh";
-   JobName = ÓParametric_%s";
+   JobName = "Parametric_%s";
    Arguments = "%s";  
    Parameters = 20;
    ParameterStart = 1;
