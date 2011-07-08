@@ -177,19 +177,20 @@ or applications to manage user jobs and data.
 
   Test-API.py::
 
-        from DIRAC.Interfaces.API.Dirac import Dirac
-        from DIRAC.Interfaces.API.Job import Job
+		from DIRAC.Interfaces.API.Dirac import Dirac
+		from DIRAC.Interfaces.API.Job import Job
+		
+		j = Job()
+		j.setCPUTime(500)
+		j.setExecutable('echo',arguments='hello')
+		j.setExecutable('ls',arguments='-l')
+		j.setExecutable('echo', arguments='hello again')
+		j.setName('API')
+		
+		dirac = Dirac()
+		result = dirac.submit(j)
+		print 'Submission Result: ',result
 
-        j = Job()
-        j.setCPUTime(500)
-        j.setExecutable('/bin/echo hello')
-        j.setExecutable('/bin/ls',arguments='-l')
-        j.setExecutable('/bin/echo hello again')
-        j.setName('API')
-
-        dirac = Dirac()
-        result = dirac.submit(j)
-        print 'Submission Result: ',result
 
 - Send the Job using the script::
 
