@@ -257,7 +257,7 @@ Let's perform this exercise in the python shell.
         >>> from DIRAC.Interfaces.API.Dirac import Dirac
         >>> from DIRAC.Interfaces.API.Job import Job
         >>> j = Job()
-        >>> j.setExecutable('/bin/echo hello')
+        >>> j.setExecutable('echo hello')
         {'OK': True, 'Value': ''}
         >>> Dirac().submit(j,mode='local')
         2010-10-22 14:41:51 UTC /DiracAPI  INFO: <=====DIRAC v5r10-pre2=====>
@@ -282,7 +282,7 @@ Let's perform this exercise in the python shell.
         bash-3.2$ ls
         Local_zbDHRe_JobDir  Script1_CodeOutput.log  std.err  std.out
         bash-3.2$ more Script1_CodeOutput.log 
-        <<<<<<<<<< /bin/echo hello Standard Output >>>>>>>>>>
+        <<<<<<<<<< echo hello Standard Output >>>>>>>>>>
 
         hello
 
@@ -297,9 +297,9 @@ Let's perform this exercise in the python shell.
 
         j = Job()
         j.setCPUTime(500)
-        j.setExecutable('/bin/echo hello')
-        j.setExecutable('/bin/hostname')
-        j.setExecutable('/bin/echo hello again')
+        j.setExecutable('echo hello')
+        j.setExecutable('hostname')
+        j.setExecutable('echo hello again')
         for i in range(20):
           j.setName('API_%d' % i)
           dirac = Dirac()
