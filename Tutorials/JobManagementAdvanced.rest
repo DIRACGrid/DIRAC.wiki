@@ -257,7 +257,7 @@ Let's perform this exercise in the python shell.
         >>> from DIRAC.Interfaces.API.Dirac import Dirac
         >>> from DIRAC.Interfaces.API.Job import Job
         >>> j = Job()
-        >>> j.setExecutable('echo hello')
+        >>> j.setExecutable('echo', arguments='hello')
         {'OK': True, 'Value': ''}
         >>> Dirac().submit(j,mode='local')
         2010-10-22 14:41:51 UTC /DiracAPI  INFO: <=====DIRAC v5r10-pre2=====>
@@ -297,10 +297,8 @@ Let's perform this exercise in the python shell.
 
         j = Job()
         j.setCPUTime(500)
-        j.setExecutable('echo hello')
-        j.setExecutable('hostname')
-        j.setExecutable('echo hello again')
-        for i in range(20):
+        j.setExecutable('echo',arguments='hello')
+        for i in range(5):
           j.setName('API_%d' % i)
           dirac = Dirac()
           jobID = dirac.submit(j)
@@ -331,7 +329,7 @@ Let's perform this exercise in the python shell.
           j.setBannedSites(['LCG.ABCD.fr','LCG.EFGH.fr'])
           j.setLogLevel('DEBUG') 
           j.setExecutionEnv({'MYVARIABLE':'TEST'})
-          j.setExecutable('echo $MYVARIABLE')
+          j.setExecutable('echo',arguments='$MYVARIABLE')
           print j._toJDL()
 
 - Run the API::
@@ -372,11 +370,7 @@ Let's perform this exercise in the python shell.
                       "LFN:/vo.formation.idgrilles.fr/user/v/vhamar/test2.txt"
                   };
               JobType = "User";
-              OutputData = 
-                  {
-                      "/vo.formation.idgrilles.fr/user/v/vhamar/output1.data",
-                      "/vo.formation.idgrilles.fr/user/v/vhamar/output2.data"
-                  }
+              
 
 
 
