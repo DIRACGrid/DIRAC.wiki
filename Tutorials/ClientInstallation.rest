@@ -35,7 +35,7 @@ Once the client software is installed, it should be configured in order to acces
 
   dirac-proxy-init
 
-You will be prompted for your password, a proxy will be created an you will get a message like:
+You will be prompted for your password, a proxy will be created an you will get a message like::
 
   Generating proxy... 
   Enter Certificate password:
