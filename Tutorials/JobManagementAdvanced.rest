@@ -8,7 +8,7 @@
 A parametric job allows to submit a set of jobs in one submission command by specifying parameters for each job.
 
 
-To define this parameter the attribute ÒParametersÓ must be defined in the JDL, the values that it can take are:
+To define this parameter the attribute ï¿½Parametersï¿½ must be defined in the JDL, the values that it can take are:
   - A list (strings or numbers).
   - Or, an integer, in this case the attributes ParameterStart and ParameterStep must be defined as integers 
     to create the list of job parameters. 
@@ -34,7 +34,7 @@ contain "%s" placeholder. For each generated job this placeholder will be replac
 In the next example, the JDL attribute values are used to create a list of 20 integers starting from 1 (ParameterStart) with a step 2 (ParameterStep):::
 
    Executable = "testParametricJob.sh";
-   JobName = ÓParametric_%s";
+   JobName = "Parametric_%s";
    Arguments = "%s";  
    Parameters = 20;
    ParameterStart = 1;
@@ -177,19 +177,20 @@ or applications to manage user jobs and data.
 
   Test-API.py::
 
-        from DIRAC.Interfaces.API.Dirac import Dirac
-        from DIRAC.Interfaces.API.Job import Job
+		from DIRAC.Interfaces.API.Dirac import Dirac
+		from DIRAC.Interfaces.API.Job import Job
+		
+		j = Job()
+		j.setCPUTime(500)
+		j.setExecutable('echo',arguments='hello')
+		j.setExecutable('ls',arguments='-l')
+		j.setExecutable('echo', arguments='hello again')
+		j.setName('API')
+		
+		dirac = Dirac()
+		result = dirac.submit(j)
+		print 'Submission Result: ',result
 
-        j = Job()
-        j.setCPUTime(500)
-        j.setExecutable('/bin/echo hello')
-        j.setExecutable('/bin/ls',arguments='-l')
-        j.setExecutable('/bin/echo hello again')
-        j.setName('API')
-
-        dirac = Dirac()
-        result = dirac.submit(j)
-        print 'Submission Result: ',result
 
 - Send the Job using the script::
 
@@ -256,7 +257,7 @@ Let's perform this exercise in the python shell.
         >>> from DIRAC.Interfaces.API.Dirac import Dirac
         >>> from DIRAC.Interfaces.API.Job import Job
         >>> j = Job()
-        >>> j.setExecutable('/bin/echo hello')
+        >>> j.setExecutable('echo', arguments='hello')
         {'OK': True, 'Value': ''}
         >>> Dirac().submit(j,mode='local')
         2010-10-22 14:41:51 UTC /DiracAPI  INFO: <=====DIRAC v5r10-pre2=====>
@@ -281,7 +282,7 @@ Let's perform this exercise in the python shell.
         bash-3.2$ ls
         Local_zbDHRe_JobDir  Script1_CodeOutput.log  std.err  std.out
         bash-3.2$ more Script1_CodeOutput.log 
-        <<<<<<<<<< /bin/echo hello Standard Output >>>>>>>>>>
+        <<<<<<<<<< echo hello Standard Output >>>>>>>>>>
 
         hello
 
@@ -296,10 +297,8 @@ Let's perform this exercise in the python shell.
 
         j = Job()
         j.setCPUTime(500)
-        j.setExecutable('/bin/echo hello')
-        j.setExecutable('/bin/hostname')
-        j.setExecutable('/bin/echo hello again')
-        for i in range(20):
+        j.setExecutable('echo',arguments='hello')
+        for i in range(5):
           j.setName('API_%d' % i)
           dirac = Dirac()
           jobID = dirac.submit(j)
@@ -330,7 +329,7 @@ Let's perform this exercise in the python shell.
           j.setBannedSites(['LCG.ABCD.fr','LCG.EFGH.fr'])
           j.setLogLevel('DEBUG') 
           j.setExecutionEnv({'MYVARIABLE':'TEST'})
-          j.setExecutable('echo $MYVARIABLE')
+          j.setExecutable('echo',arguments='$MYVARIABLE')
           print j._toJDL()
 
 - Run the API::
@@ -371,11 +370,7 @@ Let's perform this exercise in the python shell.
                       "LFN:/vo.formation.idgrilles.fr/user/v/vhamar/test2.txt"
                   };
               JobType = "User";
-              OutputData = 
-                  {
-                      "/vo.formation.idgrilles.fr/user/v/vhamar/output1.data",
-                      "/vo.formation.idgrilles.fr/user/v/vhamar/output2.data"
-                  }
+              
 
 
 
