@@ -1,0 +1,21 @@
+====================================
+Adding a Software Installation Module
+====================================
+
+Introduction
+------------------------------
+
+One of the nice features of doing Workload Management with Pilots is that there are a number of functionalities that are required for the execution of your
+payloads that can be taken care of by the pilot. One of them is the installation of required software packages and definition of the proper environment to make
+use of this software.
+
+DIRAC allows a user community to define specialized modules that take care of this functionality.  They can be used for:
+
+- Deploying software on some "shared" directory at the site
+- Discover already installed software
+- Deploy software in the working directory of the pilot
+- Prepare the environment for the execution of a given application using the installed software
+
+Advanced Tutorials
+-------------------------------
+

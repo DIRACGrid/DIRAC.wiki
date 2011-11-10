@@ -17,7 +17,7 @@ Those pages introduce the basic commands from client installation until file cat
 Advanced Tutorials
 -------------------------------
 
-Those pages introduce avanced commands
+Those pages introduce advanced commands
 
  6. `Client Installation Advanced <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallationAdvanced>`_.
  7. `Job Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/JobManagementAdvanced>`_.

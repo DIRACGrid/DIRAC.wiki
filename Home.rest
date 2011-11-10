@@ -21,3 +21,5 @@ Interesting Links:
 `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
 
 `DIRAC Shared Development Installation <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Shared-Development>`_.
+
+`Adding a Software Installation Module <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Software-Installation>`_
