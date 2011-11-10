@@ -1,5 +1,5 @@
 ====================================
-Adding a Software Installation Module
+Adding a Software Installation Module (work in progress)
 ====================================
 
 Introduction
@@ -12,10 +12,47 @@ use of this software.
 DIRAC allows a user community to define specialized modules that take care of this functionality.  They can be used for:
 
 - Deploying software on some "shared" directory at the site
-- Discover already installed software
-- Deploy software in the working directory of the pilot
-- Prepare the environment for the execution of a given application using the installed software
+- Discovering already installed software
+- Deploying software in the working directory of the pilot
+- Preparing the environment for the execution of a given application using the installed software
 
-Advanced Tutorials
+
+The SoftwareInstallation module
 -------------------------------
+
+It is the module that contains all the knowledge about the installation and usage of the software for the execution of payloads by the users of the user community using 
+a particular DIRAC extension. At the current moment it does not exist a general SoftwareInstallation module in DIRAC. Keeping all this knowledge in a single place will
+help to keep consistency among deployment, discovery and usage of the supported software.
+
+This module will be used by the JobAgent, after matching a new payload and before launching is execution, to check the availability of the software for the execution of the 
+payload. The description of the payload (the JDL) should include one option, *SoftwareDistModule*, that indicates the import path of the module to be installed. For instance::
+
+  SoftwareDistModule = "CTADIRAC.Core.Utilities.SoftwareInstallation";
+
+This module should include a python class definition with the same name that should accept as single argument a python dictionary::
+
+  import DIRAC
+  
+  class SoftwareInstallation:
+  
+    def __init__( self, argumentsDict ):
+      """ Standard constructor
+      """
+      self.job = {}
+      if argumentsDict.has_key( 'Job' ):
+        self.job = argumentsDict['Job']
+      self.ce = {}
+      if argumentsDict.has_key( 'CE' ):
+        self.ce = argumentsDict['CE']
+  
+    def execute( self ):
+      """
+        Check if requested packages are available
+        otherwise install them locally
+      """
+      pass
+ 
+And instance of this class will be instantiated by the JobAgent with a dictionary of dictionaries including the description of the matched Job in a *'Job'* dictionary and the description 
+of the executing resource in a *'CE'* dictionary. For other uses of this class, additional entries can be added to this dictionary.
+
 
