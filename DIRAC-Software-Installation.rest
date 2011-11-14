@@ -1,5 +1,5 @@
 ====================================
-Adding a Software Installation Module (work in progress)
+Adding a Software Installation Module
 ====================================
 
 Introduction
@@ -20,16 +20,16 @@ DIRAC allows a user community to define specialized modules that take care of th
 The SoftwareInstallation module
 -------------------------------
 
-It is the module that contains all the knowledge about the installation and usage of the software for the execution of payloads by the users of the user community using 
-a particular DIRAC extension. At the current moment it does not exist a general SoftwareInstallation module in DIRAC. Keeping all this knowledge in a single place will
-help to keep consistency among deployment, discovery and usage of the supported software.
+The SoftwareInstallation module contains all the knowledge about the installation and usage of the software for the execution of payloads for a community of users using 
+a particular DIRAC extension. At the current moment it does not exist a general SoftwareInstallation module in DIRAC. Keeping this knowledge in a single place 
+helps to keep consistency among deployment, discovery and usage of the supported software.
 
 This module will be used by the JobAgent, after matching a new payload and before launching is execution, to check the availability of the software for the execution of the 
-payload. The description of the payload (the JDL) should include one option, *SoftwareDistModule*, that indicates the import path of the module to be installed. For instance::
+payload. The description of the payload (the JDL) should include one option, **SoftwareDistModule**, that indicates the import path of the module to be installed. For instance::
 
   SoftwareDistModule = "CTADIRAC.Core.Utilities.SoftwareInstallation";
 
-This module should include a python class definition with the same name that should accept as single argument a python dictionary::
+This module should include a python class definition with the same name that should accept in its __init__ method a single python dictionary::
 
   import DIRAC
   
@@ -52,7 +52,22 @@ This module should include a python class definition with the same name that sho
       """
       pass
  
-And instance of this class will be instantiated by the JobAgent with a dictionary of dictionaries including the description of the matched Job in a *'Job'* dictionary and the description 
-of the executing resource in a *'CE'* dictionary. For other uses of this class, additional entries can be added to this dictionary.
+And instance of this class will be instantiated by the JobAgent with a dictionary of dictionaries including the description of the matched Job in a **'Job'** dictionary and the description 
+of the executing resource in a **'CE'** dictionary. For other uses of this class, additional items can be added to this dictionary.
+
+The __init__ method should:
+
+- extract from **'Job'** dictionary the requested software. For instance **SoftwarePackages**. The name is a convention within a given DIRAC extension.
+- extract from **'CE'** dictionary the Platform and the possible list of CompatiblePlatforms.
+- determine the different areas for software installation (for instance if there is some shared area defined by some environmental variable: VO_VO_CTA_IN2P3_FR_SW_DIR; or some DIRAC configuration option: /LocalSite/SharedArea ). 
 
 
+The execute method accepts no argument and should provide the following functionality:
+
+- check if there is any software required.
+- check if the required software is already available in the known software areas.
+- install in the local Area of the pilot the missing software.
+
+It should return DIRAC.S_OK() if all required software is found or could be installed, and otherwise DIRAC.S_ERROR( errorMessage ).
+
+Additional methods can be defined to allow payload modules to set the environment to use each particular software or for the software manager to do the installation in shared software areas.
