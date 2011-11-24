@@ -38,12 +38,8 @@ This module should include a python class definition with the same name that sho
     def __init__( self, argumentsDict ):
       """ Standard constructor
       """
-      self.job = {}
-      if argumentsDict.has_key( 'Job' ):
-        self.job = argumentsDict['Job']
-      self.ce = {}
-      if argumentsDict.has_key( 'CE' ):
-        self.ce = argumentsDict['CE']
+      self.job = argumentsDict.get( 'Job', {} )
+      self.ce = argumentsDict.get( 'CE', {} )
   
     def execute( self ):
       """
