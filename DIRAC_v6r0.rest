@@ -47,7 +47,7 @@ Other changes
 
 - The log level for Scripts is set to **NOTICE** and the timestamp printout is disabled in the new defaults. The command line option "-d" (that can be used several times) allows to increase the verbosity.
 
-- New **Helpers" to access /Registry and /Operations information. Direct access to those Configuration sections should be removed from the code.
+- New **Helpers** to access /Registry and /Operations information. Direct access to those Configuration sections should be removed from the code.
 
 - DIRAC File Catalog, allow up to 15 levels of directories. 
 
