@@ -1,5 +1,5 @@
 ===============
-DIRAC v6r0
+DIRAC v6r0 (work in Progress)
 ===============
 
 With version v6r0 DIRAC finalizes the migration from CERN SVN repository to GitHub git repository. With the excuse of this change, the distribution tools and the way different user communities control the DIRAC dependence of their extensions has been updated. At the same time, a number of new features have been added with respect to the previous production version (v5r13), mostly in the framework, and some precautions need to be taken into account when updating your installations.
