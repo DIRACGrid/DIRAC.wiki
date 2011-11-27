@@ -10,3 +10,11 @@ With version v6r0 DIRAC finalizes the migration from CERN SVN repository to GitH
 -------------
 What's new?
 -------------
+
+
+
+---------------
+How to update?
+---------------
+
+
