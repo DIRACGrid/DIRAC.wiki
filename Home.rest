@@ -18,7 +18,7 @@ Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot 
 
 Interesting Links:
 
-`DIRAC v6r0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC_v6r0>` _
+`DIRAC v6r0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC_v6r0>`_
 
 `How to set up a Dev environment with Git <https://github.com/DIRACGrid/DIRAC/wiki/GitSetup>`_
 
