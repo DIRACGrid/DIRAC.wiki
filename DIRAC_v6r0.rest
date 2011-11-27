@@ -11,6 +11,8 @@ With version v6r0 DIRAC finalizes the migration from CERN SVN repository to GitH
 What's new?
 -------------
 
+For a full list of the changes, look at the release notes. This is just a selection of highlights that should be taken into account when updating your DIRAC installation.
+
 - The DISET protocol for client-server communication has been updated to the new OpenSSL version () and new functionality has been added. The new DISET functionality will allow to produce a new type of DIRAC components, the **executors**. Some features of this new version are no longer backwards compatible. They are disable by default in v6r0 to make it compatible with v5r13. They will be enable in v6r1.
 
 - **dirac-proxy-init** is now the only tool to create proxies, adding VOMS extensions and delegating a long-living proxy to the ProxyManager to be used by DIRAC. Several Configuration options allow to define the default behavior in each installation. When certificate is close to expiration, notifications to affected users will be sent out.
@@ -19,14 +21,14 @@ What's new?
 
 
 
+---------------
+How to update?
+---------------
+
 --------------
 Other changes
 --------------
 
 - The log level for Scripts is set to **NOTICE** and the timestamp printout is disabled in the new defaults. The command line option "-d" (that can be used several times) allows to increase the verbosity.
-
----------------
-How to update?
----------------
 
 
