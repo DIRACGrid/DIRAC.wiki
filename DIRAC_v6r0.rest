@@ -17,7 +17,7 @@ For a full list of the changes, look at the release notes. This is just a select
 
 - **dirac-proxy-init** is now the only tool to create proxies, adding VOMS extensions and delegating a long-living proxy to the ProxyManager to be used by DIRAC. Several Configuration options allow to define the default behavior in each installation. When certificate is close to expiration, notifications to affected users will be sent out.
 
-- **dirac-distribution** has been greatly modified. Installation and Project defaults can be defined at external locations. In this way each community can have full control of the versions, extensions, repository and download servers used for their distributions.
+- **dirac-distribution** and **dirac-install** have been greatly modified. Installation and Project defaults can be defined at external locations. In this way each community can have full control of the versions, extensions, repository and download servers used for their distributions.
 
 
 
