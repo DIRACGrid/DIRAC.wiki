@@ -24,8 +24,7 @@ When updating from v5r13 to v6r0 there are few things that need to be taken into
 
 - Client update, retrieve new **dirac-install** script::
 
-   $ wget --no-check-certificate -O dirac-install 'https://github.com/DIRACGrid/DIRAC/raw/integration/Core/scripts/
-     dirac-install.py'
+   $ wget --no-check-certificate -O dirac-install 'https://github.com/DIRACGrid/DIRAC/raw/integration/Core/scripts/dirac-install.py'
    $ mv bashrc bashrc.bak
    $ python dirac-install -V "Name of your installation"
 
@@ -46,10 +45,10 @@ When updating from v5r13 to v6r0 there are few things that need to be taken into
 
    - SafeCertificateLifeTime (default = 2592000, 1 month): send mail to the user if the certificate will expire 
      in less than this time.
-   - AutoUploadProxy (default = False): Delegate a proxy to DIRAC ProxyManager as long as the certificate is valid 
-     when a proxy for that group is created.
+   - AutoUploadProxy (default = False): Delegate a proxy to DIRAC ProxyManager as long as the certificate is 
+     valid when a proxy for that group is created.
    - AutoUploadPilotProxy (default = False): Delegate a proxy for any Pilot group to which the user belong.
-   - AutoAddVOMS (default = False): Attempt to add VOMS extension to the proxy if the group has an associated one.
+   - AutoAddVOMS (default = False): Attempt to add VOMS extension to the proxy if the group has one.
 
 
 Other changes
