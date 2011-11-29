@@ -41,6 +41,13 @@ When updating from v5r13 to v6r0 there are few things that need to be taken into
 
 - FileCatalogDB, needs an schema update. Ask for support if you are using the DIRAC FC in v5r13.
 
+- Update the Configuration to take advantage of the new features of dirac-proxy-init, the following Options can be defined for any user group::
+
+   - SafeCertificateLifeTime (default = 2592000, 1 month): send mail to the user if the certificate will expire in less than this time.
+   - AutoUploadProxy (default = False): Delegate a proxy to DIRAC ProxyManager as long as the certificate is valid when a proxy for that group is created.
+   - AutoUploadPilotProxy (default = False): Delegate a proxy for any Pilot group to which the user belong.
+   - AutoAddVOMS (default = False): Attempt to add VOMS extension to the proxy if the group has an associated one.
+
 
 Other changes
 --------------
