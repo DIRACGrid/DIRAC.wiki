@@ -50,9 +50,14 @@ When updating from v5r13 to v6r0 there are few things that need to be taken into
    - AutoUploadPilotProxy (default = False): Delegate a proxy for any Pilot group to which the user belong.
    - AutoAddVOMS (default = False): Attempt to add VOMS extension to the proxy if the group has one.
 
+Extensions can make their own releases
+----------------------------------------
+
+Each DIRAC extension can make a release. To do so, follow the documentation at http://diracgrid.org/files/docs/DeveloperGuide/ReleaseProcedure/index.html
 
 Other changes
 --------------
+
 
 - The log level for Scripts is set to **NOTICE** and the timestamp printout is disabled in the new defaults. The command line option "-d" (that can be used several times) allows to increase the verbosity.
 
