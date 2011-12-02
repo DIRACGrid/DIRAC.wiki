@@ -1,7 +1,7 @@
 .._data-management-system
 
 ===================================
-Data Management System (Work in Progress)
+Data Management System
 =================================== 
 
 The DIRAC Data Management System (DMS), together with the DIRAC Storage Management System (SMS) provides the necessary functionality to execute and control all activities related with your data. the DMS provides from the basic functionality to upload a local file in a StorageElement (SE) and register the corresponding replica in the FileCatalog (FC) to massive data replications using FTS or retrievals of data archived on Tape for it later processing.
@@ -29,8 +29,6 @@ DIRAC provides an abstraction of a SE interface that allows to access different 
         SpaceToken = LHCb_USER
       }
     }
-  
-In order to configure and test support for FTS transfers in your DIRAC installation you should follow these steps:
 
 FTS transfers in DIRAC
 ----------------------
@@ -97,7 +95,8 @@ In order to configure and test support for FTS transfers in your DIRAC installat
 
       LocalInstallation
       {
-        DataBases = TransferDB
+        Systems = DataManagement, RequestManagement
+        DataBases = RequestDB
         Services = DataManagement/TransferDBMonitoring
         Agents = DataManagement/FTSSubmitAgent, DataManagement/FTSMonitorAgent
       }
@@ -121,7 +120,7 @@ In order to configure and test support for FTS transfers in your DIRAC installat
      exit(-1)
 
    channelID = res['Value']
-   print 'Created FTS Channel %s', % channelID
+   print 'Created FTS Channel %s' % channelID
 
 - At this point some transfer can be attempted between the configured SEs. For that purpose you can use the command line script:
 
@@ -141,6 +140,12 @@ In order to configure and test support for FTS transfers in your DIRAC installat
    -c:  --cert=           : Use server certificate to connect to Core Services 
    -d   --debug           : Set debug mode (-dd is extra debug) 
    -h   --help            : Shows this help 
+
+::
+
+  $ dirac-dms-fts-submit /lhcb/user/r/rgracian/fts_test CNAF-USER PIC-USER 
+  Submitted b3c7c25a-1d14-11e1-abe9-dc229ac9908c @ https://fts.pic.es:8443/glite-data-transfer-fts/services/FileTransfer
+  |====================================================================================================>| 100.0% Finished           
 
 Using this script, the request to the FTS server will be formulated following the information configured in DIRAC, and will be submitted form your client to the selected FTS server with your local credential. Make sure you are using a proxy that is authorized at your FTS server (usually only some specific users in the VO are allowed, contact the administrators of the site offering you this server in case of doubts).
 
