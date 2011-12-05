@@ -1,27 +1,25 @@
 ==============================
-DIRAC v6r0 (work in Progress)
+DIRAC v6r0 
 ==============================
 
-With version v6r0 DIRAC finalizes the migration from CERN SVN repository to GitHub git repository. With the excuse of this change, the distribution tools and the way different user communities control the DIRAC dependence of their extensions has been updated. At the same time, a number of new features have been added with respect to the previous production version (v5r13), mostly in the framework, and some precautions need to be taken into account when updating your installations.
-
-
-
+The DIRAC release v6r0 marks a significant step in the DIRAC software evolution. This concerns both the software itself and the new development model that we are adopting. 
+With version v6r0 DIRAC finalizes the migration from the CERN SVN code repository to the GitHub git repository. This changes considerably the way developers are working and new contributions are incorporated into the common code base. The distribution tools and the way different user communities control the DIRAC dependence of their extensions has been updated. At the same time, a number of new features have been added with respect to the previous production version (v5r13), mostly in the framework, and some precautions should be taken into account when updating your installations.
 
 What's new?
 -------------
 
-For a full list of the changes, look at the release notes. This is just a selection of highlights that should be taken into account when updating your DIRAC installation.
+For the full list of the changes, please, look at the release notes. This is just a selection of highlights that should be taken into account when updating your DIRAC installation.
 
-- The **DISET** protocol for client-server communication has been updated to the new OpenSSL version () and new functionality has been added. The new DISET functionality will allow to produce a new type of DIRAC components, the **executors**. Some features of this new version are no longer backwards compatible. They are disable by default in v6r0 to make it compatible with v5r13. They will be enable in v6r1.
+- The **DISET** protocol for client-server communication has been updated to the new OpenSSL version () and new functionality has been added. The new DISET functionality will allow to produce a new type of DIRAC components, the **executors**. Some features of this new version are no longer backwards compatible. They are disabled by default in v6r0 to make it compatible with v5r13. They will be enabled in the next releases.
 
-- **dirac-proxy-init** is now the only tool to create proxies, adding VOMS extensions and delegating a long-living proxy to the ProxyManager to be used by DIRAC. Several Configuration options allow to define the default behavior in each installation. When certificate is close to expiration, notifications to affected users will be sent out.
+- **dirac-proxy-init** is now the only universal tool to create proxies, adding VOMS extensions and delegating a long-living proxy to the ProxyManager to be used by DIRAC. Several Configuration options allow to define the default behavior in each installation. When a user certificate is close to expiration, notifications to affected users will be sent out.
 
-- **dirac-distribution** and **dirac-install** have been greatly modified. Installation and Project defaults can be defined at external locations. In this way each community can have full control of the versions, extensions, repository and download servers used for their distributions.
+- **dirac-distribution** and **dirac-install** have been greatly modified. The concept of Installation and Project is introduced. The former is describing the way how the DIRAC software should be installed for a given client. The latter is describing the composition and dependencies of the DIRAC software modules. The Installation and Project defaults can be defined at external locations. In this way each community can have full control of the versions, extensions, repository and download servers used for their distributions and installations.
 
 How to update?
 ---------------
 
-When updating from v5r13 to v6r0 there are few things that need to be taken into account. The most important one is that v5r13 dirac-install script is not able to install the new version. Thus a migration version, currently v5r14p1, needs to be used. The new version of OpenSSL requires a new environment variable to work properly. Thus, *bashrc* file needs to be updated. This file does not get overwritten when doing new installations, therefore you need to remove it before doing the installation of v6r0 (make a backup if you have some customizations in this this file).
+When updating from v5r13 to v6r0 few things are to be taken into account. The most important one is that v5r13 dirac-install script is not able to install the new version. Thus a migration version, currently v5r14p1, should be used as an intermediate step. The new version of OpenSSL requires a new environment variable to work properly. Thus, *bashrc* file needs to be updated. This file does not get overwritten when doing new installations, therefore you need to remove it before doing the installation of v6r0 (make a backup if you have some customizations in this this file).
 
 - Client update, retrieve new **dirac-install** script::
 
@@ -40,7 +38,14 @@ When updating from v5r13 to v6r0 there are few things that need to be taken into
    > update v6r0                 # or a version of your project based on this DIRAC version
    > restart * *                 # to get all components restarted
 
-- FileCatalogDB, needs an schema update. Ask for support if you are using the DIRAC FC in v5r13.
+Database changes
+----------------
+
+Few databases has schema changes:
+
+- FileCatalogDB: increased depth of directory hierarchy. Ask for support if you are using the DIRAC FC in v5r13.
+
+- UserProfileDB: added VOId column in the up_ProfilesData. In case you do not have user profiles yet, the best is to drop the table and restart the service.
 
 - Update the Configuration to take advantage of the new features of dirac-proxy-init, the following Options can be defined for any user group::
 
