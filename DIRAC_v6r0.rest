@@ -14,7 +14,7 @@ For the full list of the changes, please, look at the release notes. This is jus
 
 - **dirac-proxy-init** is now the only universal tool to create proxies, adding VOMS extensions and delegating a long-living proxy to the ProxyManager to be used by DIRAC. Several Configuration options allow to define the default behavior in each installation. When a user certificate is close to expiration, notifications to affected users will be sent out.
 
-- **dirac-distribution** and **dirac-install** have been greatly modified. The concept of Installation and Project is introduced. The former is describing the way how the DIRAC software should be installed for a given client. The latter is describing the composition and dependencies of the DIRAC software modules. The Installation and Project defaults can be defined at external locations. In this way each community can have full control of the versions, extensions, repository and download servers used for their distributions and installations.
+- **dirac-distribution** and **dirac-install** have been greatly modified. The concept of Installation and Project is introduced. The former is describing the way how the DIRAC software should be installed for a given client. The latter is describing the composition and dependencies of the DIRAC software modules. The Installation and Project defaults can be defined at external locations. In this way each community can have full control of the versions, extensions, repository and download servers used for their distributions and installations. DIRAC extensions cn have now independent release, see detailed instructions at http://diracgrid.org/files/docs/DeveloperGuide/ReleaseProcedure/index.html 
 
 How to update?
 ---------------
@@ -47,30 +47,15 @@ Few databases has schema changes:
 
 - UserProfileDB: added VOId column in the up_ProfilesData. In case you do not have user profiles yet, the best is to drop the table and restart the service.
 
-- Update the Configuration to take advantage of the new features of dirac-proxy-init, the following Options can be defined for any user group::
+- Update the Configuration to take advantage of the new features of dirac-proxy-init, the following Options can be defined for any user group:
 
-   - SafeCertificateLifeTime (default = 2592000, 1 month): send mail to the user if the certificate will expire 
-     in less than this time.
-   - AutoUploadProxy (default = False): Delegate a proxy to DIRAC ProxyManager as long as the certificate is 
+   - *SafeCertificateLifeTime* (default = 2592000, 1 month): send mail to the user if the certificate will expire in less than this time.
+   - *AutoUploadProxy* (default = False): Delegate a proxy to DIRAC ProxyManager as long as the certificate is 
      valid when a proxy for that group is created.
-   - AutoUploadPilotProxy (default = False): Delegate a proxy for any Pilot group to which the user belong.
-   - AutoAddVOMS (default = False): Attempt to add VOMS extension to the proxy if the group has one.
-
-Extensions can make their own releases
-----------------------------------------
-
-Each DIRAC extension can make a release. To do so, follow the documentation at http://diracgrid.org/files/docs/DeveloperGuide/ReleaseProcedure/index.html
+   - *AutoUploadPilotProxy* (default = False): Delegate a proxy for any Pilot group to which the user belong.
+   - *AutoAddVOMS* (default = False): Attempt to add VOMS extension to the proxy if the group has one.
 
 Other changes
 --------------
 
-
-- The log level for Scripts is set to **NOTICE** and the timestamp printout is disabled in the new defaults. The command line option "-d" (that can be used several times) allows to increase the verbosity.
-
-- New **Helpers** to access /Registry and /Operations information. Direct access to those Configuration sections should be removed from the code.
-
-- DIRAC File Catalog, allow up to 15 levels of directories. 
-
-- The logic of the Stager has been extensively reviewed and updated. 
-
-- Allow Modules (in the Workflow mechanism) to define Input and Output parameters.
+There are many other important improvements and bug fixes. For the detailed list please see the release notes at http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasenotes.DIRAC.v6r0.html
