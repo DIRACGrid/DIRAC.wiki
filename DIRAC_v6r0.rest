@@ -47,7 +47,10 @@ Few databases has schema changes:
 
 - UserProfileDB: added VOId column in the up_ProfilesData. If no user profiles yet, the best is to drop the table and restart the service.
 
-- Update the Configuration to take advantage of the new features of dirac-proxy-init, the following Options can be defined for any user group:
+Configuration changes
+---------------------
+
+- Update the Configuration to take advantage of the new features of *dirac-proxy-init*, the following Options can be defined for any user group:
 
    - *SafeCertificateLifeTime* (default = 2592000, 1 month): send mail to the user if the certificate will expire in less than this time.
    - *AutoUploadProxy* (default = False): Delegate a proxy to DIRAC ProxyManager as long as the certificate is 
