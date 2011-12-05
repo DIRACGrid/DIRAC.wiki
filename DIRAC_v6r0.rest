@@ -45,7 +45,7 @@ Few databases has schema changes:
 
 - FileCatalogDB: increased depth of directory hierarchy. Ask for support if you are using the DIRAC FC in v5r13.
 
-- UserProfileDB: added VOId column in the up_ProfilesData. In case you do not have user profiles yet, the best is to drop the table and restart the service.
+- UserProfileDB: added VOId column in the up_ProfilesData. If no user profiles yet, the best is to drop the table and restart the service.
 
 - Update the Configuration to take advantage of the new features of dirac-proxy-init, the following Options can be defined for any user group:
 
