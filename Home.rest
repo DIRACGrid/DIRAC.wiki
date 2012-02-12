@@ -33,7 +33,7 @@ Developer information:
 
 RFC:
 ----
-   `DIRAC Requests For Comments <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-RFC>`_
+   `DIRAC Requests For Comments <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Requests-For-Comments-%28RFC%29>`_
 
 Tutorials:
 ----------
