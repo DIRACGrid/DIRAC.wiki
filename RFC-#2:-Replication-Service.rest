@@ -1,5 +1,5 @@
 Authors: R.Graciani, A.Tsaregorodtsev
 
-Created" 12.02.2012
+Created: 12.02.2012
 
 Replication Service is a set of functionalities to deal with data movement operations integrated with a common user friendly interface
