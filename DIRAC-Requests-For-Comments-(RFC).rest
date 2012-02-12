@@ -4,3 +4,5 @@ The current RFCs:
 -------------------
 
 RFC #1: `System wide message about DIRAC outage <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%231---System-wide-message-about-DIRAC-outage>`_
+
+RFC #2: `Replication Service <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%232:-Replication-Service>`_
