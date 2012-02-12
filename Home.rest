@@ -16,16 +16,23 @@ available in computing grids. In particular, it helps the management of the user
 Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot Jobs is described 
 `here <https://twiki.cern.ch/twiki/pub/LHCb/DiracProjectPage/DIRAC_Pilots_Note.pdf>`_. 
 
-Interesting Links:
+Release information:
+--------------------
 
 `DIRAC v6r0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC_v6r0>`_
 
-`How to set up a Dev environment with Git <https://github.com/DIRACGrid/DIRAC/wiki/GitSetup>`_
+Developer information:
+----------------------
+   `How to set up a Dev environment with Git <https://github.com/DIRACGrid/DIRAC/wiki/GitSetup>`_
 
-`DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
+   `DIRAC Shared Development Installation <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Shared-Development>`_.
 
-`DIRAC Shared Development Installation <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Shared-Development>`_.
+   `Adding a Software Installation Module <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Software-Installation>`_
 
-`Adding a Software Installation Module <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Software-Installation>`_
+Tutorials:
+----------
+   `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
 
-`DIRAC RFC <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-RFC>`_
+RFC:
+----
+   `DIRAC RFC <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-RFC>`_
