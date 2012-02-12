@@ -1,0 +1,1 @@
+Replication Service is a set of functionalities to deal with data movement operations integrated with a common user friendly interface
