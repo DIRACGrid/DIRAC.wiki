@@ -1,0 +1,1 @@
+So far a user don't have a nice mechanism to get that a job has failed because of wrong path to an executable. Certainly this error could be spotted via PilotMonitoring but this solution is not user friendly, especially for beginners. So the better way to expose this problem is to display a meaningful message as the minor status.
