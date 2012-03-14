@@ -8,3 +8,5 @@ RFC #1: `System wide message about DIRAC outage <https://github.com/DIRACGrid/DI
 RFC #2: `Replication Service <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%232:-Replication-Service>`_
 
 RFC #3: `Proxy creation and upload via a browser <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%233:-Proxy-creation-and-upload-via-a-browser>`_
+
+RFC #4: `"Path to executable not found" as the minor status <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%234:-%22Path-to-executable-not-found%22-as-the-minor-status>`_
