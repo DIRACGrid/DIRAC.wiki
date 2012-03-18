@@ -23,6 +23,8 @@ Release information:
  
    `DIRAC v6r0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC_v6r0>`_
 
+   `DIRAC v6r2: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC_v6r2>`_
+
 Developer information:
 ----------------------
    `How to set up a Dev environment with Git <https://github.com/DIRACGrid/DIRAC/wiki/GitSetup>`_
