@@ -34,7 +34,7 @@ with multiple input data.
 Remarks for the update
 -----------------------
 
-  For those using the DIRAC File Catalog note that the searchable File Metadata requires
+For those using the DIRAC File Catalog note that the searchable File Metadata requires
 a new table in the FileCatalogDB - FC_FileMetaFields. This should be done for the moment
 by hand. In the next release new tables will be added automatically if needed.
 
