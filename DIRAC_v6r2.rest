@@ -38,3 +38,4 @@ For those using the DIRAC File Catalog note that the searchable File Metadata re
 a new table in the FileCatalogDB - FC_FileMetaFields. This should be done for the moment
 by hand. In the next release new tables will be added automatically if needed.
 
+Due to introduction of the Operations configuration helper some options that were previously defined in the Resources site definitions are moved to the /Operations section. In particular the JobLimits definition.
