@@ -38,4 +38,11 @@ For those using the DIRAC File Catalog note that the searchable File Metadata re
 a new table in the FileCatalogDB - FC_FileMetaFields. This should be done for the moment
 by hand. In the next release new tables will be added automatically if needed.
 
-Due to introduction of the Operations configuration helper some options that were previously defined in the Resources site definitions are moved to the /Operations section. In particular the JobLimits definition.
+Due to introduction of the Operations configuration helper some options that were previously defined in the Resources site definitions are moved to the /Operations section. In particular the JobLimits definition. 
+
+We start moving to the new structure under the /Operations section. For a single VO installation all the options will be contained in subsections per Setup, e.g.::
+
+  /Operations/LHCb-Production
+  /Operations/LHCb-Development
+
+In particular, the JobScheduling and Pilot parameters are migrated to this structure. With migrating the rest of the code to the use of the new Operations helper, all the /Operations options will be moved to the new structure.
