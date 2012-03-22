@@ -40,7 +40,7 @@ by hand. In the next release new tables will be added automatically if needed.
 
 Due to introduction of the Operations configuration helper some options that were previously defined in the Resources site definitions are moved to the /Operations section. In particular the JobLimits definition. 
 
-We start moving to the new structure under the /Operations section. For a single VO installation all the options will be contained in subsections per Setup, e.g.::
+We start moving to the new structure under the /Operations section. For a single VO installation all the options will be contained in subsections per Setup and not in the <VO> subsection, e.g.::
 
   /Operations/LHCb-Production
   /Operations/LHCb-Development
