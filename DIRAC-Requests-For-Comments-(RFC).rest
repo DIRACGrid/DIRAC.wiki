@@ -11,4 +11,4 @@ RFC #3: `Proxy creation and upload via a browser <https://github.com/DIRACGrid/D
 
 RFC #4: `"Path to executable not found" as the minor status <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%234:-%22Path-to-executable-not-found%22-as-the-minor-status>`_
 
-RFC #5: `Resources CS section structure `<https://github.com/DIRACGrid/DIRAC/wiki/RFC-%235:-Resources-CS-section-structure>`_
+RFC #5: `Resources CS section structure <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%235:-Resources-CS-section-structure>`_
