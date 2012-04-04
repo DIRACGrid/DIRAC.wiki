@@ -172,24 +172,71 @@ The options might be different for different protocols
 Storage Element names
 ~~~~~~~~~~~~~~~~~~~~~~
 
-In DIRAC SEs names follow the convention [SiteName]-[Qualifier]. Examples: CERN-disk, IN2P3-USER. To avoid typos and enforce this convention, in the CS only the Qualifier is used in the Storage section. Based on the parent site, the full name if build by the Helper tools. The full SE name is to be used elsewhere that the SE is referenced.
+In DIRAC SEs names follow the convention [SiteName]-[SEQualifier]. Examples: CERN-disk, IN2P3-USER. To avoid typos and enforce this convention, in the CS only the SEQualifier is used in the Storage section. Based on the parent site, the full name if build by the Helper tools. The full SE name is to be used elsewhere that the SE is referenced.
 
 Catalog section
 ###################
 
-FileTransfer section
-###################
+This section contains description of the configured File Catalogs. This includes third party catalogs, e.g. LcgFileCatalog, but also DIRAC File Catalogs. The name of the section is a unique File Catalog name ( and not its type ). The options of the FileCatalog include, for example::
 
-Database section
-###################
+  .../DIRACFileCatalog
+            /CatalogType =
+            /CatalogMode =
+            /Host =
+            /Port =
+            ...
+
+If the CatalogType option is not given, the section name is interpreted as the Catalog Type. The CatalogMode refers to Replica or Metadata or both. In this way the FileCatalog class can properly chose which one to use for different methods and getReplicasWithMetadata() can be issued with AMGA/LFC, DFC/LFC or DFC installations.
+
+We will have to find the way to discover the configuration for a LcgFileCatalogCombined. Probably at this level they are all Catalogs of Type LcgFileCatalog, and the Combined is defined in the Operations section of the VO. As for the SEs, the full name to refer to catalogs will be [Site]-[CatalogName].
+
+FileTransfer section
+#####################
+
+This section includes the description of third party transfer services like FTS. It contains a number of sections, one per server available (currently only FTS is available, but there are long term plans to provide a service with similar functionality in DIRAC). We follow the same convention as in the previous section, subsections are given a unique name::
+
+  .../FileTransfer/FTS
+                      /TranferType = FTS
+                      /Status =
+                      /URL =
+                      /Channels
+                      ...
+
+If the TranferType option is not given, the section name is interpreted as the TransferType. Each Type of server will have its own set of Options, apart from the default ones to report the Status. For each server there could be section Channels defining the transfer channels that are supported in the server.
 
 CommunityManagement section
 ############################
 
+This section describes Community Management services like the VOMS servers. 
+
+  .../CommunityManagement/VOMS
+                           /Type = VOMS
+                           /Host =
+                           /Status =
+                           /Port =
+                           ...
+
+For VOMS servers and multi-VO installations, there is a Section per VO that holds the specific Port for each VO.
+
+Database section
+###################
+
+This section describes instances of the database servers available in the installation, like the Oracle Conditions database. "Conditions" is LHCb specific. In principle, there is nothing specific to "Conditions" in this subsection and it describes generic database access parameters, for example::
+
+  .../Database/ConditionsDB
+                            /Type = ConditionsDB
+                            /Connection =
+                            /User =
+                            /Password (?)
 
 
+We can foresee a DIRAC Service exposing access to a MySQL server using the DISET protocol with a similar functionality as the current MySQL class.
 
 
+The use of Resources information in the RSS
+============================================
+
+  The proposed CS schema can be used directly by the RSS in its internal Resources mapping. In most cases it corresponds to the three levels of the resources hierarchy which can be loosely described by the schema: Sites->Resources->Nodes . In this case Resources are CEs, SEs, etc; Nodes are Queues, AccessProtocols, Channels, etc. 
 
 (this is the end of the new proposal up to now)
 
