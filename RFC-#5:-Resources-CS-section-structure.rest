@@ -31,11 +31,12 @@ The key concepts in the new schema are:
 
 - **Resource Type**: is the main category in which relevant IT Resources are grouped. At the moment the following types are relevant for this document: **Computing**, **Storage**, **Catalog**, **FileTransfer**, **Database**, **CommunityManagement**. *(I have tried to make the names uniform, avoiding acronyms an meaningless sufixes like Service, Element,...)*
 
-While the */Resources* sections contain all the information about the Sites, the services they provide and resources behind those services, the */Registry* section will include the information about the Communities and Domains relevant for the installation, and the */Operations* section will allow the VOs to define the way their resources are used.
+While the */Resources* sections contain all the information about the Sites, and the services they provide and resources behind those services, the */Registry* section will include the information about the Communities relevant for the installation, the Domains are described in the same */Resource* section, and the */Operations* section will allow the VOs to define the way their resources are used.
 
 With all the above in mind, the new schema of the Resources section of the configuration becomes::
 
- /Resources/[Site]/[Resource Type]/[Name Of Service]/[Type Of Access Point]/[Name Of Access Point]
+ /Resources/Sites/[Site Name]/[Resource Type]/[Name Of Service]/[Type Of Access Point]/[Name Of Access Point]
+ /Resources/Domains/[Domain Name]
 
 The naming conventions an the usage of each of the levels and the relevant options that need to be defined are described in the following sections of this document.
 
@@ -51,17 +52,63 @@ This convention will be enforced and Names not following it will not be usable.
 Domains and Communities
 =======================
 
-They are defined, together with their contact information and other details, in the /Registry section of the configuration. But are essential information for the use of the information kept in the /Resources section. Therefore, at each level of the tree a list of supported "Domains" and "VOs" can be defined, if different from the full list defined under /Registry. This information is inherited by all subsections. 
+They are defined, together with their contact information and other details, in the */Resources/Domains* and */Registry/Communities* sections of the configuration, respectively. They are essential for the use of the information kept in the */Resources/Sites* section. Therefore, at each level of the tree under this section a list of supported "Domains" and served "Communities" can be defined, if different from the full list defined in the corresponding section. This information is inherited by all subsections. 
 
-For multi-VO installations, at each level, sections named after each of the supported VOs can be used to overwrite the common options of the parent section. This allows to define a different contact at a Site for a certain VO, a different Port per VO for a VOMS Server, or a different SpaceToken in a SRM Storage Element::
+For multi-VO installations, at each level, sections named after each of the supported Communities can be used to overwrite the common options of the parent section. This allows to define a different contact at a Site for a certain Community, or a different Port for a VOMS Server, or a different SpaceToken in a SRM Storage Element::
 
- /Resources
-           /CERN.ch
-           /IN2P3.fr
-                   /ContactEmail = someone@somewhere
-                   /biomed
-                          /ContactEmail = someoneelse@somewhereelse
-           /PIC.es
+ /Resources/Sites
+                /CERN.ch
+                ...
+                /IN2P3.fr
+                        /ContactEmail = someone@somewhere
+                        /biomed
+                               /ContactEmail = someoneelse@somewhereelse
+                /PIC.es
+                ...
+ /Resources/Domains
+                   /EGI
+                   /GISELA
+ ...
+ /Registry
+          /Communities
+              ....
+
+
+The *Domains* section
+======================
+
+Sites are usually grouped in larger infrastructure like Grids, Clouds, etc. or provisioned by different funding bodies like national or international grid projects. This grouping might not be exclusive and Sites might belong to more or one of this groups (or none). We propose to call this *Domains* and the information related to them is kept in the */Resources/Domains* section, with one subsection for each Domain. Typical examples are::
+
+  /Resources/Domains
+                 /gLite
+                 /AMAZON
+                 /StratusLab
+                 /BOINC
+
+The use of these Domains is mostly for report purposes, Accounting and Monitoring, and it is the responsibility of the administrator of the installation to chose them in such a way that are meaningful for the communities that are using the installation. In any case, DIRAC will always be a default Domain is nothing else is specified for a given resource. This section is not mandatory, it is not present all resources will be assigned to the DIRAC Domain when being used. The *Domains* list is part of the Site resources definition.
+
+
+The *Sites* section
+====================
+
+Sites are providing the access to the Resources, therefore the */Resources/Sites* section is the main place holder of information. At the next level there is a list of section representing each of the Sites named following the short [Site].[co] defined above::
+
+  /Resources/Sites
+                 /CERN.ch
+                 /IN2P3.fr
+                 /PIC.es
+
+The subsection for each Site contains several options describing the Site as a whole, and a number of Sections describing the type of Resources it provides access to. At the moment this list includes **Computing**, **Storage**, **Catalog**, **FileTransfer**, **Database**, **CommunityManagement**, but it can be extended in the future if necessary. The resulting section will look as follows::
+
+  /ContactEmail = someone@somewhere
+  /WebURL = http://some.whe.re
+  /Coordinates = 
+  /MoUTierLevel = 1
+  /Computing
+          /...
+  /Storage
+          /...
+  /... 
 
 
 
