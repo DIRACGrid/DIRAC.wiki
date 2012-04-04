@@ -121,7 +121,7 @@ This section contains information about the interfaces to access Computing resou
 
 Note that unlike the current CS the name of the CE sections is not necessarily the CE host name. However, if the host name is not given as an explicit HostName option, the name of the CE section is interpreted as the host name. This details should be all taken care of by the Resources helper utility.
 
-It is important that the CE section can contain a *Communities* option which is a comma separated listed of the *Communities* allowed for the given CE. This list can be defined for the CE as a whole or for each Queue of the CE in the corresponding section. The *Communities* value defined for the Queue overrides the one in the CE section. Similarly to the *Communities* option, the *Domains* option is a list of domains. A Site or CE or Queue can be contributing resources in the name of one or more Domains. This information will eventually allow to provide accounting per Domain.     
+Notice that the CE section can contain a *Communities* option which is a comma separated listed of the *Communities* allowed for the given CE. This list can be defined for the CE as a whole or for each Queue of the CE in the corresponding section. The *Communities* value defined for the Queue overrides the one in the CE section. Similarly to the *Communities* option, the *Domains* option is a list of domains. A Site or CE or Queue can be contributing resources in the name of one or more Domains. This information will eventually allow to provide accounting per Domain.     
 
 Queues subsection
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -141,6 +141,38 @@ The format of the names of the queues and the queue options can be different for
 
 Storage section
 ###################
+
+The Storage section contains subsections per named Storage Element (SE). A named SE is an SE in the DIRAC sense. Different named SEs can point to the same StorageElement server, and make use of different options to upload/retrieve the data from different backend options. For instance a different base path or a different SRM Space token for different types of data. Different named SEs can also be used with identical definitions for the purpose of accounting classification. See below for SE naming convention. The SE section contains the options describing the SE as a whole, for example::
+
+  .../Storage/disk
+                  /BackendType =
+                  /ReadAccess =
+                  /WriteAcces =
+                  /AccessProtocols
+                      ...
+
+In general the SE name is a logical name and not a hostname. See below for SE naming conventions.
+As for CEs, the SE section can contain *Communities* and  *Domains* options that apply to each of the 
+AccessProtocols. In turn the SEs can inherit those options from their Site.
+
+AccessProtocols subsection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The SE section contains an AccessProtocols subsection in which each subsection is dedicated to one access point description. For example::
+
+    .../AccessProtocols/SRM
+                          /Host =
+                          /Port =
+                          /Protocol =
+                          /Path =
+                          ...
+
+The options might be different for different protocols
+
+Storage Element names
+~~~~~~~~~~~~~~~~~~~~~~
+
+In DIRAC SEs names follow the convention [SiteName]-[Qualifier]. Examples: CERN-disk, IN2P3-USER. To avoid typos and enforce this convention, in the CS only the Qualifier is used in the Storage section. Based on the parent site, the full name if build by the Helper tools. The full SE name is to be used elsewhere that the SE is referenced.
 
 Catalog section
 ###################
