@@ -34,7 +34,7 @@ With all the above in mind, the new schema of the Resources section of the confi
  /Resources/Sites/[Site Name]/[Resource Type]/[Name Of Service]/[Type Of Access Point]/[Name Of Access Point]
  /Resources/Domains/[Domain Name]
 
-The naming conventions an the usage of each of the levels and the relevant options that need to be defined are described in the following sections of this document.
+The naming conventions and the usage of each of the levels and the relevant options that need to be defined are described in the following sections of this document.
 
 Site Naming Convention
 ======================
