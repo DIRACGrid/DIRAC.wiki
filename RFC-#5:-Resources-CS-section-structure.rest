@@ -67,7 +67,7 @@ For multi-VO installations, at each level, sections named after each of the supp
  ...
  /Registry
           /Communities
-              ....
+          ....
 
 
 The *Domains* section
@@ -149,7 +149,7 @@ The Storage section contains subsections per named Storage Element (SE). A named
                   /ReadAccess =
                   /WriteAcces =
                   /AccessProtocols
-                      ...
+                  ...
 
 In general the SE name is a logical name and not a hostname. See below for SE naming conventions.
 As for CEs, the SE section can contain *Communities* and  *Domains* options that apply to each of the 
@@ -203,6 +203,7 @@ This section includes the description of third party transfer services like FTS.
                       ...
 
 If the TranferType option is not given, the section name is interpreted as the TransferType. Each Type of server will have its own set of Options, apart from the default ones to report the Status. For each server there could be section Channels defining the transfer channels that are supported in the server.
+As for the SEs, the full name to refer to a transfer server will be [Site]-[FileTransferName].
 
 CommunityManagement section
 ############################
@@ -231,6 +232,7 @@ This section describes instances of the database servers available in the instal
 
 
 We can foresee a DIRAC Service exposing access to a MySQL server using the DISET protocol with a similar functionality as the current MySQL class.
+As for the SEs, the full name to refer to a transfer server will be [Site]-[DBName].
 
 
 The use of Resources information in the RSS
