@@ -123,6 +123,41 @@ Note that unlike the current CS the name of the CE sections is not necessarily t
 
 It is important that the CE section can contain a *Communities* option which is a comma separated listed of the *Communities* allowed for the given CE. This list can be defined for the CE as a whole or for each Queue of the CE in the corresponding section. The *Communities* value defined for the Queue overrides the one in the CE section. Similarly to the *Communities* option, the *Domains* option is a list of domains. A Site or CE or Queue can be contributing resources in the name of one or more Domains. This information will eventually allow to provide accounting per Domain.     
 
+Queues subsection
+~~~~~~~~~~~~~~~~~~~~~~
+
+Each ComputingElement section has Queues subsection which in turns contains subsections per named queue. The name of the queue section is interpreted as the queue name. The queue subsection contains queue options, for example::
+
+ .../Queues/cream-sge-long
+                          /MaxCPUTime = 
+                          /SI00 = 
+                          /MaxWaitingJobs =
+                          /MaxTotalJobs =
+                          /OutputURL =
+                          ...
+ 
+The format of the names of the queues and the queue options can be different for different CE types. 
+
+
+Storage section
+###################
+
+Catalog section
+###################
+
+FileTransfer section
+###################
+
+Database section
+###################
+
+CommunityManagement section
+############################
+
+
+
+
+
 
 (this is the end of the new proposal up to now)
 
