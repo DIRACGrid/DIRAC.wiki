@@ -2,6 +2,7 @@ Resources section of the DIRAC Configuration
 ---------------------------------------------
 
 **Authors**: A.Tsaregorodtsev, R.Graciani
+
 **Last Modified**: 04.04.2012
 
 The */Resources* section of the DIRAC configuration contains a description of all *IT Resources* available for the users of a given DIRAC installation. By *IT Resources* we understand the services providing access to computing, storage and all other necessary services (catalogs, databases,...) to build a functional distributed computing system, as well as the description of the resources themselves (capacity, limits,...). This section does not include high level DIRAC services, but it does include DIRAC interfaces to some of the above resources.
