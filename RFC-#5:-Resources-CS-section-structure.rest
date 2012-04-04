@@ -208,7 +208,7 @@ As for the SEs, the full name to refer to a transfer server will be [Site]-[File
 CommunityManagement section
 ############################
 
-This section describes Community Management services like the VOMS servers. 
+This section describes Community Management services like the VOMS servers::
 
   .../CommunityManagement/VOMS
                            /Type = VOMS
