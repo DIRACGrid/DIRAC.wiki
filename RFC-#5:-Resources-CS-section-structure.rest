@@ -1,11 +1,7 @@
 Resources section of the DIRAC Configuration
 ---------------------------------------------
 
-The */Resources* section of the DIRAC configuration contains descriptions of all the *computing resources* available for a given DIRAC installation. By the *computing resources* we understand the services of various providers giving access to computing and storage capacity as well as other services needed to build distributed computing systems. The current */Resources* section in the DIRAC configuration originally was dedicated to the description of the Computing Elements only. In the new proposal, it is meant to provide the configuration information about all kinds of computing resources and services offered by third party providers. 
-
-The main idea is to structure the section by the logic of the resources provisioning. Therefore, it is based on the notion of *Site* as the main body responsible for the services offered to the user community. Each resource ( computing resource or a service, e.g. file catalog ) belongs to a Site. The Site managers are those responsible for the resources availability as well as for the rules of accessing and sharing them. Organizing resources by Sites gives a clear administrative information about whom to contact in case of problems. 
-
-(New Proposal for the introduction and now continues with the rest of the doc.)
+(New Proposal)
 
 The */Resources* section of the DIRAC configuration contains a description of all *IT Resources* available for the users of a given DIRAC installation. By *IT Resources* we understand the services providing access to computing, storage and all other necessary services (catalogs, databases,...) to build a functional distributed computing system, as well as the description of the resources themselves (capacity, limits,...). This section does not include high level DIRAC services, but it does include DIRAC proprietary interfaces to some of the above resources.
 
@@ -114,6 +110,9 @@ The subsection for each Site contains several options describing the Site as a w
 
 (this is the end of the new proposal up to now)
 
+The */Resources* section of the DIRAC configuration contains descriptions of all the *computing resources* available for a given DIRAC installation. By the *computing resources* we understand the services of various providers giving access to computing and storage capacity as well as other services needed to build distributed computing systems. The current */Resources* section in the DIRAC configuration originally was dedicated to the description of the Computing Elements only. In the new proposal, it is meant to provide the configuration information about all kinds of computing resources and services offered by third party providers. 
+
+The main idea is to structure the section by the logic of the resources provisioning. Therefore, it is based on the notion of *Site* as the main body responsible for the services offered to the user community. Each resource ( computing resource or a service, e.g. file catalog ) belongs to a Site. The Site managers are those responsible for the resources availability as well as for the rules of accessing and sharing them. Organizing resources by Sites gives a clear administrative information about whom to contact in case of problems. 
 
 Grid infrastructure sections
 =============================
