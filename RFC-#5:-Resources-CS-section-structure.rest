@@ -108,12 +108,12 @@ The subsection for each Site contains several options describing the Site as a w
           /...
   /... 
 
-As for any section under it, the options *Domains* and *Communities* can be defined. Their values will be inherited all subsections that do not explicitly overwrites them.
+As for any section underneath, the options *Domains* and *Communities* can be defined. Their values will be inherited all subsections that do not explicitly overwrites them.
 
 Computing section
 ###################
 
-This section contains information about the interfaces to access Computing resources at the Site. It can have options common to all Computing interfaces on the Site and each of these interfaces (ComputingElements) has its own subsection. The subsection name is at the same time the name of the ComputingElement ( CE ). The CE subsection contains the options describing the CE, for example::
+This section contains information about the interfaces to access Computing resources at the Site. It can have options common to all Computing interfaces at the Site and each of these interfaces (ComputingElements) has its own subsection. The subsection name is at the same time the name of the ComputingElement (CE). The CE subsection contains the options describing the CE, for example::
 
     .../Computing/some.cream.ce/
                          /CEType = CREAM
@@ -130,7 +130,7 @@ Notice that the CE section can contain a *Communities* option which is a comma s
 Queues subsection
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Each ComputingElement section has Queues subsection which in turn contains subsections per named queue. The name of the queue section is interpreted as the queue name. The queue subsection contains queue options, for example::
+Each ComputingElement section has subsection (*Queues* for those CEs providing access to batch systems like WMS, CREAM, Torque, SGE, SSHSGE, etc.) which in turn contains subsections per named "queue". The name of the "queue" section is interpreted as the queue name. The queue subsection contains queue options, for example::
 
  .../Queues/cream-sge-long
                           /MaxCPUTime = 
@@ -140,12 +140,13 @@ Each ComputingElement section has Queues subsection which in turn contains subse
                           /OutputURL =
                           ...
  
-The format of the names of the queues and the queue options can be different for different CE types. 
+The format of the name of the queues and their options can be different for different CE types. 
 
 Storage section
 ###################
 
-The Storage section contains subsections per named Storage Element (SE). A named SE is an SE in the DIRAC sense, in other words, as seen by the DIRAC users. Different named SEs can point to the same StorageElement server, and make use of different options to upload/retrieve data from different backend storages. For instance a different base path or a different SRM Space token for different types of data. Different named SEs can also be used with identical definitions for the purpose of accounting classification. See below for SE naming convention. The SE section contains the options describing the SE as a whole, for example::
+This section contains information about the interfaces to access Storage resources at the Site. It can have options common to all Storage interfaces at the Site and each of these interfaces (StorageElements) has its own subsection.
+The Storage section contains subsections per named Storage Element (SE). A named SE is an SE in the DIRAC sense, in other words, as seen by the DIRAC users. Different named SEs can point to the same StorageElement server, and make use of different options to upload/retrieve data from different backend storages. For instance a different base path or a different SRM Space Token for different types of data. Different named SEs can also be used with identical definitions for the purpose of accounting classification. See below for SE naming convention. The SE section contains the options describing the SE as a whole, for example::
 
   .../Storage/disk
                   /BackendType =
@@ -155,8 +156,7 @@ The Storage section contains subsections per named Storage Element (SE). A named
                   ...
 
 In general the SE name is a logical name and not a hostname. See below for SE naming conventions.
-As for CEs, the SE section can contain *Communities* and  *Domains* options that apply to each of the 
-AccessProtocols. In turn the SEs can inherit those options from their Site.
+As for CEs, the Storage and CE sections can contain *Communities* and  *Domains* options that apply to all the AccessProtocols. In turn they can inherit those options from their Site.
 
 AccessProtocols subsection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -175,7 +175,7 @@ The options might be different for different protocols
 Storage Element names
 ~~~~~~~~~~~~~~~~~~~~~~
 
-In DIRAC SE names follow the convention [SiteName]-[SEQualifier]. Examples: CERN-disk, IN2P3-USER. To avoid typos and to enforce this convention, in the CS only the SEQualifier is used in the Storage section. Based on the parent site name, the full name is build by the Helper tools. The full SE name must be used everywhere when the SE is referenced.
+In DIRAC SE names follow the convention [SiteName]-[SEQualifier]. Examples: CERN-disk, IN2P3-USER. To avoid typos and to enforce this convention, in the CS only the SEQualifier is used in the Storage section. Based on the parent site name, the full name is build by the Helper tools. The full SE name must be used everywhere when the SE is referenced. In order to allow for compatibility with LFC records created by lcg-utils, we must also allow SEs named [SE Fully Qualified Host Name] (host.name.of.the.srm.server). In this case, the SE will be accesible in read-only mode and its DIRAC name will be the same host name.
 
 Catalog section
 ###################
