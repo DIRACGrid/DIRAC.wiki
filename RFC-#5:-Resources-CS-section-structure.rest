@@ -115,13 +115,14 @@ Computing section
 
 This section contains information about the interfaces to access Computing resources at the Site. It can have options common to all Computing interfaces at the Site and each of these interfaces (ComputingElements) has its own subsection. The subsection name is at the same time the name of the ComputingElement (CE). The CE subsection contains the options describing the CE, for example::
 
-    .../Computing/some.cream.ce/
+    .../Computing/some.cream.ce
                          /CEType = CREAM
                          /Host = some.cream.ce
                          /Communities = VO1, VO2
                          /Domains = Grid1, Grid2
                          /Queues
                          ...
+                  ...
 
 Note that unlike the current CS the name of the CE sections is not necessarily the CE host name. However, if the host name is not given as an explicit Host option, the name of the CE section is interpreted as the host name. This details should be all taken care of by the Resources helper utility.
 
@@ -139,6 +140,7 @@ Each ComputingElement section has subsection (*Queues* for those CEs providing a
                           /MaxTotalJobs =
                           /OutputURL =
                           ...
+            ...
  
 The format of the name of the queues and their options can be different for different CE types. 
 
@@ -154,6 +156,7 @@ The Storage section contains subsections per named Storage Element (SE). A named
                   /WriteAcces =
                   /AccessProtocols
                   ...
+              ...
 
 In general the SE name is a logical name and not a hostname. See below for SE naming conventions.
 As for CEs, the Storage and CE sections can contain *Communities* and  *Domains* options that apply to all the AccessProtocols. In turn they can inherit those options from their Site.
@@ -169,6 +172,7 @@ The SE section contains an AccessProtocols subsection in which each subsection i
                           /Protocol =
                           /Path =
                           ...
+                       ...
 
 The options might be different for different protocols
 
@@ -180,23 +184,23 @@ In DIRAC SE names follow the convention [SiteName]-[SEQualifier]. Examples: CERN
 Catalog section
 ###################
 
-This section contains description of the configured File Catalogs. This includes third party catalogs, e.g. LcgFileCatalog, but also DIRAC File Catalogs. The name of the section is a unique File Catalog name ( and not its type ). The options of the FileCatalog include, for example::
+This section contains description of the configured File Catalogs. This includes third party catalogs, e.g. LcgFileCatalog, but also DIRAC File Catalogs. The name of the section is a unique File Catalog name (and not its type). The options of the FileCatalog include, for example::
 
-  .../DIRACFileCatalog
-            /CatalogType =
-            /CatalogMode =
-            /Host =
-            /Port =
-            ...
+  .../Catalog/DFC
+                /CatalogType = DIRACFileCatalog
+                /CatalogModes = Replica, Metadata
+                /Url =
+                ...
+             ...
 
-If the CatalogType option is not given, the section name is interpreted as the Catalog Type. The CatalogMode refers to Replica or Metadata or both. In this way the FileCatalog class can properly chose which one to use for different methods and getReplicasWithMetadata() can be issued with AMGA/LFC, DFC/LFC or DFC installations.
+If the CatalogType option is not given, the section name is interpreted as the Catalog Type. The CatalogModes refers to Replica, Metadata or both. In this way the FileCatalog class can properly chose which one to use for different methods and getReplicasWithMetadata() can be issued with AMGA/LFC, DFC/LFC or DFC installations.
 
-We will have to find the way to discover the configuration for a LcgFileCatalogCombined. Probably at this level they are all Catalogs of Type LcgFileCatalog, and the Combined is defined in the Operations section of the VO. As for the SEs, the full name to refer to catalogs will be [Site]-[CatalogName].
+We will have to find the way to discover the configuration for a LcgFileCatalogCombined. Probably at this level they are all Catalogs of Type LcgFileCatalog, and the Combined is defined in the Operations section of the VO. As for the SEs, the full name to refer to catalogs will be [Site]-[CatalogName], for instance CERN-LFC.
 
 FileTransfer section
 #####################
 
-This section includes the description of third party transfer services like FTS. It contains a number of sections, one per server available (currently only FTS is available, but there are long term plans to provide a service with similar functionality in DIRAC, other file transfer services also exists in the market). We follow the same convention as in the previous section, subsections are given a unique name::
+This section includes the description of third party transfer services like FTS. It contains a number of sections, one per server available (currently only FTS is available, but there are plans to provide a service with similar functionality in DIRAC, other file transfer services also exists in the market). We follow the same convention as in the previous section, subsections are given a unique name::
 
   .../FileTransfer/FTS
                       /TranferType = FTS
@@ -204,6 +208,7 @@ This section includes the description of third party transfer services like FTS.
                       /URL =
                       /Channels
                       ...
+                   ...
 
 If the TranferType option is not given, the section name is interpreted as the TransferType. Each Type of server will have its own set of Options, apart from the default ones to report the Status. For each server there could be section Channels defining the transfer channels that are supported in the server.
 As for the SEs, the full name to refer to a transfer server will be [Site]-[FileTransferName].
@@ -225,17 +230,18 @@ For VOMS servers and multi-VO installations, there is a Section per VO that hold
 Database section
 ###################
 
-This section describes instances of the database servers available in the installation, like the Oracle Conditions database. "Conditions" is LHCb specific. In principle, there is nothing specific to "Conditions" in this subsection and it describes generic database access parameters, for example::
+This section describes instances of the database servers available in the installation, like the Oracle Conditions database. "ConditionsDB" is LHCb specific. In principle, there is nothing specific to "Conditions" in this subsection and it describes generic database access parameters, for example::
 
-  .../Database/ConditionsDB
-                            /Type = ConditionsDB
-                            /Connection =
-                            /User =
-                            /Password =
+  .../Database/Conditions
+                        /Type = ConditionsDB
+                        /Connection =
+                        /User =
+                        /Password =
+                        ...
+              ...
 
-
-We can foresee a DIRAC Service exposing access to a MySQL server using the DISET protocol with a similar functionality as the current MySQL class.
-As for the SEs, the full name to refer to a transfer server will be [Site]-[DBName].
+We foresee a DIRAC Service exposing access to a MySQL server using the DISET protocol with a similar functionality as the current MySQL class.
+As for other cases, the full name to refer to a database service will be [Site]-[DBName].
 
 
 The use of Resources information in the RSS
