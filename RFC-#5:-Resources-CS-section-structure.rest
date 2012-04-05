@@ -9,7 +9,7 @@ The */Resources* section of the DIRAC configuration contains a description of al
 
 The current */Resources* section in the DIRAC configuration was originally dedicated to the description of the Computing Elements. It has naturally evolved as the functionality of DIRAC has increased. Now the schema shows some limitations that we would like to overcome:
 
-- There is not a clear dependence relation between some of the access points (resources) and the (sites) responsible for their operation. This is essential for a proper monitoring of the status of the infrastructure.
+- There is not a clear dependence relation between some of the access points (resources) and the (sites) responsible for their operation. This is essential for properly monitoring the status of the infrastructure.
 
 - When several communities or virtual organizations share the same DIRAC installation, there is no well defined way to express which resources are accessible to each of them.
 
