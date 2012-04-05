@@ -29,7 +29,7 @@ The key concepts in the new schema are:
 
 - **Resource Type**: is the main category in which relevant IT Resources are grouped. At the moment the following types are relevant for this document: **Computing**, **Storage**, **Catalog**, **FileTransfer**, **Database**, **CommunityManagement**. 
 
-The */Resources* sections contain all the information about the Sites, the services they provide and resources behind those services. This section will include also the information about the Communities supported by the resources and the Domains that are relevant to them. The Domains are described in the same */Resources* section and the Communities are described in the top level */Registry* section (not described in this document). Another top level */Operations* section (also not described in this document) will allow the VOs to define how their resources are used.
+The */Resources* sections contain all the information about the Sites, the services they provide and resources behind those services. This section will include also the information about the Communities supported by the resources and the Domains that are relevant to them. The Domains are described under the same */Resources* section and the Communities are described under the top level */Registry* section (not described in this document). Another top level */Operations* section (also not described in this document) will allow the VOs to define how their resources are used.
 
 With all the above in mind, the new schema of the */Resources* section is proposed as follows::
 
@@ -49,9 +49,9 @@ This convention will be enforced and Names not following it will not be usable.
 Domains and Communities
 =======================
 
-They are defined, together with their contact information and other details, in the */Resources/Domains* and */Registry/Communities* sections of the configuration, respectively. They are essential for the use of the information kept in the */Resources/Sites* section. Therefore, at each level of the tree under this section a list of supported "Domains" and served "Communities" can be defined, if different from the full list defined in the corresponding section. This information is inherited by all subsections. 
+They are defined, together with their contact information and other details, under the */Resources/Domains* and */Registry/Communities* sections of the configuration, respectively. They are essential for the use of the information kept under the */Resources/Sites* section. Therefore, at each level of the tree under this section a list of supported "Domains" and served "Communities" can be defined, if different from the full list defined in the corresponding section. This information is inherited by all subsections. 
 
-For multi-VO installations, at each level, sections named after each of the supported Communities can be used to overwrite the common options of the parent section. This allows to define a different contact at a Site for a certain Community, or a different Port for a VOMS Server, or a different SpaceToken in a SRM Storage Element::
+For multi-VO installations, at each level, sections named after each of the supported Communities can be used to overwrite the common options of the parent section. This allows to define a different contact at a Site for a certain Community, or a different Port for a VOMS Server, or a different SpaceToken in a SRM Storage Element, etc.::
 
  /Resources/Sites
                 /CERN.ch
@@ -84,7 +84,7 @@ Sites are usually grouped in larger infrastructures like Grids, Clouds, etc. or 
 
 The use of these Domains is mostly for reporting purposes, Accounting and Monitoring, and it is the responsibility of the administrator of the DIRAC installation to chose them in such a way that they are meaningful for the communities and for the computing resources served by the installation. In any case, *DIRAC* will always be a default Domain if nothing else is specified for a given resource. 
 
-Each resource section can have a *Domains* option which is a list of Domains providing this resource or to which the resource belongs by some other relation. The *Domains* option is not mandatory. If it is not present, the resource will be assigned to the DIRAC Domain when used. 
+Each resource section, at any level in the tree, can have a *Domains* option which is a list of Domains providing this resource or to which the resource belongs by some other relation. The *Domains* option is not mandatory. If it is not present, the resource will be assigned to the DIRAC Domain when used. 
 
 The *Sites* section
 ====================
@@ -108,6 +108,7 @@ The subsection for each Site contains several options describing the Site as a w
           /...
   /... 
 
+As for any section under it, the options *Domains* and *Communities* can be defined. Their values will be inherited all subsections that do not explicitly overwrites them.
 
 Computing section
 ###################
