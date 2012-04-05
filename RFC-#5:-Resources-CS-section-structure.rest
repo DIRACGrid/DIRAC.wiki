@@ -23,20 +23,20 @@ The key concepts in the new schema are:
 
 - **Community** (or Virtual Organization, VO): is a group of users that use the resources in a coordinated way. They are essential pieces in the DIRAC functionality since each Community may define its own policies for accessing and using the resources, within the limits allowed by the Sites. In the grid world Communities are called VOs.
 
-- **Site**: is the central piece of the new schema both from a functional and an administrative point of view. On the one hand it is the entity that collects access points to resources that are related by locality in a functional sense, i.e. the storage at a given Site is consider *local* to the CPU at the same Site and this relation will be used by DIRAC. On the other hand, a Site must provide a single entry point responsible for the availability of the resources that it encompasses. In the DIRAC sense, a Site can be from a fraction of physical computer center, to a whole regional grid. It is the responsibility of the DIRAC administrator of the installation to properly define the sites. Not all Sites need to provide access to all VOs supported in the DIRAC installation.
+- **Site**: is the central piece of the new schema both from a functional and an administrative point of view. On the one hand, it is the entity that collects access points to resources that are related by locality in a functional sense, i.e. the storage at a given Site is considered *local* to the CPU at the same Site and this relation will be used by DIRAC. On the other hand, a Site must provide a single entry point responsible for the availability of the resources that it encompasses. In the DIRAC sense, a Site can be from a fraction of physical computer center, to a whole regional grid. It is the responsibility of the DIRAC administrator of the installation to properly define the sites. Not all Sites need to grant access to all VOs supported in the DIRAC installation.
 
-- **Domain**: is a supra-site organization meaningful in the context of a given DIRAC installation. Domains might be related to funding of the resources (GISELA, WLCG,...), to administrative domains (NGIs) or any other reason relevant for the installation. They have no functional meaning in DIRAC and are only used for reporting purposes to group contributions beyond the Site level. Sites can belong to more than one Domain, in some cases exclusively but not necessarily. By default, all installations support the *DIRAC* domain.
+- **Domain**: is a supra-site organization meaningful in the context of a given DIRAC installation. Domains might be related to the funding of the resources (GISELA, WLCG,...), to administrative domains (NGIs) or any other reason relevant for the installation. They have no functional meaning in DIRAC and are only used for reporting purposes to group contributions beyond the Site level. Sites can belong to more than one Domain, in some cases exclusively but not necessarily. By default, all installations support the *DIRAC* domain.
 
 - **Resource Type**: is the main category in which relevant IT Resources are grouped. At the moment the following types are relevant for this document: **Computing**, **Storage**, **Catalog**, **FileTransfer**, **Database**, **CommunityManagement**. 
 
-The */Resources* sections contain all the information about the Sites, the services they provide and resources behind those services. This section will include also the information about the Communities supported by the installation. The Domains are described in the same */Resources* section. Another top level */Operations* section ( not described in this document ) will allow the VOs to define how their resources are used.
+The */Resources* sections contain all the information about the Sites, the services they provide and resources behind those services. This section will include also the information about the Communities supported by the resources and the Domains that are relevant to them. The Domains are described in the same */Resources* section and the Communities are described in the top level */Registry* section (not described in this document). Another top level */Operations* section (also not described in this document) will allow the VOs to define how their resources are used.
 
-With all the above in mind, the new schema of the */Resources* section of the configuration is proposed as follows::
+With all the above in mind, the new schema of the */Resources* section is proposed as follows::
 
  /Resources/Sites/[Site Name]/[Resource Type]/[Name Of Service]/[Type Of Access Point]/[Name Of Access Point]
  /Resources/Domains/[Domain Name]
 
-The naming conventions and the usage of each of the levels and the relevant options that need to be defined are described in the following sections of this document.
+The naming conventions, the usage of each of the levels and the relevant options that need to be defined are described in the following sections of this document.
 
 Site Naming Convention
 ======================
