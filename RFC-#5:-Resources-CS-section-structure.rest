@@ -141,6 +141,8 @@ Queues subsection
 Each ComputingElement section has subsection (*Queues* for those CEs providing access to batch systems like WMS, CREAM, Torque, SGE, SSHSGE, etc.) which in turn contains subsections per named "queue". The name of the "queue" section is interpreted as the queue name. The queue subsection contains queue options, for example::
 
  .../Queues/cream-sge-long
+                          /Communities = VO1, VO2
+                          /Domains = Grid1, Grid2
                           /MaxCPUTime = 
                           /SI00 = 
                           /MaxWaitingJobs =
