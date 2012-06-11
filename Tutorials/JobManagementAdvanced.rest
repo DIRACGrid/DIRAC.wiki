@@ -376,3 +376,5 @@ Let's perform this exercise in the python shell.
 
 As you can see the parameters added to the job object are represented in the JDL job description.
 It can now be used together with the **dirac-wms-job-submit** command line tool.
+
+The complete API documentation can be found `here <http://diracgrid.org/files/docs/CodeDocumentation/API/index.html>`_
