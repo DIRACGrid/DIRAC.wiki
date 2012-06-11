@@ -81,12 +81,12 @@ valid proxy using DIRAC commands are shown below.
 
 - After the environment is set up, you are able to create your proxy with the following command::
 
-        proxy-init --group dirac_user 
+        dirac-proxy-init --group dirac_user 
 
 
   For example, with the additional debug option the output must be like the following::
 
-        $ proxy-init --debug --group dirac_user
+        $ dirac-proxy-init --debug --group dirac_user
         Enabling debug output
         Enter Certificate password:
         Proxy lifetime will be 24:00
