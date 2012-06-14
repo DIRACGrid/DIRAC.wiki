@@ -65,11 +65,11 @@ used in data selections.
 
 - Finding files with selection by metadata::
 
-   find <meta selection>
+   find <path> <meta selection>
 
   For example::
 
-   FC:/vo.formation.idgrilles.fr/user/a/atsareg> find ATMetaInt=10,11 ATMetaInt1<15
+   FC:/vo.formation.idgrilles.fr/user/a/atsareg> find /dirac/user ATMetaInt=10,11 ATMetaInt1<15
    Query: {'ATMetaInt': {'in': [10, 11]}, 'ATMetaInt1': {'<': 15}}
    /vo.formation.idgrilles.fr/user/a/atsareg/newDir/wms_output.py
 
