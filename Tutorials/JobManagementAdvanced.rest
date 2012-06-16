@@ -7,8 +7,7 @@
 
 A parametric job allows to submit a set of jobs in one submission command by specifying parameters for each job.
 
-
-To define this parameter the attribute �Parameters� must be defined in the JDL, the values that it can take are:
+To define this parameter the attribute *Parameters* must be defined in the JDL, the values that it can take are:
   - A list (strings or numbers).
   - Or, an integer, in this case the attributes ParameterStart and ParameterStep must be defined as integers 
     to create the list of job parameters. 
@@ -23,29 +22,29 @@ A simple example is to define the list of parameters using a list of values, thi
    JobName = "%s_parametric";
    Arguments = "%s";
    Parameters = {"first","second","third","fourth","fifth"};
-   StdOutput = "StdOut";
-   StdError = "StdErr";
+   StdOutput = "StdOut_%s";
+   StdError = "StdErr_%s";
    InputSandbox = {"testJob.sh"};
    OutputSandbox = {"StdOut_%s","StdErr_%s"};
 
 In this example, 5 jobs will be created corresponding to the *Parameters* list values. Note that other JDL attributes can
 contain "%s" placeholder. For each generated job this placeholder will be replaced by one of the values in the *Parameters* list.
 
-In the next example, the JDL attribute values are used to create a list of 20 integers starting from 1 (ParameterStart) with a step 2 (ParameterStep):::
+In the next example, the JDL attribute values are used to create a list of 20 numbers starting from 1 (ParameterStart) with a step 2 (ParameterStep):::
 
    Executable = "testParametricJob.sh";
-   JobName = "Parametric_%s";
+   JobName = "Parametric_%n";
    Arguments = "%s";  
    Parameters = 20;
    ParameterStart = 1;
    ParameterStep = 2;
-   StdOutput = "StdOut_%s";
-   StdError = "StdErr_%s";
+   ParameterFactor = 1;
+   StdOutput = "StdOut_%j";
+   StdError = "StdErr_%j";
    InputSandbox = {"testJob.sh"};
-   OutputSandbox = {"StdOut_%s","StdErr_%s"};
+   OutputSandbox = {"StdOut_%j","StdErr_%j"};
 
-Therefore, with this JDL job description will be submitted in at once. As in the previous example, the "%s" placeholder
-will be replaced by one of the parameter values.
+Therefore, with this JDL job description 20 jobs will be submitted in at once. As in the previous example, the "%s" placeholder will be replaced by one of the parameter values. Note the new placeholders: %n is replaced by the Parameter sequential number ( 0,1,2,... ); %j is replaced by the DIRAC JobID.
 
 Parametric jobs are submitted as normal jobs, the command output will be a list of the generated job IDs, for example:::
 
