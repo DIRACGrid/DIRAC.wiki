@@ -10,7 +10,7 @@ For more information about various options of installing DIRAC Client see the `G
 
 Download the *dirac-install* script from `here <https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py>`_::
 
-  wget -O dirac-install -np https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py --no-check-certificate
+  wget -O dirac-install -np  https://raw.github.com/DIRACGrid/DIRAC/integration/Core/scripts/dirac-install.py  --no-check-certificate
   chmod +x dirac-install
 
 
