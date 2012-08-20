@@ -1,6 +1,6 @@
 The DIRAC release v6r5 has several new features that are very useful although stay a bit experimental still. However, the release is fully compatible with the old functionality. So, upgrading to v6r5 does not have a risk of using new unstable stuff because it is not used by default adn must be activated through new components installation and CS settings. 
 
-In the following the new features in v6r5 are briefly described. The release notes with the list of all the changes can be found in the `usual place <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC_v6r5>`_ 
+In the following the new features in v6r5 are briefly described. The release notes with the list of all the changes can be found in the `usual place <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasehistory.DIRAC.v6r5.html>`_ 
 
 Executors
 ======================
