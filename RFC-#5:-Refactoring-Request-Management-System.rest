@@ -1,0 +1,6 @@
+Refactoring Request Management System 
+---------------------------------------------
+
+**Authors**: K.Ciba, A.Tsaregorodtsev
+
+**Last Modified**: 11.11.2012
