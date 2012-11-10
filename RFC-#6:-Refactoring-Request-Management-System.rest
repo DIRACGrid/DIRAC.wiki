@@ -4,3 +4,19 @@ Refactoring Request Management System
 **Authors**: K.Ciba, A.Tsaregorodtsev
 
 **Last Modified**: 11.11.2012
+
+Introduction
+=================
+
+The Request Management System (RMS)
+
+Updating the RMS architecture
+==============================
+
+
+RMS Monitoring
+===============
+
+
+Separation of the RequestDB and TransferDB
+============================================
