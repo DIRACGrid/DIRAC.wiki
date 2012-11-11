@@ -8,7 +8,7 @@ Refactoring Request Management System
 Introduction
 =================
 
-The Request Management System (RMS)
+The Request Management System (RMS) is designed for management of simple operations that are performed asynchronously on behalf of users - owners of the tasks. 
 
 Updating the RMS architecture
 ==============================
