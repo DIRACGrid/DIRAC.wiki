@@ -16,8 +16,8 @@ Basic architecture and functionality
 The core of the the RMS system is a request, which holds the information about its creator (DN and group), status, various timestamps (creation time, submission time, last update), job ID to which request belongs to, DIRAC setup and request's name. One request can be made of several sub-requests of various types (i.e. transfer, removal, registration, logupload, diset) and the operations that have to be executed (i.e. replicateAndRegister, registerFile, removeReplica etc.) to process request, source and destination storage elements to use, their statuses, various timestamps, error messages if any and order of their execution. 
 The sub-request itself depending of type and operation can reference several sub-request's files, which again are holding all required bits of informations (i.e. file lfn or pfn or both, it's checksum and size, its GUID, status, error message etc.).
 
-.. image:: https://lh4.googleusercontent.com/-p1WGzOdbvzQ/ULN4wCT9a7I/AAAAAAAAGEA/nsKwXjrchKY/s683/RequestDBOld.png
-   :alt: Current schema of RequestDB
+.. figure:: https://lh4.googleusercontent.com/-p1WGzOdbvzQ/ULN4wCT9a7I/AAAAAAAAGEA/nsKwXjrchKY/s683/RequestDBOld.png
+   :alt: Current schema of the RequestDB.
  
 
 All request information is kept in RequestDB database, which could use two kinds of back-ends: mysql (RequestDBMySQL) and local file system directory (RequestDBFile) through one common service (RequestManagerHandler) that could talk directly to the RequestDB allowing selection, insertion or update of particular request. All those CRUD operations are performed using specialised client interface  (RequestClient). 
