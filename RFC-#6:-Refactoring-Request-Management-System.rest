@@ -18,6 +18,11 @@ The sub-request itself depending of type and operation can reference several sub
 
 .. figure:: https://lh4.googleusercontent.com/-p1WGzOdbvzQ/ULN4wCT9a7I/AAAAAAAAGEA/nsKwXjrchKY/s683/RequestDBOld.png
    :alt: Current schema of the RequestDB.
+
+   Current schema of the RequestDB.
+ 
+
+
  
 
 All request information is kept in RequestDB database, which could use two kinds of back-ends: mysql (RequestDBMySQL) and local file system directory (RequestDBFile) through one common service (RequestManagerHandler) that could talk directly to the RequestDB allowing selection, insertion or update of particular request. All those CRUD operations are performed using specialised client interface  (RequestClient). 
