@@ -18,7 +18,7 @@ The sub-request itself depending of type and operation can reference several sub
 
 .. figure:: https://lh4.googleusercontent.com/-p1WGzOdbvzQ/ULN4wCT9a7I/AAAAAAAAGEA/nsKwXjrchKY/s683/RequestDBOld.png
    :alt: Current schema of the RequestDB.
-   :align: "center"
+   :align: center
 
    Current schema of the RequestDB.
  
