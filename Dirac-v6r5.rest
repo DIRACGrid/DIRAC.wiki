@@ -56,6 +56,21 @@ The Executors are installed in the similar way as other components using *dirac-
 
 Note that Executors **can not** run together with the old style Optimizers. If Executors are put into production, the old Optimizers must be shut down. If it is necessary to resurrect the old Optimizers, the Executors must go down.  
 
+Migrating the JobAgent VOPlugin
+---------------------------------
+
+The *JobAgent* optimizer *VOPlugin* option defines a module that can modify the optimization chain. In the old version the VOPlugin had to contain a class that was instanced passing as parameter a dict containing *JobID*, *ClassAd* and *ConfigPath*. The new version receives *JobState* instead of *ClassAd*. This new object contains all required info about the job and the manifest. The equivalent of *ClassAd* would be the manifest. To get it, execute *JobState.getManifest()*. This method will return an object of type *DIRAC.WorkloadManagement.Client.JobState.JobManifest*. This object contains equivalent functions as *ClassAd* and can also return the manifest in *CFG* format for easier handling. For instance::
+
+  classadJob.get_expression( 'AncestorDepth' ).replace( '"', '' ).replace( 'Unknown', '' )
+
+would be::
+
+  manifest = jobState.getManifest()
+  manifest.getOption( AncestorDepth', '' ).replace( 'Unknown', '' )
+
+
+The expected return of the *VOPlugin* is the same as the old version.
+
 BOINC Computing Element
 ========================
 
