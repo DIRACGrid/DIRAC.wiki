@@ -1,0 +1,2 @@
+Update instructions for the DIRAC v6r6 release
+=================================================
