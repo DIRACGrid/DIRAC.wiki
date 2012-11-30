@@ -69,14 +69,12 @@ The basic ideas within the new API are:
 * class members are defined as python properties (see http://docs.python.org/2/library/functions.html#property) 
 * all classes  are only a smart bags holding properties, no extra functionality except serialisation to SQL and or XML and manipulation/looping helpers of lower level classes (i.e. adding File instance to Operation, adding Operation instance to Request, looping over Operations in Request etc.)  
 * Operation execution order == index in Request::operations list
-* status checking is very easy as you don't have to guess what SubRequests types are there
 * mechanism for status 'calculation' from aggregated classes (i.e. at least one File is in 'Waiting', so Operation.Status is forced to be 'Waiting' too, this also could be propagated higher to Request object)
 * same for request finalisation: should be done automatically when all Operations are 'Done'
-* request should always be read as a whole: Request + all Operations + all Files, partial read should be forbidden
-
+* request should always be read as a whole: Request + all Operations + all Files, partial read should be forbidden 
 
 State machine
-@@@@@@@@@@@@@@
+@@@@@@@@@@@@@
 
 Statuses are somehow special and should be treated separately from all the other properties. In some cases user shouldn't be allow to modify them, i.e. if Operation has got at least one 'Waiting' File, its status cannot be set to 'Done', same for Request with at least one 'Waiting' or 'Queued' Operation).
 
@@ -111,8 +109,7 @@ State machines:
 Request execution engine
 @@@@@@@@@@@@@@@@@@@@@@@@
 
-For execution of request there should be implemented a new class based on Executors component with built-in state machine (possibly using Observer pattern) together with pluggable modules for "operation executors".
-
+For execution of request there should be implemented a new class based on Executors component with built-in state machine (possibly using Observer pattern) together with pluggable modules for "operation executors". This will allow to read request for execution only once. 
 
 RMS Monitoring
 ===============
@@ -126,7 +123,21 @@ Web page
 Separation of the RequestDB and TransferDB
 ==========================================
 
-Separation, moving TransferDB to DataManagement System,
-one to one correspondence of requests and FTS jobs
+The TransferDB is built on top of RequestDB adding several FTS specific tables holding information about scheduled files and FTS jobs properties. 
+
+The FTS processing was implemented in a way that one FTS job should perform a bulk transfer and hence can be made of files from several different requests. This leads to overcomplicated structure of database and python code, while in the reality typical FTS job is transferring only 1 file from one failover request. On the other side of scale there are bulk FTS jobs created from replication transformations, where a typical job is transferring 100 files at once. This leads to conclusion that original implementation wasn't perfect and needs some simplification and refactoring too.
+
+If we allow the situation where each FTS job is transferring files belonging to only one request (which is the case of the majority FTS transfers right now), then it will be completely possible to move out FST specific parts to their own database instance:
+
+
+
+.. figure:: https://lh3.googleusercontent.com/-QoGbWaGooks/ULjGcJpqsCI/AAAAAAAAGHA/s7DxlrncCoE/s792/FTSDB.png
+   :align: center
+   :alt: FTSDB schema.
+
+    Proposed FTS DB schema.
+
+  
+
 
 
