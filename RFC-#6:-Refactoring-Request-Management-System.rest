@@ -146,9 +146,7 @@ The TransferDB is built on top of RequestDB adding several FTS specific tables h
 
 The FTS processing was implemented in a way that one FTS job should perform a bulk transfer and hence can be made of files from several different requests. This leads to overcomplicated structure of database and python code, while in the reality typical FTS job is transferring only 1 file from one failover request. On the other side of scale there are bulk FTS jobs created from replication transformations, where a typical job is transferring 100 files at once. This leads to conclusion that original implementation wasn't perfect and needs some simplification and refactoring too.
 
-If we allow the situation where each FTS job is transferring files belonging to only one request (which is the case for the majority of FTS transfers anyway), then it will be completely possible to move out FST specific parts to their own database instance:
-
-
+If we allow the situation where each FTS job is transferring files belonging to only one request (which is the case for the majority of FTS transfers anyway), then it will be completely possible to move out FTS specific parts to their own database instance (say FTSDB), with minimalistic schema like this:
 
 .. figure:: https://lh3.googleusercontent.com/-QoGbWaGooks/ULjGcJpqsCI/AAAAAAAAGHA/s7DxlrncCoE/s792/FTSDB.png
    :align: center
@@ -156,7 +154,7 @@ If we allow the situation where each FTS job is transferring files belonging to 
 
     Proposed FTS DB schema.
 
-  
+Of course this will require major changes in the DMS systems as well, but as an outcome the new FTS processing will be much simpler, clearer and easier to maintain. Also developer should be aware of and explore all new features provided by FTS3 and gfal2 implementations.
 
-
+All FTS specific changes should be described in a separate RFC.
 
