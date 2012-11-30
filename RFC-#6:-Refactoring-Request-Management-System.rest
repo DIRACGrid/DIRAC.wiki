@@ -120,10 +120,7 @@ The basic RMS components will be the same: a dedicated service (RequestManagerHa
 * low level in the particular property.fset method (type and value checking)
 * high level provided by a special tool (RequestValidator) providing overall logic checks of the request as a whole (i.e. if transfer Operation has at least one File attached etc.)
 
-The RequestValidator could be used as a component inside RequestClient or RequestManagerHandler (need to decide). 
-
-
-  
+The RequestValidator could be used as a component inside RequestClient or RequestManagerHandler (need to decide).   
 
 RMS Monitoring
 ===============
@@ -131,8 +128,14 @@ RMS Monitoring
 Command line tools
 @@@@@@@@@@@@@@@@@@
 
+There should be a set of CLI tools for monitoring request given request name or id. Those should provide a rich set of information (apparently all available) in a human readable format. Also it would be nice to have in place scripts presenting overall status of the system: number of specific requests of a given type waiting to be executed or executed in some time span (i.e. last day history). Some initial work for those have stared recently in context on the LHCbDIRAC project, but at the moment no such exists.
+
+One could also consider to provide a set of CLI tools allowing some basic operations, i.e. request cancelling.  
+ 
 Web page
 @@@@@@@@
+
+The old web page accessible under /jobs/RequestMonitor/display needs to be rewritten to display new structure. It would be nice if using this page user can also create or cancel her own requests. 
 
 Separation of the RequestDB and TransferDB
 ==========================================
