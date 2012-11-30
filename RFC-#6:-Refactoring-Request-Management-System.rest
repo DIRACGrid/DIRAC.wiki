@@ -50,7 +50,6 @@ The most important changes in the new schema are:
 * there is no need to keep RequestType and Operation column as only one bit of information (Operation.Type in the new schema) properly indicates required actions 
 * Files.Md5 and Files.Adler columns are dropped, instead of that there is a new entity holding a checksum type - Files.ChecksumType, while the checksum itself will be kept in Files.Checksum column      
 
-
 Basic objects
 @@@@@@@@@@@@@
 
@@ -63,7 +62,9 @@ The basic ideas within the new API are:
 
 * one python class per one SQL table
 * the API should be lightweight
-* all classes that are in should be used only for holding properties, not for doing some clever operations or processing
+* all class members are named after DB column names 
+* class members are defined as python properties (see http://docs.python.org/2/library/functions.html#property) 
+* all classes  are only a smart bags holding properties, no extra functionality except serialisation to SQL and or XML and manipulation/looping helpers of lower level classes (i.e. adding File instance to Operation, adding Operation instance to Request, looping over Operations in Request etc.)  
 * Operation execution order == index in Request::operations list
 * status checking is very easy as you don't have to guess what SubRequests types are there
 * mechanism for status 'calculation' from aggregated classes (i.e. at least one File is in 'Waiting', so Operation.Status is forced to be 'Waiting' too, this also could be propagated higher to Request object)
