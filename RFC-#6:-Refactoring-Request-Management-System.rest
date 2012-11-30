@@ -36,22 +36,23 @@ Updated Database schema
 As python API will be changed, one should consider this as a great opportunity for refactoring database schema as well.
 
 .. figure:: https://lh5.googleusercontent.com/-U1JGjSnTvQo/ULhppIpxzAI/AAAAAAAAGEs/enA3jzz2VYs/s636/RequestDB.png
-   :alt: Proposed schema of the RequestDB.
+  :alt: Proposed schema of the RequestDB.
 
-    Proposed schema of the RequestDB. 
+   Proposed schema of the RequestDB. 
+
 
 The most important changes in a new schema are:
 
 * all columns holding statuses are ENUM with the well defined set of states  
-* SubRequests table is renamed to Operations, which is better describing table contents 
-* Files.Md5 and Files.Adler colums are dropped, instead of that there is a new entity holding a checksum type - Files.ChecksumType, while the checksum itself will be kept in Files.Checksum column      
+* SubRequests table is renamed to Operations, which better describes this table contents 
+* there is no need to keep RequestType and Operation column as only one bit of information (Operation.Type in the new schema) properly indicates required actions 
+* Files.Md5 and Files.Adler columns are dropped, instead of that there is a new entity holding a checksum type - Files.ChecksumType, while the checksum itself will be kept in Files.Checksum column      
 
-
-
-Operations, ...
 
 Basic objects
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@
+
+
 
 Classes, properties, ...
 Status updates
