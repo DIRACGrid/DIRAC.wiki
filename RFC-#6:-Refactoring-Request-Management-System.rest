@@ -35,10 +35,12 @@ Updated Database schema
 
 As python API will be changed, one should consider this as a great opportunity for refactoring database schema as well.
 
-.. figure:: https://lh5.googleusercontent.com/-U1JGjSnTvQo/ULhppIpxzAI/AAAAAAAAGEs/enA3jzz2VYs/s636/RequestDB.png
-  :alt: Proposed schema of the RequestDB.
 
-   Proposed schema of the RequestDB. 
+.. figure:: https://lh5.googleusercontent.com/-U1JGjSnTvQo/ULhppIpxzAI/AAAAAAAAGEs/enA3jzz2VYs/s636/RequestDB.png
+   :alt: Proposed schema of the RequestDB.
+
+   Proposed schema of the RequestDB.
+
 
 
 The most important changes in a new schema are:
