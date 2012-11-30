@@ -80,17 +80,25 @@ Statuses are somehow special and should be treated separately from all the other
 
 Status propagation should be semi-automatic, i.e. on every change to File.Status, its parent (Operation) should be notified and if possible update its own status (i.e. checking if all children Files are 'Done').
 
+State machines:
+
+* for Request
+
 .. figure:: https://lh4.googleusercontent.com/-m9Fee-vbB18/ULi9jXABtBI/AAAAAAAAGGY/wE9YiY4d2hs/s337/Request-STM.png
    :align: center   
    :alt: Request state machine.
 
    State machine for Request object.
 
+* for Operation
+
 .. figure:: https://lh5.googleusercontent.com/-GsFg7vSJYis/ULi9jfLLJcI/AAAAAAAAGGU/FmYDFfiX778/s499/OperationSTM.png
    :align: center 
    :alt: Operation state machine.
 
    State machine for Operation object.
+
+* for File
 
 .. figure:: https://lh4.googleusercontent.com/-H10l9dRA8jU/ULi9jcNRVWI/AAAAAAAAGGQ/1hSYmQsvui4/s348/FileSTM.png
    :align: center
