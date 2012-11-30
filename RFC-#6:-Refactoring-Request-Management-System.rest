@@ -30,14 +30,22 @@ Updating the RMS architecture
 
 While on database side request is kept in a three closely connected tables (RequestDB.Requests, RequestDB.SubRequests and RequestDB.Files), on the python client side there is only one class available: RequestContainer. This imbalance between SQL and python world leads to not clear, too heavy, error prone and not so easy to use API. 
 
-
 Updated Database schema
 @@@@@@@@@@@@@@@@@@@@@@@
+
+As python API will be changed, one should consider this as a great opportunity for refactoring database schema as well.
 
 .. figure:: https://lh5.googleusercontent.com/-U1JGjSnTvQo/ULhppIpxzAI/AAAAAAAAGEs/enA3jzz2VYs/s636/RequestDB.png
    :alt: Proposed schema of the RequestDB.
 
-    The new schema of the RequestDB. 
+    Proposed schema of the RequestDB. 
+
+The most important changes in a new schema are:
+
+* all columns holding statuses are ENUM with the well defined set of states  
+* SubRequests table is renamed to Operations, which is better describing table contents 
+* Files.Md5 and Files.Adler colums are dropped, instead of that there is a new entity holding a checksum type - Files.ChecksumType, while the checksum itself will be kept in Files.Checksum column      
+
 
 
 Operations, ...
