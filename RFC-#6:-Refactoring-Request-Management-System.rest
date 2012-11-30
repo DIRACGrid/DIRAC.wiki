@@ -59,8 +59,16 @@ Basic objects
 
    Inheritance diagram for Request zoo.
 
+The basic ideas within the new API are:
 
-Classes, properties, ...
+* one python class per one SQL table
+* the API should be lightweight
+* all classes that are in should be used only for holding properties, not for doing some clever operations or processing
+* Operation execution order == index in Request::operations list
+* status checking is very easy as you don't have to guess what SubRequests types are there
+* mechanism for status 'calculation' from aggregated classes (i.e. at least one File is in 'Waiting', so Operation.Status is forced to be 'Waiting' too, this also could be propagated higher to Request object)
+* same for request finalisation: should be done automatically when all Operations are 'Done'
+
 Status updates
 
 State machine
@@ -72,15 +80,13 @@ RMS Monitoring
 ===============
 
 Command line tools
-@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@
 
 Web page
-@@@@@@@@@@
+@@@@@@@@
 
 Separation of the RequestDB and TransferDB
 ==========================================
-
-
 
 Separation, moving TransferDB to DataManagement System,
 one to one correspondence of requests and FTS jobs
