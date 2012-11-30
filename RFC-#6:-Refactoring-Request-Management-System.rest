@@ -43,7 +43,7 @@ As python API will be changed, one should consider this as a great opportunity f
 
 
 
-The most important changes in a new schema are:
+The most important changes in the new schema are:
 
 * all columns holding statuses are ENUM with the well defined set of states  
 * SubRequests table is renamed to Operations, which better describes this table contents 
@@ -54,6 +54,10 @@ The most important changes in a new schema are:
 Basic objects
 @@@@@@@@@@@@@
 
+.. figure:: https://lh4.googleusercontent.com/-spbp0djrDz4/ULh-4Xap3yI/AAAAAAAAGFE/5ereyXWdd0Q/s980/RMS+-Inheritance.png
+   :alt: Proposed schema of the RequestDB.
+
+   Inheritance diagram for Request zoo.
 
 
 Classes, properties, ...
