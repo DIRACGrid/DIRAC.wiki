@@ -17,6 +17,7 @@ The core of the the RMS system is a request, which holds the information about i
 The sub-request itself depending of type and operation can reference several sub-request's files, which again are holding all required bits of informations (i.e. file lfn or pfn or both, it's checksum and size, its GUID, status, error message etc.).
 
 .. figure:: https://lh3.googleusercontent.com/-AEfYpF8blAM/ULN7nNiHslI/AAAAAAAAGEY/DS4zV-cM_Z8/s774/RequestDBOld.png
+   :align: center
    :alt: Current schema of the RequestDB.
 
    Current schema of the RequestDB.
@@ -37,6 +38,7 @@ As python API will be changed, one should consider this as a great opportunity f
 
 
 .. figure:: https://lh5.googleusercontent.com/-U1JGjSnTvQo/ULhppIpxzAI/AAAAAAAAGEs/enA3jzz2VYs/s636/RequestDB.png
+   :align: center
    :alt: Proposed schema of the RequestDB.
 
    Proposed schema of the RequestDB.
@@ -54,6 +56,7 @@ Basic objects
 @@@@@@@@@@@@@
 
 .. figure:: https://lh4.googleusercontent.com/-spbp0djrDz4/ULh-4Xap3yI/AAAAAAAAGFE/5ereyXWdd0Q/s980/RMS+-Inheritance.png
+   :align: center
    :alt: Proposed schema of the RequestDB.
 
    Inheritance diagram for Request zoo.
@@ -77,17 +80,20 @@ Statuses are somehow special and should be treated separately from all the other
 
 Status propagation should be semi-automatic, i.e. on every change to File.Status, its parent (Operation) should be notified and if possible update its own status (i.e. checking if all children Files are 'Done').
 
-.. figure:: https://lh4.googleusercontent.com/-m9Fee-vbB18/ULi9jXABtBI/AAAAAAAAGGY/wE9YiY4d2hs/s337/Request-STM.png   
+.. figure:: https://lh4.googleusercontent.com/-m9Fee-vbB18/ULi9jXABtBI/AAAAAAAAGGY/wE9YiY4d2hs/s337/Request-STM.png
+   :align: center   
    :alt: Request state machine.
 
    State machine for Request object.
 
 .. figure:: https://lh5.googleusercontent.com/-GsFg7vSJYis/ULi9jfLLJcI/AAAAAAAAGGU/FmYDFfiX778/s499/OperationSTM.png
+   :align: center 
    :alt: Operation state machine.
 
    State machine for Operation object.
 
 .. figure:: https://lh4.googleusercontent.com/-H10l9dRA8jU/ULi9jcNRVWI/AAAAAAAAGGQ/1hSYmQsvui4/s348/FileSTM.png
+   :align: center
    :alt: File state machine.
 
    State machine for File object.
