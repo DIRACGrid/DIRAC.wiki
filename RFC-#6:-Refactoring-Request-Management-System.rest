@@ -109,7 +109,21 @@ State machines:
 Request execution engine
 @@@@@@@@@@@@@@@@@@@@@@@@
 
-For execution of request there should be implemented a new class based on Executors component with built-in state machine (possibly using Observer pattern) together with pluggable modules for "operation executors". This will allow to read request for execution only once. 
+For execution of request there should be implemented a new class based on Executors component with built-in state machine (possibly using Observer pattern) together with pluggable modules for "operation executors".
+It will allow to check and force the correct state propagation between Operations. Hopefully there will be possibility to instantiate several executors in case that current set won't be able to process requests at desired speed.
+ 
+Request RW and validation.
+@@@@@@@@@@@@@@@@@@@@@@@@@
+
+The basic RMS components will be the same: a dedicated service (RequestManagerHandler) and client (RequestClient), but their code needs to be reviewed. Also it will be nice to have some validation mechanism in place:  
+
+* low level in the particular property.fset method (type and value checking)
+* high level provided by a special tool (RequestValidator) providing overall logic checks of the request as a whole (i.e. if transfer Operation has at least one File attached etc.)
+
+The RequestValidator could be used as a component inside RequestClient or RequestManagerHandler (need to decide). 
+
+
+  
 
 RMS Monitoring
 ===============
