@@ -72,6 +72,8 @@ The basic ideas within the new API are:
 * status checking is very easy as you don't have to guess what SubRequests types are there
 * mechanism for status 'calculation' from aggregated classes (i.e. at least one File is in 'Waiting', so Operation.Status is forced to be 'Waiting' too, this also could be propagated higher to Request object)
 * same for request finalisation: should be done automatically when all Operations are 'Done'
+* request should always be read as a whole: Request + all Operations + all Files, partial read should be forbidden
+
 
 State machine
 @@@@@@@@@@@@@@
@@ -82,7 +84,7 @@ Status propagation should be semi-automatic, i.e. on every change to File.Status
 
 State machines:
 
-* for Request
+* for Request (no change to the previous implementation)
 
 .. figure:: https://lh4.googleusercontent.com/-m9Fee-vbB18/ULi9jXABtBI/AAAAAAAAGGY/wE9YiY4d2hs/s337/Request-STM.png
    :align: center   
@@ -90,7 +92,7 @@ State machines:
 
    State machine for Request object.
 
-* for Operation
+* for Operation:  new state 'Queued', at a time only one Operation in the Request is marked as 'Waiting', all the others are 'Done' or 'Queued' - this will save system resources, as the only 'selectable' Operations (and hence Requests) are those which are really waiting to be executed (their execution order == Request's current execution order)
 
 .. figure:: https://lh5.googleusercontent.com/-GsFg7vSJYis/ULi9jfLLJcI/AAAAAAAAGGU/FmYDFfiX778/s499/OperationSTM.png
    :align: center 
@@ -106,7 +108,11 @@ State machines:
 
    State machine for File object.
 
-Execution engine with pluggable modules for "operation executors"
+Request execution engine
+@@@@@@@@@@@@@@@@@@@@@@@@
+
+For execution of request there should be implemented a new class based on Executors component with built-in state machine (possibly using Observer pattern) together with pluggable modules for "operation executors".
+
 
 RMS Monitoring
 ===============
