@@ -21,10 +21,6 @@ The sub-request itself depending of type and operation can reference several sub
 
    Current schema of the RequestDB.
  
-
-
- 
-
 All request information is kept in RequestDB database, which could use two kinds of back-ends: mysql (RequestDBMySQL) and local file system directory (RequestDBFile) through one common service (RequestManagerHandler) that could talk directly to the RequestDB allowing selection, insertion or update of particular request. All those CRUD operations are performed using specialised client interface  (RequestClient). 
 
 The execution of requests is done by various specialised agents, each for one request type, i.e. TransferAgent which is processing transfer sub-requests, RemovalAgent for removal, RegistrationAgent of register sub-requests,  DISETForwardingAgent for diset one and so on. The common pattern in agent code is to select sub-requests available for execution, perform some data manipulation to execute defined operation, update statuses in RequestDB and notify request's job when all sub-requests are done.  
@@ -34,9 +30,14 @@ Updating the RMS architecture
 
 While on database side request is kept in a three closely connected tables (RequestDB.Requests, RequestDB.SubRequests and RequestDB.Files), on the python client side there is only one class available: RequestContainer. This imbalance between SQL and python world leads to not clear, too heavy, error prone and not so easy to use API. 
 
+
 Updated Database schema
 @@@@@@@@@@@@@@@@@@@@@@@
 
+.. figure:: https://lh5.googleusercontent.com/-U1JGjSnTvQo/ULhppIpxzAI/AAAAAAAAGEs/enA3jzz2VYs/s636/RequestDB.png
+   :alt: Proposed schema of the RequestDB.
+
+    The new schema of the RequestDB. 
 
 
 Operations, ...
