@@ -111,6 +111,8 @@ Request execution engine
 
 For execution of request there should be implemented a new class based on Executors component with built-in state machine (possibly using Observer pattern) together with pluggable modules for "operation executors".
 It will allow to check and force the correct state propagation between Operations. Hopefully there will be possibility to instantiate several executors in case that current set won't be able to process requests at desired speed.
+
+The built-in state machine should process request as a whole but the same code will be reused inside Operation plugins or File-level processing: higher level state machine (say STM for Request) will be observing lower level (Operation in that case) triggering execution of the next Operation in the list or Request status change when applicable (i.e. all Operations reached their final states).       
  
 Request RW and validation.
 @@@@@@@@@@@@@@@@@@@@@@@@@
