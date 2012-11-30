@@ -70,10 +70,27 @@ The basic ideas within the new API are:
 * mechanism for status 'calculation' from aggregated classes (i.e. at least one File is in 'Waiting', so Operation.Status is forced to be 'Waiting' too, this also could be propagated higher to Request object)
 * same for request finalisation: should be done automatically when all Operations are 'Done'
 
-Status updates
-
 State machine
 @@@@@@@@@@@@@@
+
+Statuses are somehow special and should be treated separately from all the other properties. In some cases user shouldn't be allow to modify them, i.e. if Operation has got at least one 'Waiting' File, its status cannot be set to 'Done', same for Request with at least one 'Waiting' or 'Queued' Operation).
+
+Status propagation should be semi-automatic, i.e. on every change to File.Status, its parent (Operation) should be notified and if possible update its own status (i.e. checking if all children Files are 'Done').
+
+.. figure:: https://lh4.googleusercontent.com/-m9Fee-vbB18/ULi9jXABtBI/AAAAAAAAGGY/wE9YiY4d2hs/s337/Request-STM.png   
+   :alt: Request state machine.
+
+   State machine for Request object.
+
+.. figure:: https://lh5.googleusercontent.com/-GsFg7vSJYis/ULi9jfLLJcI/AAAAAAAAGGU/FmYDFfiX778/s499/OperationSTM.png
+   :alt: Operation state machine.
+
+   State machine for Operation object.
+
+.. figure:: https://lh4.googleusercontent.com/-H10l9dRA8jU/ULi9jcNRVWI/AAAAAAAAGGQ/1hSYmQsvui4/s348/FileSTM.png
+   :alt: File state machine.
+
+   State machine for File object.
 
 Execution engine with pluggable modules for "operation executors"
 
