@@ -12,4 +12,4 @@ In case of upgrade of an already existing installation, the tables must be fille
 
 Rebuilding can take more than an hour for a DB with about 10M entries.
 
-Among other new features can be mentioned command and path completion using _Tab_  
+Among other new features can be mentioned command and path completion using *Tab* key  
