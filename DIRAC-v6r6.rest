@@ -1,1 +1,15 @@
-Update instructions for the DIRAC v6r6 release
+The DIRAC v6r6 release has many new minor features and a large number of bug fixes.
+
+File Catalog
+--------------
+
+The FileCatalog has got the storage usage subsystem which allows to generate instantly
+storage usage reports. This needs special database tables to be filled before usage.
+In case of upgrade of an already existing installation, the tables must be filled
+( one time command ) with the following command in the FileCatalog console:::
+
+   > rebuild storage
+
+Rebuilding can take more than an hour for a DB with about 10M entries.
+
+Among other new features can be mentioned command and path completion using _Tab_  
