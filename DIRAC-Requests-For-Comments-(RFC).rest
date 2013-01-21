@@ -14,3 +14,5 @@ RFC #4: `"Path to executable not found" as the minor status <https://github.com/
 RFC #5: `Resources CS section structure <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%235:-Resources-CS-section-structure>`_
 
 RFC #6: `Refactoring Request Management System <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%236:-Refactoring-Request-Management-System>`_
+
+RFC #7: `Applying JobRequirements during TaskQueue filling <https://github.com/DIRACGrid/DIRAC/wiki/JobRequirements-RFC>`_
