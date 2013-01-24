@@ -1,0 +1,1 @@
+The man new feature in the release is starting to use the Resource Status System for providing status information for the Storage Elements.
