@@ -1,5 +1,4 @@
-ResourceStatusSystem v6r7 installation procedure
-=================================================
+This document describes the basic steps to install, configure, activate and start using the ResourceStatus system of DIRAC.
 
 Setup for BASIC USAGE 
 ------------------------
