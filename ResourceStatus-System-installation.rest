@@ -1,17 +1,17 @@
-================================================================================
 ResourceStatusSystem v6r7 installation procedure
 ================================================================================
 
 Setup for BASIC USAGE 
-=====================
+------------------------
 
 WARNING: If you have doubts about the success of any step, DO NOT ACTIVATE RSS.
+
 WARNING: REPORT FIRST to the DIRAC FORUM ! 
 
 0.- CS Configuration
 
   The configuration for RSS sits under the following path on the CS following the usual
-  /Operations section convention
+  /Operations section convention::
   
     /Operations/Defaults/ResourceStatus
   
