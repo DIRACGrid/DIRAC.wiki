@@ -11,4 +11,8 @@ In order to activate the use of the ResourceStatus system to provide SE status i
 
 Once this is done, the usual SE status setting and lookup scripts will start using the ResourceStatusDB as a source of status information. 
   
+Transformation System
+=======================
+
+Several modifications were made to the Transformation System. Instructions how to update installations using it can be found `here <https://github.com/fstagni/DIRAC/wiki/DIRAC-v6r7:-What%27s-new%3F-How-to-update%3F>`_. 
    
