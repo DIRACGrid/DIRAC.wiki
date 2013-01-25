@@ -3,7 +3,7 @@ The man new feature in the release is starting to use the Resource Status System
 Resource Status System
 =======================
 
-In this release the RSS functionality is partially available. To start using the RSS it should be installed and configured following instructions that you can find `here <https://github.com/DIRACGrid/DIRAC/wiki/RSSInstallation>`_ .
+In this release the RSS functionality is partially available. To start using the RSS it should be installed and configured following instructions that you can find `here <https://github.com/DIRACGrid/DIRAC/wiki/ResourceStatus-System-installation-in-v6r7>`_ .
 
 In order to activate the use of the ResourceStatus system to provide SE status information the following option must be defined in CS in the /Operations section using standard root Operations path::
 
