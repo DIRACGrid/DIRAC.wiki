@@ -16,3 +16,58 @@ Transformation System
 
 Several modifications were made to the Transformation System. Instructions how to update installations using it can be found `here <https://github.com/fstagni/DIRAC/wiki/DIRAC-v6r7:-What%27s-new%3F-How-to-update%3F>`_. 
    
+Selection of VO Catalog services
+==================================
+
+There is now a possibility to select the File Catalog services to be used based on Setup and VO using /Operations configuration section with a usual rules for Operations parameters resolution. The catalogs present in the following section will be available for users <Operations>/Services/FileCatalogs. For example::
+
+   Operations
+   {
+      lhcb
+      {
+         Production
+         {
+            Services
+            {
+               Catalogs
+               {
+                  DIRACFileCatalog
+                  {
+                     Status = Active
+                     AccessType = Read-Write
+                     Master = True
+                  }
+                  LcgFileCatalog
+                  {
+                     Status = Active
+                     AccessType = Write
+                     UseProxy = True 
+                  } 
+               }
+               StorageElements
+               {
+                  CERN-USER
+                  {
+                     UseProxy = True
+                  }
+               } 
+            } 
+         }
+      }  
+   } 
+
+where DIRACFileCatalog and LcgFileCatalog access details are specified as usual in the /Resources section. 
+
+FileCatalogProxy service
+==========================
+
+Note the *UseProxy* option in the example above for LcgFileCatalog. This way one can specify that the catalog should be accessed via a FileCatalogProxy introduced in this release. This allows to access any file catalog, including LFC, using DIRAC specific client/service protocol. It means that the catalog can be accessed without installation of a specific client UI, e.g. gLite UI for the LFC allowing to access these service even on the platforms on which native clients do not exist. To help users specify the same flag in the individual local condiguration the following option can be used, for example::
+
+  /LocalSite/Catalogs/LcfFileCatalog/UseProxy = True
+
+StorageElementProxy service
+=============================   
+
+Similarly to the Catalogs a proxy service exists for the StorageElements. The use of the proxy service can be triggered by the /Operations option as in the example above. In the local configuration, this can be also specified as::
+
+  /LocalSite/StorageElements/CERN-USER/UseProxy = True
