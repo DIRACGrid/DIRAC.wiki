@@ -171,6 +171,9 @@ dirac-admin-user-quota
 dirac-admin-users-with-proxy
 ============================
 
+Framework commands
+@@@@@@@@@@@@@@@@@@@@@
+
 dirac-agent
 ===========
 
