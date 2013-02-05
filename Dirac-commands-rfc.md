@@ -4,6 +4,8 @@ dirac-accounting-decode-fileid
 dirac-accounting-report-cli
 ===========================
 
+This looks to be obsoleted. Some commands are not working, help information is not updated. Is anybody using it
+
 dirac-admin-accounting-cli
 ==========================
 
