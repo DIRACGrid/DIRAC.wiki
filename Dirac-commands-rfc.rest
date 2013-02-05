@@ -1,5 +1,5 @@
-header
-=========
+Accounting commands
+@@@@@@@@@@@@@@@@@@@@@@@@@
 
 dirac-accounting-decode-fileid
 ================================
@@ -7,7 +7,10 @@ dirac-accounting-decode-fileid
 dirac-accounting-report-cli
 ===========================
 
-This looks to be obsoleted. Some commands are not working, help information is not updated. Is anybody using it
+This looks to be obsoleted. Some commands are not working, help information is not updated. Is anybody using it ?
+
+Administrator commands
+@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 dirac-admin-accounting-cli
 ==========================
