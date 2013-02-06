@@ -195,6 +195,112 @@ dirac-compile-externals
 dirac-config-ce
 ===============
 
+dirac-configure
+===============
+
+dirac-create-distribution-tarball
+=================================
+
+dirac-create-svn-branch
+=======================
+
+Obsoleted ?
+
+dirac-create-svn-tag
+====================
+
+Obsoleted ?
+
+dirac-deploy-scripts
+====================
+
+dirac-distribution
+==================
+
+dirac-distribution-create-tarball
+=================================
+
+dirac-executor
+==============
+
+dirac-externals-requirements
+============================
+
+dirac-fix-ld-library-path
+=========================
+
+dirac-fix-mysql-script
+======================
+
+dirac-framework-ping-service
+============================
+
+dirac-info
+==========
+
+dirac-install
+=============
+
+dirac-install-agent
+===================
+
+dirac-install-db
+================
+
+dirac-install-executor
+======================
+
+dirac-install-mysql
+===================
+
+dirac-install-service
+=====================
+
+dirac-install-web-portal
+========================
+
+dirac-monitoring-get-components-status
+======================================
+
+dirac-rest-register-client
+==========================
+
+dirac-rest-server
+=================
+
+dirac-restart-component
+=======================
+
+dirac-restart-mysql
+===================
+
+dirac-service
+=============
+
+dirac-setup-site
+================
+
+dirac-start-component
+=====================
+
+dirac-start-mysql
+=================
+
+dirac-status-component
+======================
+
+dirac-stop-component
+====================
+
+dirac-stop-mysql
+================
+
+dirac-version
+=============
+
+Configuration commands
+@@@@@@@@@@@@@@@@@@@@@@@@
+
 dirac-configuration-cli
 =======================
 
@@ -207,26 +313,8 @@ dirac-configuration-dump-local-cache
 dirac-configuration-shell
 =========================
 
-dirac-configure
-===============
-
-dirac-create-distribution-tarball
-=================================
-
-dirac-create-svn-branch
-=======================
-
-dirac-create-svn-tag
-====================
-
-dirac-deploy-scripts
-====================
-
-dirac-distribution
-==================
-
-dirac-distribution-create-tarball
-=================================
+DataManagement commands
+@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 dirac-dms-add-file
 ==================
@@ -318,65 +406,23 @@ dirac-dms-user-lfns
 dirac-dms-user-quota
 ====================
 
-dirac-executor
-==============
-
-dirac-externals-requirements
+dirac-stager-monitor-request
 ============================
 
-dirac-externals-requirements.err
-================================
-
-dirac-externals-requirements.out
-================================
-
-dirac-fix-ld-library-path
-=========================
-
-dirac-fix-mysql-script
-======================
-
-dirac-framework-ping-service
-============================
-
-dirac-info
-==========
-
-dirac-install
-=============
-
-dirac-install-agent
-===================
-
-dirac-install-db
-================
-
-dirac-install-executor
-======================
-
-dirac-install-mysql
-===================
-
-dirac-install-service
-=====================
-
-dirac-install-web-portal
+dirac-stager-stage-files
 ========================
 
-dirac-install.
-==============
+dirac-utils-file-adler
+======================
 
-dirac-jobexec
-=============
+dirac-utils-file-md5
+====================
 
-dirac-monitoring-get-components-status
-======================================
+Security commands
+@@@@@@@@@@@@@@@@@@@
 
 dirac-myproxy-upload
 ====================
-
-dirac-platform
-==============
 
 dirac-proxy-get-uploaded-info
 =============================
@@ -390,20 +436,14 @@ dirac-proxy-init
 dirac-proxy-upload
 ==================
 
+dirac-platform
+==============
+
 dirac-repo-monitor
 ==================
 
-dirac-rest-register-client
-==========================
-
-dirac-rest-server
-=================
-
-dirac-restart-component
-=======================
-
-dirac-restart-mysql
-===================
+ResourceStatus commands
+@@@@@@@@@@@@@@@@@@@@@@@@
 
 dirac-rss-list-status
 =====================
@@ -429,32 +469,8 @@ dirac-rss-sync
 dirac-rss-synch-init
 ====================
 
-dirac-service
-=============
-
-dirac-setup-site
-================
-
-dirac-stager-monitor-request
-============================
-
-dirac-stager-stage-files
-========================
-
-dirac-start-component
-=====================
-
-dirac-start-mysql
-=================
-
-dirac-status-component
-======================
-
-dirac-stop-component
-====================
-
-dirac-stop-mysql
-================
+Transformation commands
+@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 dirac-transformation-archive
 ============================
@@ -474,13 +490,10 @@ dirac-transformation-resolve-problematics
 dirac-transformation-verify-outputdata
 ======================================
 
-dirac-utils-file-adler
-======================
+WorkloadManagement commands
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-dirac-utils-file-md5
-====================
-
-dirac-version
+dirac-jobexec
 =============
 
 dirac-wms-cpu-normalization
