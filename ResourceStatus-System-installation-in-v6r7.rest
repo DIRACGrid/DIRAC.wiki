@@ -103,4 +103,4 @@ There are few agents that are required:
     - SummarizeLogsAgent
     - DatabaseCleanerAgent   
 
-Please, install them and make sure they are up and running.
+Please, install them and make sure they are up and running. Old agents, like the *InspectorAgent(s) can be safely removed.
