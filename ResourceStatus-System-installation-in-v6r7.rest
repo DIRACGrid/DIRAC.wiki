@@ -32,7 +32,7 @@ For a more detailed explanation, take a look to the official documentation:
 1.- Fresh DB 
 ===============
 
-Needs a fresh DB installation. Only `ResourceStatusDB` is needed. Information on former ResourceStatusDB can be discarded. Delete the old database tables. If there is no old database, just install a new one as follows::
+Needs a fresh DB installation. Only `ResourceStatusDB` is needed. Information on former ResourceStatusDB can be discarded. Delete the old database tables. If there is no old database, just install a new one, either using the dirac-admin-sysadmin-cli or directly from the machine as follows::
 
     $ dirac-install-db ResourceStatusDB
 
