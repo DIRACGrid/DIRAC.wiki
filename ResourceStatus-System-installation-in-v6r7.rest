@@ -39,14 +39,14 @@ Needs a fresh DB installation. Only `ResourceStatusDB` is needed. Information on
 2.- Generate DB tables
 =======================
 
-Issue the command to populate the DB with the tables that are actually going to be used::
+While connected to the DB machine, issue the command to populate the DB with the tables that are actually going to be used::
 
     $ dirac-rss-setup -o LogLevel=INFO
 
 3.- Run service(s)
 =======================
 
-RSS - basic - needs the following service to be up and running: ResourceStatusSystem/ResourceStatus, please install it and make sure it is running.  
+RSS - basic - needs the following service to be up and running: ResourceStatusSystem/ResourceStatus, please install it using the dirac-admin-sysadmin-cli command, and make sure it is running.  
 
 4.- Populate tables
 =====================  
