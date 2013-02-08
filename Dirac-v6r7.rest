@@ -71,3 +71,8 @@ StorageElementProxy service
 Similarly to the Catalogs a proxy service exists for the StorageElements. The use of the proxy service can be triggered by the /Operations option as in the example above. In the local configuration, this can be also specified as::
 
   /LocalSite/StorageElements/CERN-USER/UseProxy = True
+
+Other changes
+==============
+
+*/DIRAC/VOPolicy/OutputDataModule* option moved to *<Operations>/Transformations/OutputDataModule* to allow per VO specification of this setting.
