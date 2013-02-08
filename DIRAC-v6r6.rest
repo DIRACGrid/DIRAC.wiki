@@ -47,3 +47,8 @@ TransformationManagement
 --------------------------
 
 The TransformationAgent is made multithreaded to speed up transformation treatment
+
+Other changes
+---------------
+
+*/DIRAC/VOPolicy/OutputDataModule* option moved to *<Operations>/Transformations/OutputDataModule* to allow per VO specification of this setting.
