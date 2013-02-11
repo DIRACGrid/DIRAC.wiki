@@ -29,7 +29,7 @@ There is now a possibility to select the File Catalog services to be used based 
          {
             Services
             {
-               Catalogs
+               FileCatalogs
                {
                   DIRACFileCatalog
                   {
