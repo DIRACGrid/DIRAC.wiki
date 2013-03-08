@@ -1,0 +1,6 @@
+Author: A.Tsaregorodtsev
+
+Last Modified: 8.03.2013
+
+In various production activities it is necessary to associate a given set of resources to sites and vice versa. For example, Storage Elements that are allowed for access from a given Site within a given activity. Obviously activities can depend on a VO and Setup. Therefore, it is suitable to describe those associations ( mappings ) in the /Operations section of the Configuration Service.
+ 
