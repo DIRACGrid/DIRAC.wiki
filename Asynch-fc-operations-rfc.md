@@ -1,0 +1,3 @@
+It would be nice to have asynchronous operation for file deletion (and replications). That would reduce the time needed to run those operation on the client side. For this to work, file status should be used, and the files that are being deleted should hod a status indicating they are being removed, and made by default invisible in the FC. Users should still be able to get all files if really needed. 
+
+This asynchronous operations would also allow recovering from a mistake (grace period). 
