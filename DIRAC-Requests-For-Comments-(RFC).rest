@@ -19,4 +19,4 @@ RFC #7: `Applying JobRequirements during TaskQueue filling <https://github.com/D
 
 RFC #8: `Review of dirac command line tools <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Commands-RFC>`_
 
-RFC #9: Description and usage of Site to Resource mappings  <https://github.com/DIRACGrid/DIRAC/wiki/Site-Resource-Mapping-RFC>`_
+RFC #9: `Description and usage of Site to Resource mappings  <https://github.com/DIRACGrid/DIRAC/wiki/Site-Resource-Mapping-RFC>`_
