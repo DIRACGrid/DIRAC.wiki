@@ -18,3 +18,5 @@ RFC #6: `Refactoring Request Management System <https://github.com/DIRACGrid/DIR
 RFC #7: `Applying JobRequirements during TaskQueue filling <https://github.com/DIRACGrid/DIRAC/wiki/JobRequirements-RFC>`_
 
 RFC #8: `Review of dirac command line tools <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Commands-RFC>`_
+
+RFC #9: Description and usage of Site to Resource mappings  <https://github.com/DIRACGrid/DIRAC/wiki/Site-Resource-Mapping-RFC>`_
