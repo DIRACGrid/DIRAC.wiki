@@ -13,6 +13,7 @@ The proposed CS structure for describing mappings is illustrated by the followin
     SiteToStorageMapping {
       Close {
          CERN.ch = CERN-disk, CERN-DST
+         UseLocalResources = True
       }
       MCDataUpload
       {
@@ -27,7 +28,7 @@ The proposed CS structure for describing mappings is illustrated by the followin
     }
   }   
  
-As it is seen in the example, there can different mappings defined with arbitrary names used in different VO's production systems. Also Production and Certification setups can use different mappings.
+As it is seen in the example, there can different mappings defined with arbitrary names used in different VO's production systems. Also Production and Certification setups can use different mappings. *UseLocalResources* flag suggests that eligible resources belonging to the site must be added to the resulting set of mapped resources. 
 
 In the code the mappings are accessed with a dedicated helper similar to Operations or Resources helpers::
 
