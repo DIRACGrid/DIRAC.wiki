@@ -4,8 +4,8 @@ Last Modified: 8.03.2013
 
 In various production activities it is necessary to associate a given set of resources to sites and vice versa. For example, Storage Elements that are allowed for access from a given Site within a given activity. Obviously activities can depend on a VO and Setup. Therefore, it is suitable to describe those associations ( mappings ) in the /Operations section of the Configuration Service.
 
-Mappings in the /Operations
-============================
+Mappings in the /Operations section
+====================================
 
 The proposed CS structure for describing mappings is illustrated by the following example::
 
@@ -37,3 +37,10 @@ In the code the mappings are accessed with a dedicated helper similar to Operati
   result = resourceMapping.getMapping( 'Close', site )
   if result['OK']:
     storageElements = result['Value']
+
+The helper will take into account the mappings defined in the <Operations> sections but will also return only the resources eligible for usage by the given VO. That is why this functionality does not seem to be suitable for Operations() or Resources() helpers alone and should be better provided in a separate helper.
+
+Similar mappings can be defined for other types of Resources if needed. Then the getMapping() function can be instrumented with the resource type parameter::
+
+  resourceMapping = ResourceMapping( vo = vo )  
+  result = resourceMapping.getMapping( 'Close', site, resourceType = 'Storage' )
