@@ -3,4 +3,37 @@ Author: A.Tsaregorodtsev
 Last Modified: 8.03.2013
 
 In various production activities it is necessary to associate a given set of resources to sites and vice versa. For example, Storage Elements that are allowed for access from a given Site within a given activity. Obviously activities can depend on a VO and Setup. Therefore, it is suitable to describe those associations ( mappings ) in the /Operations section of the Configuration Service.
+
+Mappings in the /Operations
+============================
+
+The proposed CS structure for describing mappings is illustrated by the following example::
+
+  <Operations> {
+    SiteToStorageMapping {
+      Close {
+         CERN.ch = CERN-disk, CERN-DST
+      }
+      MCDataUpload
+      {
+         Manchester.uk = RAL-DST
+         Imperial.uk = RAL-DST
+         PIC.es = IN2P3-DST
+      }
+      NeverUse
+      {
+         IHEP.cn = CERN-tape
+      }
+    }
+  }   
  
+As it is seen in the example, there can different mappings defined with arbitrary names used in different VO's production systems. Also Production and Certification setups can use different mappings.
+
+In the code the mappings are accessed with a dedicated helper similar to Operations or Resources helpers::
+
+  from DIRAC.ConfigurationSystem.Client.Helpers.ResourceMapping import ResourceMapping
+  ...
+  resourceMapping = ResourceMapping( vo = vo )  
+  result = resourceMapping.getMapping( 'Close', site )
+  if result['OK']:
+    storageElements = result['Value']
