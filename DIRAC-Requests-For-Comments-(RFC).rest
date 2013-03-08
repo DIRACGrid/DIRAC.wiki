@@ -20,3 +20,7 @@ RFC #7: `Applying JobRequirements during TaskQueue filling <https://github.com/D
 RFC #8: `Review of dirac command line tools <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Commands-RFC>`_
 
 RFC #9: `Description and usage of Site to Resource mappings  <https://github.com/DIRACGrid/DIRAC/wiki/Site-to-Resource-Mapping-rfc>`_
+
+RFC #10: `Asynchronous File Catalog operations <https://github.com/DIRACGrid/DIRAC/wiki/Asynch-FC-operations-rfc>`_
+
+RFC #11: `Deleting files in an ancestor/daughter relationship <https://github.com/DIRACGrid/DIRAC/wiki/Ancestor-FC-fixing-rfc>`_ 
