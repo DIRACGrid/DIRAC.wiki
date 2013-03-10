@@ -18,7 +18,65 @@ The described standard matching mechanism is very efficient but is rather limite
 Resources specification
 ========================
 
-As described in RFC #5 the new Resources description schema in the CS allows to specify arbitrary parameters at each level ( Site, Computing Element, Queue ) valid for all the VOs that can use the resources as well as parameters valid for a given VO. 
+As described in RFC #5 the new Resources description schema in the CS allows to specify arbitrary parameters at each level ( Site, Computing Element, Queue ) valid for all the VOs that can use the resources as well as parameters valid for a given VO. These parameters can be used in order to select a set of resources according to certain specification using the *Resources* Configuration helper. For example::
+
+  result = Resources( vo = vo ).getEligibleNodes( 'Queue', ceSelectDict, queueSelectDict )
+  
+As a result, a tree structure ( nested dictionaries ) is returned starting from the *Site* level. This structure allows to construct a list of eligible Sites, CEs and Queues with respect to the given selection criteria. It is important to note that queues are inheriting parameters from their computing elements and sites, computing elements are inheriting their parameters from the sites. Queues can override the specification on the computing element or site level of the queue value is more specific than the one of its parent.
+
+Job Description
+================
+
+In the job description which is usually done in a form of a JDL, but can be a new, CFG format based structure, the specific job requirements can be described  in a special section, called *Requirements*. For example:
+
+  [
+     Executable = "my_executable";
+     ...
+     Requirements = [
+        SoftwareTag = { "AppVersion1","AppVersion2" };
+        CPUModel = "Intel Xeon";
+        MaxMemory = 4000;
+     ]
+  ]
+
+The parameters specification in the *Requirements* section must allow selection of the eligible queues. In particular, the following rules apply:
+
+- if a parameter is specified in the job *Requirements* section and is not present in the resource description, the resources is not eligible for the job; 
+- if the parameter value is a list, resources having one of this values in their description are eligible;
+- if the parameter name starts with "Max" prefix, the resource selection criteria is applied  with "greater than" comparison operator. For example, if a job specifies *MaxMemory = 4000*, then a resource must have *MaxMemory >= 4000* to be eligible for the job. Similar rule applies to the parameter names starting with the *Min* prefix but applying "less than" operation.    
+
+Applying job requirements
+===========================
+
+The job requirements are applied in two steps. First a list of eligible queues is evaluated and stored in the database as a *SubmitPool* object. Second, each pilot is instrumented with a method to determine the list of SubmitPools that it is eligible for. Finally, the matching is done using the standard mechanism using the SubmitPool TQ parameter.
+
+Processing job requirements
+------------------------------
+
+When a new job arrives to the JobManager it goes through a chain of Optimizer executors which are checking the job validity and prepare its entry into the Task Queue. In case the job specifies *Requirements* as described above, a special executor performs the following actions:
+
+- extracts the job requirements, orders them alphabathically and creates a unique hash of the given set of requirements. This hash value will be refered to as the *SubmitPool* identifier;
+- the job requirements are stored in a special *SubmitPools* table ( see below ) with the hash as a primary key;
+- eligible queues and sites are obtained for the given requirements using the Resources helper as described above;
+- the queues eligible to this set of job requirements are stored in a special table which defines the *SubmitPool* to queues correspondence, where the queue is defined by its Site/CEName/QueueName set of names;
+- the list of eligible sites can be added to the *Site* job description parameter;
+- the *SubmitPool* parameter of the job description is given the value of the identifier corresponding to the job requirements
+
+Instrumenting pilots with SubmitPool data
+------------------------------------------
+
+There are two cases: pilots submitted by SiteDirectors and by TaskQueueDirectors. In both cases the Matcher service interface getSubmitPoolsForQueue() is used. However in the case of SiteDirectors it is putting less load on the Matcher service as one call is made for a bunch of submitted pilots.
+
+SiteDirectors
+@@@@@@@@@@@@@@
+
+SiteDirectors are submitting pilots to a certain queue. At this moment they interrogate the Matcher service with the query getSubmitPoolsForQueue() which returns all the defined SubmitPools ( if any ) for the queue. The so obtained list of SubmitPools is included into the pilot arguments while submission and is used by the pilot directly to pass to the Matcher when asking for jobs.
+
+TaskQueueDirectors
+@@@@@@@@@@@@@@@@@@@@@
+
+When pilots are submitted by TaskQueueDirectors there is no way to know in which queue they will be running. Therefore, such pilots will make a getSubmitPoolsForQueue() query to Matcher service presenting the queue that thay happen to run in. Once the list of SubmitPools is obtained, it can be used in the job requests.   
+ 
 
 Initial draft below
 ====================
