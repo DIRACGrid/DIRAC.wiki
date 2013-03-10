@@ -77,6 +77,18 @@ TaskQueueDirectors
 
 When pilots are submitted by TaskQueueDirectors there is no way to know in which queue they will be running. Therefore, such pilots will make a getSubmitPoolsForQueue() query to Matcher service presenting the queue that thay happen to run in. Once the list of SubmitPools is obtained, it can be used in the job requests.   
  
+Other considerations
+=====================
+
+Keeping SubmitPool definitions up to date
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+The proposed solution implies that the computing resources properties are not changing often, only static parameters can be used. Still site parameters can change after the jobs are submitted but are not yet picked up by the pilots. In this case, either a no more eligible resource can pick up a job which will likely fail or an eligible resource will not be able to pick up a job. In order to minimize failures of this kind, the SubmitPool to queue mapping which is stored in the TaskQueueDB, should be refreshed at regular intervals ( for example each 15 minutes ). The SubmitPool definition in the database should have a time stamp of its last update.
+
+Cleaning SubmitPools
+@@@@@@@@@@@@@@@@@@@@
+
+When no more jobs corresponding to a given SubmitPool are available in the TaskQueue, the SubmitPool should be removed from the database. This should not be done necessarily as soon as the last job defining the SubmitPool is picked up ( it can be rescheduled soon after ). Rather the SubmitPools can be cleaned up by a dedicated agent running at regular intervals.
 
 Initial draft below
 ====================
