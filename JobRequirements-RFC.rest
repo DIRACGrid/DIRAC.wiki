@@ -11,7 +11,7 @@ User jobs can specify various requirements to the resources to be eligible for t
 - Platform
 - CPUTime  
 
-If the these parameters are specified in the job description, they are added to the definition of the corresponding Task Queue ( TQ ). The pilots are providing the resource description which is matched against TQs by the Matcher service.
+If these parameters are specified in the job description, they are added to the definition of the corresponding Task Queue ( TQ ). The pilots are providing the resource description which is matched against TQs by the Matcher service.
 
 The described standard matching mechanism is very efficient but is rather limited as well. Not all the requirements can be expressed in terms of predefined job parameters. New activities can require new resources specification that can be requested by the users jobs. Examples are: preinstalled software tags, specific services available on site, e.g. databases, memory available for jobs, CPU models, etc. Therefore there is a necessity to add more non-predefined characterisitics to the resources ( sites, CEs, queues ) that can be used in the job requirements without changing the code and the schema of the TQ database. In the present RFC, we present a proposal for such mechanism.    
 
@@ -28,7 +28,7 @@ Job Description
 ================
 
 In the job description which is usually done in a form of a JDL, but can be a new, CFG format based structure, the specific job requirements can be described  in a special section, called *Requirements*. For example:
-
+```
   [
      Executable = "my_executable";
      ...
@@ -38,7 +38,7 @@ In the job description which is usually done in a form of a JDL, but can be a ne
         MaxMemory = 4000;
      ]
   ]
-
+```
 The parameters specification in the *Requirements* section must allow selection of the eligible queues. In particular, the following rules apply:
 
 - if a parameter is specified in the job *Requirements* section and is not present in the resource description, the resources is not eligible for the job; 
