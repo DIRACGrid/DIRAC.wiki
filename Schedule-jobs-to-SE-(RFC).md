@@ -24,5 +24,6 @@ Proposed implementation
  * **AllowDataDownload**: Defines how data can be retrieved. Either direct access to the SE or allow downloading data to the WN for local processing. By default is false.
  * **InputSE**: Defines a list of SEs where the data has to be accessed from. All the InputData have to have a replica in one of the requested SEs. By default this value is undefined. This is equivalent to a list with all SEs.
 
-
-Todo finish when days have more than 24 hours
+ When the job goes through the optimization chain, if **InputSE** is defined, all the usable replicas are reduced to the ones in the requested SEs. 
+ 
+ At matching time, the JobAgent has to present a list of all Local and Close SEs (Close SEs being SEs from which the job can download data). If the manifest required **InputSE** these will be matched against the ones presented by the JobAgent. If **AllowDataDownload** is set to True all the SEs presented by the JobAgent will be considered, otherwise only he Local ones will be used for the Matching.
