@@ -35,7 +35,7 @@ In the job description which is usually done in a form of a JDL, but can be a ne
      Requirements = [
         SoftwareTag = { "AppVersion1","AppVersion2" };
         CPUModel = "Intel Xeon";
-        MaxMemory = 4000;
+        Memory = 4000;
      ]
   ]
 ```
@@ -43,7 +43,7 @@ The parameters specification in the *Requirements* section must allow selection 
 
 - if a parameter is specified in the job *Requirements* section and is not present in the resource description, the resources is not eligible for the job; 
 - if the parameter value is a list, resources having one of this values in their description are eligible;
-- if the parameter name starts with "Max" prefix, the resource selection criteria is applied  with "greater than" comparison operator. For example, if a job specifies *MaxMemory = 4000*, then a resource must have *MaxMemory >= 4000* to be eligible for the job. Similar rule applies to the parameter names starting with the *Min* prefix but applying "less than" operation.    
+- parameters can have numerical values that should be compared to the resource capacity, e.g. Memory in the example above. The parameter type can be deduced from the parameter description in the *JobDescription* section of the <Operations> configuration. In this case, the resource capacity should be greater than the job requirement.
 
 Applying job requirements
 ===========================
