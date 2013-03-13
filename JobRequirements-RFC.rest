@@ -4,7 +4,7 @@ Authors: S.Poss, A.Tsaregorodtsev
 
 Last Modified: 9.03.2013
 
-User jobs can specify various requirements to the resources to be eligible for the job execution. In most cases these requirements are specified as reserved keywords in the job description ( JDl ). The keywords are:
+User jobs can specify various requirements to the resources to be eligible for the job execution. In most cases these requirements are specified as reserved keywords in the job description ( JDL ). The keywords are:
 
 - Site
 - BannedSite
