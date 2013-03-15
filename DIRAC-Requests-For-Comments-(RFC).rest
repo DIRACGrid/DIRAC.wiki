@@ -24,3 +24,5 @@ RFC #9: `Description and usage of Site to Resource mappings  <https://github.com
 RFC #10: `Asynchronous File Catalog operations <https://github.com/DIRACGrid/DIRAC/wiki/Asynch-FC-operations-rfc>`_
 
 RFC #11: `Deleting files in an ancestor/daughter relationship <https://github.com/DIRACGrid/DIRAC/wiki/Ancestor-FC-fixing-rfc>`_ 
+
+RFC #12: `Schedule jobs to SE <https://github.com/DIRACGrid/DIRAC/wiki/Schedule-jobs-to-SE-(RFC)>`_
