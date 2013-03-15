@@ -28,22 +28,35 @@ The proposed CS structure for describing mappings is illustrated by the followin
          IHEP.cn = CERN-tape
       }
     }
+    SiteToDBServerMapping
+    {
+      ProductionConditions
+      {
+        Manchester.uk = RAL-Oracle
+        LAL.fr = IN2P3-MySQL
+      }
+    }
   }   
  
-As it is seen in the example, there can different mappings defined with arbitrary names used in different VO's production systems. Also Production and Certification setups can use different mappings. *UseLocalResources* flag suggests that eligible resources belonging to the site must be added to the resulting set of mapped resources. 
+As it is seen in the example, the mappings have the following properties:
+
+- there can be different mappings defined with arbitrary names used in different VO's production systems
+- mapping can be defined for any "Resource Type"
+- mappings can be defined independently for different Setups, e.g. Production and Certification 
+- *UseLocalResources* flag suggests that eligible resources belonging to the site must be added to the resulting set of mapped resources 
 
 In the code the mappings are accessed with a Operations helper::
 
   from DIRAC.ConfigurationSystem.Client.Helpers.Operations import Operations
   ...
   operationsHelper = Operations( vo = vo )  
-  result = operationsHelper.getMapping( 'Close', site )
+  result = operationsHelper.getSiteMapping( 'Storage', 'Close' )
   if result['OK']:
-    storageElements = result['Value']
+    storageElementsForCERN = result['Value'].get('CERN.ch',[])
+
+  result = operationsHelper.getResourceMapping( 'Storage', 'Close' )
+  if result['OK']:
+    sitesUsingRDSTatCERN = result['Value'].get('CERN-RDST',[]) 
 
 The helper will take into account the mappings defined in the <Operations> sections but will also return only the resources eligible for usage by the given VO. To do that the Operations helper will use internally the Resources helper.
 
-Similar mappings can be defined for other types of Resources if needed. Then the getMapping() function can be instrumented with the resource type parameter::
-
-  operationsHelper = Operations( vo = vo )  
-  result = operationsHelper.getMapping( 'Close', site, resourceType = 'Storage' )
