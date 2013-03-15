@@ -1,4 +1,4 @@
-RFC #8
+RFC #12
 
 Authors: R.Graciani, A.Casajús
 
