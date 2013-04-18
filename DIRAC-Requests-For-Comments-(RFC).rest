@@ -26,3 +26,5 @@ RFC #10: `Asynchronous File Catalog operations <https://github.com/DIRACGrid/DIR
 RFC #11: `Deleting files in an ancestor/daughter relationship <https://github.com/DIRACGrid/DIRAC/wiki/Ancestor-FC-fixing-rfc>`_ 
 
 RFC #12: `Schedule jobs to SE <https://github.com/DIRACGrid/DIRAC/wiki/Schedule-jobs-to-SE-(RFC)>`_
+
+RFC #13: `Gathering some reusable functions in a utilities package <https://github.com/DIRACGrid/DIRAC/wiki/Gathering-some-reusable-functions-in-a-utilities-package-(RFC)>`_
