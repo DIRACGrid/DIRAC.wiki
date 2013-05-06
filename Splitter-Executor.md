@@ -14,9 +14,9 @@ Last Modified: 2013-05-06
  * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/angry_face.png|width=20px]]: Needs *n* job submissions
  * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/angry_face.png|width=20px]]: Can't cache results
 
-2. JobManager splitting: As soon as DIRAC's JobManager gets the job, it divides the job as required and returns a list of jids
+2. JobManager splitting: As soon as DIRAC's JobManager gets the job, it divides the job as required and returns a list of job ids
  * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/blush.png|width=20px]]: Client doesn't have to do the splitting
- * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/blush.png|width=20px]]: Client receives all the jids at submission time
+ * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/blush.png|width=20px]]: Client receives all the job ids at submission time
  * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/angry_face.png|width=20px]]: Takes *a lot* of time and slows other submissions
  * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/angry_face.png|width=20px]]: It's very restrictive on what can be done. 
  * [[https://raw.github.com/Genshin/PhantomOpenEmoji/master/lib/images/png64/angry_face.png|width=20px]]: Difficult to extend the functionality
@@ -27,15 +27,39 @@ We'd like to get the best of both worlds. Fast job submission, extendable splitt
 
  Users should be able to send a job, define how it has to be divided and let DIRAC do the splitting. The job manifest should include all the necessary information for DIRAC to know how to split it. But instead of the JobManager dividing the job, it should be stored in the JobDB and divided asynchronously. 
 
- DIRAC will not know a priori how many jobs will be generated. That means that users will now know at submission time all the jids. But they will be able to request that information once the job has been divided.
+ DIRAC will not know a priori how many jobs will be generated. That means that users will now know at submission time all the job ids. But they will be able to request that information once the job has been divided.
 
  The Job splitting will be done by specific modules. Each module will divide the job in a different way. Users will define which module they want DIRAC to use when dividing their job. For instance, one module can do parametric jobs just like the JobManager does, another one can divide Input Data based on where it is... Any DIRAC extension can make their own modules if needed.
 
 # Proposed implementation
 
+ When a job is received by the *JobManager*, it will do minimal checks, store it into the *JobDB* and return the resulting job id. It will **not** do any splitting and will always return one job id if the submission has been successful.
+
+ Jobs will define which module has to be used when splitting them by defining a *Splitter* option in the manifest. The value of this option is the name of the module to use. *Splitter=Parametric* will use the _ParametricSplitter_ module to divide it.
+
+ Since each module can require the job to be in a different step of the optimization chain, they have to define after which optimizer they can work. For instance, the *ParametricSplitter* can divide the job right after the *JobPath* since it does not require any extra information. On the other hand a splitter module that requires *Input Data* information will have to run after the *InputDataResolution* optimizer.
+
+ Once the *JobPath* optimizers gets any job, it will look if it has the *Splitter* option defined in the manifest. If it is not there, it will proceed as usual. If it is defined, the *JobPath* will load the requested module (*ParametricSplitter* in the example) and check after what optimizer they can work. In that position the *JobPath* will insert the new *Splitter* optimizer. As an example:
+
+For Jobs with *Splitter=Parametric*, since *ParametricSplitter* can work after the *JobPath* optimizer:
+
+    Before:
+    OptimizationChain: JobPath -> JobSanity -> JobScheduling
+
+    After:
+    OptimizationChain: JobPath -> Splitter -> JobSanity -> JobScheduling
+     
+Once the job reaches the *Splitter* optimizer, the requested splitting module will be loaded and used to split the job manifest into as many manifests as needed. Then all the manifests will be sent to the *Optimization Mind* that will generate all the required jobs and start them into the optimization chain.
+     
+# JobDB changes
+
+ We need a way to track down all the jobs in a herd (all the jobs that come from a split). To do so we will use the *MasterJobId* and *JobSplitType* attributes. By default all jobs have their own job ids as *MasterJobId* and have *JobSplitType=Single*.
+
+
+ 
+
 ## Manifest changes
 
- Jobs will define which module has to be used when splitting them. This is done by defining a *Splitter* option in the manifest. The value of this option is the name of the module to use. _Splitter=Parametric_ will use the _ParametricSplitter_ module to divide it.
 
  Each splitter module will do different things. 
 
