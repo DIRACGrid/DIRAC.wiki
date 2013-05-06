@@ -43,11 +43,14 @@ We'd like to get the best of both worlds. Fast job submission, extendable splitt
 
 For Jobs with *Splitter=Parametric*, since *ParametricSplitter* can work after the *JobPath* optimizer:
 
+```
     Before:
     OptimizationChain: JobPath -> JobSanity -> JobScheduling
-
+```
+```
     After:
     OptimizationChain: JobPath -> Splitter -> JobSanity -> JobScheduling
+```
      
 Once the job reaches the *Splitter* optimizer, the requested splitting module will be loaded and used to split the job manifest into as many manifests as needed. Then all the manifests will be sent to the *Optimization Mind* that will generate all the required jobs and start them into the optimization chain.
      
@@ -61,15 +64,34 @@ Once the job reaches the *Splitter* optimizer, the requested splitting module wi
  
 ## Manifest changes
 
- Each splitter module can do different things. For instance, the *ParametricSplitter* will just make a list of jobs based on a list of parameters, the *InputDataBySeSplitter* will take the list of *Input Data* and generate jobs with a maximum number of Input Data files in the same SE...
+ Each splitter module can do different things. For instance, the *ParametricSplitter* will just make a list of jobs based on a list of parameters, the *InputDataBySeSplitter* will take the list of *Input Data* and generate jobs with a maximum number of Input Data files in the same SE... This changes will be reflected in the manifest, and users need to define where this modifications have to be used. To do so the manifest has to include a minimal variable substitution functionality. Splitters will define new options in the manifest and users will define where this options have to be used. As an example:
 
- 
+* Originating manifest 
 
- Since splitter modules can define new options in the manifest, there must be a way for users to define where this new options have to be used. 
+```properties
+Executable = "/bin/echo";
+JobName = "parametric_${SplitSourceJob}:${SplitID}";
+Arguments = "$Parameter";
+Parameters = 10;
+ParameterStep = 1;
+ParameterFactor = 1.3;
+StdOutput = "StdOut_$SplitID";
+StdError = "StdErr_$SplitID";
+OutputSandbox = { "StdOut_$SplitID","StdErr_$SplitID" };
+Splitter = Parametric;
+```
 
+* Generated manifest after *ParametricSplitter* and variable expansion
 
-
-
-
-
- To do so a new Optimizer has to be created. This optimizer will look at the manifest, check that the requested splitting module exists, run the manifest by it and submit the resulting manifests to the Mind to be stored into the JobDB as new jobs.
+```properties
+    Executable = "/bin/echo";
+    Arguments = 3.99;
+    JobName = "parametric_41:02";
+    StdOutput = "StdOut_02";
+    StdError = "StdErr_02";
+    OutputSandbox = { "StdOut_02", "StdErr_02" };
+    JobID = 43;
+    Parameter = 3.99;
+    SplitID = 02;
+    SplitSourceJob = 41;
+```
