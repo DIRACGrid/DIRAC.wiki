@@ -53,15 +53,17 @@ Once the job reaches the *Splitter* optimizer, the requested splitting module wi
      
 # JobDB changes
 
- We need a way to track down all the jobs in a herd (all the jobs that come from a split). To do so we will use the *MasterJobId* and *JobSplitType* attributes. By default all jobs have their own job ids as *MasterJobId* and have *JobSplitType=Single*.
+ We need a way to track down all the jobs in a herd (all the jobs that come from a split). To do so we will use the *MasterJobId* and *JobSplitType* attributes. By default all jobs have their own job ids as *MasterJobId* and have *JobSplitType=Single*. If the *Splitter* parameter is defined, the JobManager will set the *JobSplitType* to *WillSplit*. 
 
+ Once a list of manifests comes back from the *Splitter* optimizer, the *Optimization Mind* will generate all the required jobs. All the new jobs will have the generating job id as their *MasterJobID*. The generating manifest will be stored as a *MasterJDL* in the *JobDB*. 
 
+ **An important note**: The originating job will become the first of the new set of jobs. It will be **replaced** completely. For instance, if the splitter has returned three manifests. The first one will be assigned to the originating job and two new jobs will be generated. This will prevent regenerating again the same herd of jobs if the originating job gets rescheduled. Also we don't need to invent a new set of states for this job because there are no special cases.
  
-
 ## Manifest changes
 
+ Each splitter module can do different things. For instance, the *ParametricSplitter* will just make a list of jobs based on a list of parameters, the *InputDataBySeSplitter* will take the list of *Input Data* and generate jobs with a maximum number of Input Data files in the same SE...
 
- Each splitter module will do different things. 
+ 
 
  Since splitter modules can define new options in the manifest, there must be a way for users to define where this new options have to be used. 
 
