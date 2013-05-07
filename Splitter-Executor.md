@@ -27,7 +27,7 @@ We'd like to get the best of both worlds. Fast job submission, extendable splitt
 
  Users should be able to send a job, define how it has to be divided and let DIRAC do the splitting. The job manifest should include all the necessary information for DIRAC to know how to split it. But instead of the JobManager dividing the job, it should be stored in the JobDB and divided asynchronously. 
 
- DIRAC will not know a priori how many jobs will be generated. That means that users will now know at submission time all the job ids. But they will be able to request that information once the job has been divided.
+ DIRAC will not know a priori how many jobs will be generated. That means that users will not know at submission time all the job ids. But they will be able to request that information once the job has been divided.
 
  The Job splitting will be done by specific modules. Each module will divide the job in a different way. Users will define which module they want DIRAC to use when dividing their job. For instance, one module can do parametric jobs just like the JobManager does, another one can divide Input Data based on where it is... Any DIRAC extension can make their own modules if needed.
 
