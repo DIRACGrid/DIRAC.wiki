@@ -3,4 +3,4 @@ The main new feature in the release is starting to use the new version of the Re
 Request Management System
 =========================
 
-Full instructions and a general overview of the new version of RMS can be found `here <https://github.com/DIRACGrid/DIRACDocs/blob/master/source/AdministratorGuide/Systems/RequestManagement/rms.rst>`. 
+Full instructions and a general overview of the new version of RMS can be found `here <https://github.com/DIRACGrid/DIRACDocs/blob/master/source/AdministratorGuide/Systems/RequestManagement/rms.rst>`_. 
