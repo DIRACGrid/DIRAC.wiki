@@ -325,6 +325,8 @@ dirac-dms-add-file
 dirac-dms-add-files
 ===================
 
+Obsoleted, use dirac-dms-add file
+
 dirac-dms-catalog-metadata
 ==========================
 
@@ -379,20 +381,30 @@ dirac-dms-remove-catalog-replicas
 dirac-dms-remove-files
 ======================
 
+To be renamed to dirac-dms-remove-file in order to be consistent with other operations on files
+
 dirac-dms-remove-lfn
 ====================
+
+Removed
 
 dirac-dms-remove-lfn-replica
 ============================
 
+Removed 
+
 dirac-dms-remove-replicas
 =========================
+
+To be renamed to dirac-dms-remove replica
 
 dirac-dms-replica-metadata
 ==========================
 
 dirac-dms-replicate-lfn
 =======================
+
+To be renamed to dirac-dms-replicate-file
 
 dirac-dms-set-replica-status
 ============================
