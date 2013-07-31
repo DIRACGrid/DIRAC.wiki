@@ -1,5 +1,5 @@
 **How to set "ApplicationStatus" from my running Job?**
--------------------------------------------------------
+=======================================================
 
 
 You have to use an instance of a JobReport object initialized with the JobID of the running job. To do so you can use a code like the following::
@@ -26,7 +26,7 @@ If you want to report different States of your running application, you may call
 
 
 **How to set use the JobID in the name of my std.out/err files?**
-==================================================================
+=================================================================
 
 You can make the std.out/err of your jobs to be named using the JobID as part of their name. This will allow you to retrieve them (or to save them as OutputData) into a single directory without them being overwritten. By default the names "std.out" and "std.err" are used and, thus they have to be kept in separated directories.
 
