@@ -47,3 +47,6 @@ Tutorials:
 ----------
    `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
 
+FAQs:
+-----
+   `DIRAC FAQs <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-FAQs>`_.
