@@ -1,0 +1,25 @@
+**How to set "ApplicationStatus" from my running Job?**
+
+You have to use an instance of a JobReport object initialized with the JobID of the running job. To do so you can use a code like the following::
+
+  from DIRAC.Core.Base import Script
+  Script.parseCommandLine()
+
+  import DIRAC
+  from DIRAC.WorkloadManagementSystem.Client.JobReport        import JobReport
+  import os
+
+  # Get the JOBID from the environment (set by the JobWrapper)
+  jobID = os.environ.get('JOBID',False )
+  if not jobID:
+    DIRAC.gLogger.error( 'JOBID not properly defined' )
+  else:
+    # Create an instance of the JobWrapper
+    jobReport = JobReport( jobID, 'MyApp' )
+    # Update the Application Status
+    jobReport.setApplicationStatus( '%s Running' % jobID )
+
+
+If you want to report different States of your running application, you may call the *setApplicationStatus* as many times as you need.
+
+
