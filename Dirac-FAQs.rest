@@ -65,6 +65,20 @@ And if your are using the **Job** interface::
 In all cases, after the job is received by the JobManager and receives a JobID, it will parse the JDL and replace every appearance of "%j" by the assigned JobID, thus obtaining the expected result.
 
  
+**How to avoid SE overloads from running jobs?**
+--------------------------------------------------------
+
+If the capacity of the SE does not match that of the CPU resources producing or consuming data one can easily overload a StorageElement with the upload or download activity from your jobs. The most typical case is when many jobs are starting (or ending) in a short period of time producing a kind of DOS attack to your SE.
+
+To avoid this situation DIRAC provides a handle to limit the rate at which jobs are matched. This limit will slowdown the load of your CPU resources, but will reduce the peak load on your SE. In order to apply this limit Jobs have to be submitted with a given "JobType"::
+
+ myjob.setType( "MCJobs" )
+
+Then for each Site participating in your production define a proper delay in the Operations section of the configuration::
+
+  /Operations/Defaults/JobScheduling/MatchingDelay/[SiteName]/JobType/MCJobs = 60
+
+Jobs will start at an interval of at least 60 seconds, thus alleviating the load on your SE.
 
 
 
