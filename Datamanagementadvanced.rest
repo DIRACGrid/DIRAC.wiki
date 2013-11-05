@@ -1,5 +1,5 @@
 ==============================
-8. Data Management Advanced
+10. Data Management Advanced
 ==============================
 
 This section shows how the File Catalog can be used as a Metadata Catalog. The exercises are  performed
@@ -7,7 +7,7 @@ using the File Catalog CLI interface. You can start the CLI with the command::
  
         dirac-dms-filecatalog-cli
 
-8.1 User metadata
+10.1 User metadata
 --------------------
 
 Metadata is the information describing the user data in order to easily select the data sets of interest
