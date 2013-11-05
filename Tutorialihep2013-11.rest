@@ -41,4 +41,4 @@ What to prepare for the tutorial
 
    Before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's subject. Please use the command below on any Unix machine and send its output to the tutorial organizers::
 
-  openssl x509 -in $HOME/.globus/usercert.pem -subject -noout
+  ``openssl x509 -in $HOME/.globus/usercert.pem -subject -noout``
