@@ -57,7 +57,7 @@ Alternatively, if your shell is TCSH do::
 
   source $HOME/DIRAC/cshrc
 
-You may want to add this line to your shell initialization scripts (``$HOME/.bash_profile`` or ``$HOME/.tcshrc``for BASH or TCSH, respectively) so that the DIRAC commands be available every time to log in.
+You may want to add this line to your shell initialization scripts (``$HOME/.bash_profile`` or ``$HOME/.tcshrc`` for BASH or TCSH, respectively) so that the DIRAC commands be available every time to log in.
 
 1.3 Configuration
 --------------------
