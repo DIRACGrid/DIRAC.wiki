@@ -26,7 +26,7 @@ What to prepare for the tutorial
 
    Your personal certificate is usually delivered to you via a web site and is automatically loaded in your browser. You need to export it from the browser and put it in the appropriate format for DIRAC to use. Here is how you do that:
 
-   3.1 Export your certificate to a file
+   3.1 Export your certificate to a file: if you are using Internet Explorer (Windows), please follow `these instructions <http://windows.microsoft.com/en-US/windows-vista/Import-or-export-certificates-and-private-keys>`_ to export your certificate to a file called ``MyCertificate``.
 
    3.2 Convert and install your certificate in the location expected by DIRAC
 
