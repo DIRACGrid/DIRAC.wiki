@@ -15,6 +15,8 @@ What to prepare for the tutorial
    
    You are required to bring your own personal computer in order to do the exercises. You will be provided wireless access to the network, so make sure your computer have a wireless network card.
 
+   Please bear in mind that the DIRAC client software cannot be installed on a Windows machine. If your machine runs Windows you can use your account in IHEP computing center or install a Linux distribution (e.g. Ubuntu) in a virtual machine on your computer.
+
 
 2) **Get your user credentials ready**
 
@@ -22,13 +24,13 @@ What to prepare for the tutorial
 
    If you have a personal certificate issued by a `EUGridPMA <http://www.eugridpma.org/>`_-certified authority you can use it for this tutorial. Otherwise, IHEP certification authority can deliver one for you. Click on the link *Online for User Request* in `this page <https://ihepca.ihep.ac.cn/reqForUser.html>`_ and follow the instructions. Your certificate may take a few days to be delivered, so **please ask for your certificate well in advance** and in any case, before the tutorial starts.
 
-3) **Install your credentials**
+3) **Export your credentials from your browser**
 
-   Your personal certificate is usually delivered to you via a web site and is automatically loaded in your browser. You need to export it from the browser and put it in the appropriate format for DIRAC to use. This is a one-time operation. Here is how you do that:
+   Your personal certificate is usually delivered to you via a web site and is automatically loaded in your browser. You need to export it from the browser and put it in the appropriate format for DIRAC to use. This is a one-time operation. Please follow the instructions in `this document <http://www.chosensecurity.com/stuff/contentmgr/files/0/6d2fc0a807106169f266443672dc9ef2/document/web_browsers_with_certificates___chosensecurity.pdf>`_ to export your certificate to a local file and named ``$HOME/MyCertificate``.
 
-   3.1. Export your certificate to a file: please follow the instructions in `this document <http://www.chosensecurity.com/stuff/contentmgr/files/0/6d2fc0a807106169f266443672dc9ef2/document/web_browsers_with_certificates___chosensecurity.pdf>`_ to export your certificate to a local file and name it ``MyCertificate``.
+4) **Install your credentials**
 
-  3.2. Install your certificate: you can user the commands below in any Unix machine to put your user credentials in the format and location expected by DIRAC::
+  You can user the commands below in any Unix machine to get your user credentials in the format and location expected by DIRAC::
 
   mkdir -p $HOME/.globus
   chmod 700 $HOME/.globus
@@ -37,7 +39,7 @@ What to prepare for the tutorial
   chmod 600 $HOME/.globus/usercert.pem $HOME/.globus/userkey.pem
 
 
-4) **Send your certificate's subject to the tutorial organizers**
+5) **Send your certificate's subject to the tutorial organizers**
 
    Before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's subject. Please use the command below on any Unix machine and send its output to the tutorial organizers::
 
