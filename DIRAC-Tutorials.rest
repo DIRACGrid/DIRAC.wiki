@@ -4,14 +4,14 @@ DIRAC Tutorials
 User Tutorials
 --------------
 
-You will find in the pages below the basic information to get you started using DIRAC. They are organized by topic and each one covers only one topic:
+You will find in the pages linked below the basic information to get you started using DIRAC. They are organized as a sequence of tasks, each one covering only one topic:
 
- * `Client installation <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation>`_: covers how to get the DIRAC client commands installed on your computer.
- * `Managing user credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_.
- * `JDLs and Job Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/JobManagement>`_.
- * `Data Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/DataManagement>`_.
- * `File Catalog Basic <https://github.com/DIRACGrid/DIRAC/wiki/FileCatalog>`_.
- * `Client upgrade <https://github.com/DIRACGrid/DIRAC/wiki/ClientUpgrade>`_: covers how to upgrade your previously installed DIRAC client to a more recent version.
+1. `Client installation <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation>`_: covers how to get the DIRAC client commands installed on your computer.
+2. `Managing user credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_.
+3. `JDLs and Job Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/JobManagement>`_.
+4. `Data Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/DataManagement>`_.
+5. `File Catalog Basic <https://github.com/DIRACGrid/DIRAC/wiki/FileCatalog>`_.
+6. `Client upgrade <https://github.com/DIRACGrid/DIRAC/wiki/ClientUpgrade>`_: covers how to upgrade your current DIRAC client to a more recent version.
 
 
 Advanced Tutorials
@@ -19,6 +19,6 @@ Advanced Tutorials
 
 These pages show more advanced commands, for several topics.
 
- 6. `Client Installation Advanced <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallationAdvanced>`_.
- 7. `Job Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/JobManagementAdvanced>`_.
- 8. `Data Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced>`_.
+ 7. `Client Installation Advanced <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallationAdvanced>`_.
+ 8. `Job Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/JobManagementAdvanced>`_.
+ 9. `Data Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced>`_.
