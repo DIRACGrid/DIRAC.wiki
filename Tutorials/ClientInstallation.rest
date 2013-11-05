@@ -4,18 +4,40 @@
 
 In order to use DIRAC services you need to install the DIRAC client. This client is composed of several commands that allow you to manage your jobs (submit, cancel, retrieve results, ...) and manage your data (upload and download files, add entries to data catalogues, etc.) from your computer.
 
-This page shows the instructions to get the DIRAC client installed on your computer of choice. This instructions work on Linux and MacOS X. If your preferred computer runs Windows, we suggest you to run a Linux system (e.g. Ubuntu or ScientificLinux) in a virtual machine.
+Getting the DIRAC client installed requires several steps. This is a one-time procedure, so once it is installed you can use it for interacting with several DIRAC backends and you can even upgrade to a more recent version of it, when it is available.
 
-Getting the DIRAC client installed requires several steps. This is a one-time procedure, so once it is installed you can use it for interacting with several DIRAC backends. The instructions in this page are intended for tutorials. This means that they show basic functionality to get started using DIRAC. If you need more advanced capabilities you may consider reading the `Getting Started <http://marwww.in2p3.fr/~atsareg/Docs/DIRAC/build/html/GettingStarted/InstallingClient/index.html#>`_  guide.
+The instructions in this page are specifically intended for tutorials. This means that they show basic functionality to quickly get you started using DIRAC. If you need more advanced capabilities you may consider reading the more detailed `Getting Started <http://marwww.in2p3.fr/~atsareg/Docs/DIRAC/build/html/GettingStarted/InstallingClient/index.html#>`_  guide.
 
-1.1 Install script
----------------------
+1.1 Requirements
+----------------
 
-Download the *dirac-install* bootstrap script from `here <https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py>`_::
+You need a computer running Linux (almost any distribution will do) or MacOS X. You need to be able to install some software on your computer on user space: super-user privileges are not required to install DIRAC client.
 
-  wget -O dirac-install -np  https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py  --no-check-certificate
+The computer you are going to install the DIRAC client needs to have a working version of Python (v2.4 or later). This is the case of almost any popular distribution of Linux and is also the case of MacOS X, so you shouldn't need to worry about this.
+
+If your preferred computer runs Windows, we suggest you to run a Linux system (e.g. `Ubuntu <http://www.ubuntu.com/download/desktop>`_ or `ScientificLinux <https://www.scientificlinux.org/download>`_) in a virtual machine (you may consider `VirtualBox <https://www.virtualbox.org/wiki/Downloads>`_ for this). Alternatively, you may want to connect via SSH to any Unix machine where you have an account and install DIRAC client in that machine.
+
+1.2 Bootstrapping
+-----------------
+
+Download the script that will take care of the DIRAC client installation to a directory of your choice, say ``$HOME/DIRAC``. Do::
+
+  mkdir -p $HOME/DIRAC
+  cd $HOME/DIRAC
+  wget -O dirac-install --no-check-certificate -np https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py  
   chmod +x dirac-install
 
+If you don't have ``wget`` in your machine you can try using ``curl``::
+
+  mkdir -p $HOME/DIRAC
+  cd $HOME/DIRAC
+  curl -k --output dirac-install https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py
+  chmod +x dirac-install
+
+If none of the methods above work for you, you can use a browser for downloading the script by clicking `here <https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py>`_. Save the downloaded script into ``$HOME/DIRAC`` and then do::
+
+  cd $HOME/DIRAC
+  chmod +x dirac-install.py
 
 1.2 Installation
 --------------------
