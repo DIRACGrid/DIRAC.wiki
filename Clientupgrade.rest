@@ -1,5 +1,5 @@
 ==================================
-6. Client Upgrade
+7. Client Upgrade
 ==================================
 
 This section supposes that you have your DIRAC client installed on your computer. If you have not yet done that, please follow `these instructions <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation>`_.
