@@ -2,16 +2,20 @@
 3. Installing your credentials
 ========================================
 
-This page shows how you get your user credentials ready to be used by DIRAC. Your credentials is the mechanism used by DIRAC to identify and authenticate you as a user of the system. This section assumes that the DIRAC client is already installed and configured.
+This page shows how you get your user credentials ready to be used by DIRAC. Your credentials is the mechanism used by DIRAC to identify and authenticate you as a user of the system. This section assumes that the DIRAC client is already installed.
+
+DIRAC uses X509 digital certificates to authenticate its users. Below you will get instructions on how to install those certificates. It is assumed that you have a personal certificate issued by a trusted certification authority.
 
 
-3.1 Managing Certificates
+3.1 Managing you personal certificates
 ----------------------------------------
 
-3.1.1 Donwloading Certificate from browser
+3.1.1 Export your personal certificate from browser
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-- Get the certificate from the browser:
+Exporting your personal certificate depends on the browser and on the operating system you are using.
+
+- To export your personal certificate from the browser:
 
   - Firefox:
 
@@ -20,20 +24,20 @@ This page shows how you get your user credentials ready to be used by DIRAC. You
 
   - Explorer:
 
-      Tools -> Internet Options ->Content -> Certificates -> Certificates ->Import/Export
+      Tools -> Internet Options -> Content -> Certificates -> Certificates ->Import/Export
 
-  As a result you will get the certificate as a file with .p12 extension.
+  As a result you will get the certificate as a file with ``.p12`` extension.
 
-3.1.2 Converting Certificates from P12 to PEM format
+3.1.2 Converting your certificate to PEM format
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-- Run dirac-cert-convert script to convert your certificate to the appropriate form::
+- Run ``dirac-cert-convert.sh`` script to convert your certificate to the appropriate form::
 
-      dirac-cert-convert.sh <USERCERT>.p12
+      dirac-cert-convert.sh $HOME/MyCertificate.p12
 
   Output of this command must look like::
 
-      $ dirac-cert-convert.sh usercert.p12 
+      $ dirac-cert-convert.sh $HOME/MyCertificate.p12 
       Creating globus directory
       Converting p12 key to pem format
       Enter Import Password:
@@ -52,8 +56,7 @@ This page shows how you get your user credentials ready to be used by DIRAC. You
   It will be requested twice. The PEM pass phrase is the password associated with the created private key. This
   password will be requested each time you will create a proxy. Do not forget it !
 
-- Check that your certificate was correctly converted and placed in the $HOME/.globus directory, in PEM format 
-  and with correct permissions::
+- Check that your certificate was correctly converted and placed in the ``$HOME/.globus`` directory, in PEM format and with correct permissions::
 
       $ ls -la ~/.globus
       total 16
@@ -67,8 +70,7 @@ This page shows how you get your user credentials ready to be used by DIRAC. You
 3.2 Managing Proxies
 -------------------------------
  
-Before running any command in the grid, it is mandatory to have a valid certificate proxy. The commands to create a 
-valid proxy using DIRAC commands are shown below.
+Before running any command in the grid, it is mandatory to have a valid certificate proxy. The commands to create a valid proxy using DIRAC commands are shown below.
 
 
 3.2.1 Creating a user proxy
@@ -76,7 +78,7 @@ valid proxy using DIRAC commands are shown below.
 
 - First, in the machine where the DIRAC client is installed setup the DIRAC environment running the following commands::
 
-        cd $DIRAC_PATH
+        cd $HOME/DIRAC
         source bashrc
 
 - After the environment is set up, you are able to create your proxy with the following command::
