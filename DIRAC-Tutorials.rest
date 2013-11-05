@@ -23,3 +23,11 @@ These pages show more advanced commands, for several topics.
  7. `Client Installation Advanced <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallationAdvanced>`_.
  8. `Job Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/JobManagementAdvanced>`_.
  9. `Data Management Advanced <https://github.com/DIRACGrid/DIRAC/wiki/DataManagementAdvanced>`_.
+
+
+Tutorial-specific information
+-----------------------------
+
+The pages below contain information specific to each tutorial:
+
+* DIRAC end-user tutorial at IHEP (Beijing, China), November 2013
