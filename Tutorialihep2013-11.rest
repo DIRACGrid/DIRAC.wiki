@@ -27,5 +27,3 @@ What to prepare for the tutorial
    openssl command
 
 Send the output of this command to the tutorial organizers by e-mail.
-
-
