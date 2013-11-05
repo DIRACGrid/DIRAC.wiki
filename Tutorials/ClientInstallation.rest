@@ -2,8 +2,11 @@
 1. Client Installation
 ==================================
 
-The DIRAC client installation procedure consists of several steps. This example is destinated for tutorials. 
-For more information about various options of installing DIRAC Client see the `Getting Started guide <http://marwww.in2p3.fr/~atsareg/Docs/DIRAC/build/html/GettingStarted/InstallingClient/index.html#>`_.
+In order to use DIRAC services you need to install the DIRAC client. This client is composed of several commands that allow you to manage your jobs (submit, cancel, retrieve results, ...) and manage your data (upload and download files, add entries to data catalogues, etc.) from your computer.
+
+This page shows the instructions to get the DIRAC client installed on your computer of choice. This instructions work on Linux and MacOS X. If your preferred computer runs Windows, we suggest you to run a Linux system (e.g. Ubuntu or ScientificLinux) in a virtual machine.
+
+Getting the DIRAC client installed requires several steps. This is a one-time procedure, so once it is installed you can use it for interacting with several DIRAC backends. The instructions in this page are intended for tutorials. This means that they show basic functionality to get started using DIRAC. If you need more advanced capabilities you may consider reading the `Getting Started <http://marwww.in2p3.fr/~atsareg/Docs/DIRAC/build/html/GettingStarted/InstallingClient/index.html#>`_  guide.
 
 1.1 Install script
 ---------------------
@@ -63,4 +66,3 @@ command as in p.1.2. In general the responsible of your DIRAC installation shoul
 You can also run the *dirac-install* giving the exact version of the DIRAC software, for example::
 
   dirac-install -r v6r4p4 -V gridfr
-
