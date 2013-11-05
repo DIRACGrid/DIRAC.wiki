@@ -31,6 +31,6 @@ What to prepare for the tutorial
 
    Before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's distinguished name. In order to retrieve it, please use the command below on any Unix machine::
 
-  openssl x509 -in $HOME/.globus/usercert.pem -subject -noout
+   openssl x509 -in $HOME/.globus/usercert.pem -subject -noout
 
 Send the output of this command to the tutorial organizers by e-mail.
