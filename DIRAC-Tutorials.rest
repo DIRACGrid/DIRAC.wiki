@@ -6,9 +6,9 @@ User Tutorials
 
 You will find in the pages linked below the basic information to get you started using DIRAC. They are organized as a sequence of tasks, each one covering only one topic:
 
-1. `Client installation <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation>`_: covers how to get the DIRAC client commands installed on your computer.
-2. `Managing user credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_.
-3. `Configuring your DIRAC client <https://github.com/DIRACGrid/DIRAC/wiki/ClientConfiguration>`_.
+1. `Client installation <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation>`_: covers how to get the DIRAC client commands installed on your computer. This is a one-time task.
+2. `Installing your credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_: shows how to install your credentials so that DIRAC client can use them. This is a one-time task.
+3. `Configuring your DIRAC client <https://github.com/DIRACGrid/DIRAC/wiki/ClientConfiguration>`_: shows how to configure your client so that it can interact with a DIRAC server you are registered in as a user. This is a one-time task.
 4. `JDLs and Job Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/JobManagement>`_.
 5. `Data Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/DataManagement>`_.
 6. `File Catalog Basic <https://github.com/DIRACGrid/DIRAC/wiki/FileCatalog>`_.
