@@ -18,7 +18,7 @@ What to prepare for the tutorial
    Please bear in mind that the DIRAC client software cannot be installed on a Windows machine. If your machine runs Windows you can use your account in IHEP computing center or install a Linux distribution (e.g. Ubuntu) in a virtual machine on your computer.
 
 
-2) **Get your user credentials ready**
+2) **Apply for your user credentials**
 
    DIRAC uses X509 certificates to identify and authenticate users. These certificates are delivered to each individual by trusted certification authorities.
 
@@ -30,17 +30,16 @@ What to prepare for the tutorial
 
 4) **Install your credentials**
 
-  You can user the commands below in any Unix machine to get your user credentials in the format and location expected by DIRAC::
+   You can user the commands below in any Unix machine to get your user credentials in the format and location expected by DIRAC::
 
-  mkdir -p $HOME/.globus
-  chmod 700 $HOME/.globus
-  openssl pkcs12 -in  $HOME/MyCertificate -clcerts -nokeys -out $HOME/.globus/usercert.pem
-  openssl pkcs12 -in  $HOME/MyCertificate -nocerts -out $HOME/.globus/userkey.pem
-  chmod 600 $HOME/.globus/usercert.pem $HOME/.globus/userkey.pem
-
+    mkdir -p $HOME/.globus
+    chmod 700 $HOME/.globus
+    openssl pkcs12 -in  $HOME/MyCertificate -clcerts -nokeys -out $HOME/.globus/usercert.pem
+    openssl pkcs12 -in  $HOME/MyCertificate -nocerts -out $HOME/.globus/userkey.pem
+    chmod 600 $HOME/.globus/usercert.pem $HOME/.globus/userkey.pem
 
 5) **Send your certificate's subject to the tutorial organizers**
 
    Before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's subject. Please use the command below on any Unix machine and send its output to the tutorial organizers::
 
-  ``openssl x509 -in $HOME/.globus/usercert.pem -subject -noout``
+    openssl x509 -in $HOME/.globus/usercert.pem -subject -noout
