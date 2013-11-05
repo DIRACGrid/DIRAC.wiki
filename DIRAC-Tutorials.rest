@@ -1,9 +1,8 @@
-====================================
 DIRAC Tutorials
-====================================
+===============
 
 User Tutorials
-------------------------------
+--------------
 
 You will find in the pages below the basic information to get you started using DIRAC. They are organized by topic and each one covers only one topic:
 
@@ -16,7 +15,7 @@ You will find in the pages below the basic information to get you started using 
 
 
 Advanced Tutorials
--------------------------------
+------------------
 
 These pages show more advanced commands, for several topics.
 
