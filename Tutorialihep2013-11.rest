@@ -1,5 +1,5 @@
-DIRAC end-user tutorial at IHEP computing center, Beijing (China), November 2013
-================================================================================
+End-user tutorial at IHEP, Beijing (China), November 2013
+==========================================================
 
 The information below is intended to the individuals who registered for participating on the tutorial scheduled at IHEP computing center from Nov. 13th to 15th, 2013.
 
