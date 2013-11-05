@@ -6,7 +6,7 @@ The information below is intended to the individuals who registered for particip
 Agenda
 ------
 
-The agenda of the meeting is: `https://indico.in2p3.fr/conferenceDisplay.py?confId=9051 <https://indico.in2p3.fr/conferenceDisplay.py?confId=9051>`_.
+The detailed agenda of the tutorial is at `https://indico.in2p3.fr/conferenceDisplay.py?confId=9051 <https://indico.in2p3.fr/conferenceDisplay.py?confId=9051>`_.
 
 Requirements
 ------------
