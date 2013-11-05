@@ -1,5 +1,5 @@
 ====================================
-4. JDLs and Job Management Basic
+4. Job Management Basics
 ====================================
  
 JDL stands for Job Description Language and it is the standard way of job description in the gLite environment.
