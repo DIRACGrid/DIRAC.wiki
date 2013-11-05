@@ -30,4 +30,4 @@ Tutorial-specific information
 
 The pages below contain information specific to each tutorial:
 
-* DIRAC end-user tutorial at IHEP (Beijing, China), November 2013
+* `DIRAC end-user tutorial at IHEP (Beijing, China), November 2013 <https://github.com/DIRACGrid/DIRAC/wiki/TutorialIHEP2013-11>`_
