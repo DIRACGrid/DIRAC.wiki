@@ -30,11 +30,11 @@ What to prepare for the tutorial
 
   3.2. Install your certificate: you can user the commands below in any Unix machine to put your user credentials in the format and location expected by DIRAC::
 
-  mkdir -p $HOME/.globus 
-  chmod 700 $HOME/.globus 
-  openssl pkcs12 -in  $HOME/MyCertificate -clcerts -nokeys -out $HOME/.globus/usercert.pem 
+  mkdir -p $HOME/.globus
+  chmod 700 $HOME/.globus
+  openssl pkcs12 -in  $HOME/MyCertificate -clcerts -nokeys -out $HOME/.globus/usercert.pem
   openssl pkcs12 -in  $HOME/MyCertificate -nocerts -out $HOME/.globus/userkey.pem
-  chmod 600 $HOME/.globus/usercert.pem $HOME/.globus/userkey.pem 
+  chmod 600 $HOME/.globus/usercert.pem $HOME/.globus/userkey.pem
 
 
 4) **Send your certificate's subject to the tutorial organizers**
