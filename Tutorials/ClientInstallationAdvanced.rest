@@ -1,5 +1,5 @@
 =================================
-6. Client Installation Advanced
+8. Client Installation Advanced
 =================================
 
 Compiling DIRAC in your own platform
