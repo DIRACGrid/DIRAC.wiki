@@ -73,7 +73,7 @@ used in data selections.
    Query: {'ATMetaInt': {'in': [10, 11]}, 'ATMetaInt1': {'<': 15}}
    /vo.formation.idgrilles.fr/user/a/atsareg/newDir/wms_output.py
 
-8.2 File Provenance Metadata
+10.2 File Provenance Metadata
 -----------------------------
 
 In the File Catalog you can declare ancestor files for a given file. This is often needed
