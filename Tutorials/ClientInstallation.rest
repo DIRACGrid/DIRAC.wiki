@@ -82,15 +82,3 @@ Now the client installation is complete. You can now generate your user proxy wi
   dirac-proxy-init -g dirac_user
 
 where the *dirac_user* is the group in which you are registered in DIRAC. 
-
-1.4 Updating the client installation
-----------------------------------------
-
-The client software update when a new version is available is simply done by running again the *dirac-install*
-command as in p.1.2. In general the responsible of your DIRAC installation should update the default settings so it should be enough with::
-
-  ./dirac-install -V gridfr
-
-You can also run the *dirac-install* giving the exact version of the DIRAC software, for example::
-
-  dirac-install -r v6r4p4 -V gridfr
