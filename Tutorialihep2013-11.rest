@@ -11,19 +11,17 @@ The detailed agenda of the tutorial is at `https://indico.in2p3.fr/conferenceDis
 What to prepare for the tutorial
 --------------------------------
 
-1. **Bring your own computer**
+1) **Bring your own computer**
    you are required to bring your own personal computer in order to do the exercises. You will be provided wireless access to the network, so make sure your computer have a wireless network card.
 
-2. **Get your user credentials ready**: DIRAC uses X509 certificates to identify and authenticate users. These certificates are delivered to each individual by trusted certification authorities. If you have a personal certificate issued by a `EUGridPMA <http://www.eugridpma.org/>`_-certified authority you can use it. Otherwise, IHEP certification authority can deliver one for you. Click on the link "Online for User Request" in `this page <https://ihepca.ihep.ac.cn/reqForUser.html>`_ and follow the instructions. Your certificate may take a few days to be delivered, so **please ask for your certificate well in advance** and in any case, before the tutorial starts.
+2) **Get your user credentials ready**: DIRAC uses X509 certificates to identify and authenticate users. These certificates are delivered to each individual by trusted certification authorities. If you have a personal certificate issued by a `EUGridPMA <http://www.eugridpma.org/>`_-certified authority you can use it. Otherwise, IHEP certification authority can deliver one for you. Click on the link "Online for User Request" in `this page <https://ihepca.ihep.ac.cn/reqForUser.html>`_ and follow the instructions. Your certificate may take a few days to be delivered, so **please ask for your certificate well in advance** and in any case, before the tutorial starts.
 
-3. **Install your credentials**: your personal certificate is usually delivered to you via a web site and is automatically loaded in your browser. You need to export it from the browser and put it in the appropriate format for DIRAC to use. Here is how you do that:
+3) **Install your credentials**: your personal certificate is usually delivered to you via a web site and is automatically loaded in your browser. You need to export it from the browser and put it in the appropriate format for DIRAC to use. Here is how you do that:
 
-3.1 Export your certificate to a file
-3.2 Convert and install your certificate in the location expected by DIRAC
+   3.1 Export your certificate to a file
+   3.2 Convert and install your certificate in the location expected by DIRAC
 
-
-
-4. **Send your certificate DN to the tutorial organizers**: before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's distinguished name. In order to retrieve it, please use the command below on any Unix machine::
+4) **Send your certificate DN to the tutorial organizers**: before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's distinguished name. In order to retrieve it, please use the command below on any Unix machine::
 
    openssl command
 
