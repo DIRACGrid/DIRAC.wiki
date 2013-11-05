@@ -1,4 +1,12 @@
-Client Upgrade
-==============
+==================================
+6. Client Upgrade
+==================================
 
-This page is being edited.
+This section supposes that you have your DIRAC client installed on your computer. If you have not yet done that, please follow the instructions in `Client installation <https://github.com/DIRACGrid/DIRAC/wiki/ClientInstallation>`_.
+
+After you have your DIRAC client installed, you may want to upgrade to a more recent version. Let's say you have your current installation in ``$HOME/DIRAC`` and you want to upgrade to version ``v6r9p24``. For doing this you can use the command::
+
+  cd $HOME/DIRAC
+  ./dirac-install -r v6r9p24
+
+In order to know what is the more recent version of DIRAC, please visit the *News* section of the page `http://diracgrid.org <http://diracgrid.org/>`_.
