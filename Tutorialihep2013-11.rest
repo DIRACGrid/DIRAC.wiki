@@ -12,7 +12,6 @@ What to prepare for the tutorial
 --------------------------------
 
 1) **Bring your own computer**:
-   
    you are required to bring your own personal computer in order to do the exercises. You will be provided wireless access to the network, so make sure your computer have a wireless network card.
 
 
