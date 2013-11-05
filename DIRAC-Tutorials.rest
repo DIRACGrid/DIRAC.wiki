@@ -11,7 +11,7 @@ You will find in the pages linked below the basic information to get you started
 3. `JDLs and Job Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/JobManagement>`_.
 4. `Data Management Basic <https://github.com/DIRACGrid/DIRAC/wiki/DataManagement>`_.
 5. `File Catalog Basic <https://github.com/DIRACGrid/DIRAC/wiki/FileCatalog>`_.
-6. `Client upgrade <https://github.com/DIRACGrid/DIRAC/wiki/ClientUpgrade>`_: covers how to upgrade your current DIRAC client to a more recent version.
+6. `Client upgrade <https://github.com/DIRACGrid/DIRAC/wiki/ClientUpgrade>`_: covers how to upgrade your installed DIRAC client to a more recent version.
 
 
 Advanced Tutorials
