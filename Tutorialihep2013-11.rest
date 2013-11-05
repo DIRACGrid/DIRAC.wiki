@@ -29,9 +29,6 @@ What to prepare for the tutorial
    3.1 Export your certificate to a file: if you are using Internet Explorer (Windows), please follow `these instructions <http://windows.microsoft.com/en-US/windows-vista/Import-or-export-certificates-and-private-keys>`_ to export your certificate to a file called ``MyCertificate``.
 
 
-   3.2 Convert and install your certificate in the location expected by DIRAC
-
-
 4) **Send your certificate DN to the tutorial organizers**
 
    Before the tutorial starts, the organizers need to configure the DIRAC server so that you get registered as a user. In order to do that, they need to know your certificate's distinguished name. Please use the command below on any Unix machine and send its output to the tutorial organizers::
