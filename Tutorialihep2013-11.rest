@@ -1,0 +1,16 @@
+DIRAC end-user tutorial at IHEP computing center, Beijing (China), November 2013
+================================================================================
+
+The information below is intended to the individuals who registered for participating on the tutorial scheduled at IHEP computing center from Nov. 13th to 15th, 2013.
+
+Agenda
+------
+
+The agenda of the meeting is: `https://indico.in2p3.fr/conferenceDisplay.py?confId=9051 <https://indico.in2p3.fr/conferenceDisplay.py?confId=9051>`_.
+
+Requirements
+------------
+
+You are required to bring your own personal computer in order to do the exercises. You will be provided wireless access to the network, so make sure your computer have a wireless network card.
+
+In addition, in order to fully take advantage of the tutorial, **please make sure you have a personal certificate installed in your personal computer**. If you don't have a certificate yet, IHEP certification authority can deliver one for you. Click on the link "Online for User Request" in `this page <https://ihepca.ihep.ac.cn/reqForUser.html>`_ and follow the instructions.
