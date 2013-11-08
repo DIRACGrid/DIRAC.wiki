@@ -2,54 +2,81 @@
 4. Job Management Basics
 ====================================
  
-JDL stands for Job Description Language and it is the standard way of job description in the gLite environment.
-DIRAC does not use the JDL objects internally but allows the job description using the JDL syntax. An important
-difference is that there is no Requirements attribute which is used in the gLite JDL to select specific resources.
-Instead, certain attributes are interpreted as job requirements, e.g. CPUTime, Site, etc.
+In order to submit a job to DIRAC you need to describe what your job requirements. There are several requirements you can specify, for instance, the name of the executable program you want to execute, the location of the output of this executable, etc.
+
+For describing your job requirements you will use a job description language (JDL) specific to DIRAC. In this page you will find example of jobs and how you can use DIRAC to submit them for execution, how to track their status and how to retrieve their results.
 
 4.1 Simple Jobs
 ---------------------
 
-The following is the description of the job which just lists the working directory - Simple.jdl::
+The following is the description of a simple job which only purpose is to list the contents of the working directory. In your favorite text editor, create a file and name it ``Simple.jdl`` with the contents below::
 
-        JobName = "Simple_Job";
-        Executable = "/bin/ls";
-        Arguments = "-ltr";
-        StdOutput = "StdOut";
-        StdError = "StdErr";
+        JobName       = "Simple_Job";
+        Executable    = "/bin/ls";
+        Arguments     = "-ltr";
+        StdOutput     = "StdOut";
+        StdError      = "StdErr";
         OutputSandbox = {"StdOut","StdErr"};
 
-To submit the job::
+This is a description (using JDL syntax) of a simple job. In it, you ask DIRAC to select an execution site (among the ones it can use for executing your jobs) and to execute the file ``/bin/ls`` with arguments ``-ltr``. The results of this execution (i.e. the standard output and standard error of the job) will be recorded in the files ``StdOut``  and ``StdErr`` respectively.
 
-    dirac-wms-job-submit Simple.jdl
+To actually submit the job to DIRAC do::
+
+    $ dirac-wms-job-submit Simple.jdl
+    JobID = 123
+
+Note that in this example we are assuming that the executable ``/bin/ls`` is already present in the machine where DIRAC will execute your job. This is indeed the case because we are using a system command which is present in all Unix machines.
+
+If the submission is successful, DIRAC prints the identifier it has assigned to your job (``123`` in this example). You will use this identifier for retrieving the status of your job and the job results when its execution is finished. More details on this below.
+
+As with any other DIRAC command, you can use the option ``--help`` to get more information on the flags accepted by that command, for instance::
+
+    $ dirac-wms-job-submit --help
+    Submit jobs to DIRAC WMS
+    Usage:
+       dirac-wms-job-submit [option|cfgfile] ... JDL ...
+    Arguments:
+       JDL:      Path to JDL file 
+    General options: 
+      -o:  --option=         : Option=value to add 
+      -s:  --section=        : Set base section for relative parsed options 
+      -c:  --cert=           : Use server certificate to connect to Core Services 
+      -d   --debug           : Set debug mode (-dd is extra debug) 
+      -h   --help            : Shows this help 
+
+
+For an exhaustive list of the JDL syntax and examples of usage please refer to `DIRAC's Job Description Language Reference <http://diracgrid.org/files/docs/UserGuide/GettingStarted/UserJobs/JDLReference/index.html>`_.
 
 4.2 Jobs with Input Sandbox and Output Sandbox
 --------------------------------------------------------
 
-In most cases the job input data or executable files are availablae locally and should be transfered to the grid to run the job. 
-In this case the InputSandbox attribute can be used to move the files together with the job.
+In most situations, you will want to execute your own programs which are located in your computer. You can ask  DIRAC to transfer those executable files together with your job to the execution site. You can do this by specifying what is called a *sandbox*: a container of files you want to be transferred to or from the site where you job actually executes. The *input sandbox* is the set of files you want DIRAC to transfer to the execution site and the *output sandbox* the files you want to retrieve when your job has finished its execution (typically, those files are produced by your job).
 
-- Create InputAndOuputSandbox.jdl::
+This example shows how to submit a job for executing your own executable file (a shell script in this particular example).
 
-        JobName    = "InputAndOuputSandbox";
-        Executable = "testJob.sh";
-        StdOutput = "StdOut";
-        StdError = "StdErr";
-        InputSandbox = {"testJob.sh"};
+- Create the job description in file ``InputAndOuputSandbox.jdl`` with contents as shown below::
+
+        JobName       = "InputAndOuputSandbox";
+        Executable    = "testJob.sh";
+        StdOutput     = "StdOut";
+        StdError      = "StdErr";
+        InputSandbox  = {"testJob.sh"};
         OutputSandbox = {"StdOut","StdErr"};
 
-- And create a simple shell script.
+Using the attribute ``InputSandbox`` we ask DIRAC to transfer the local file named ``testJob.sh`` up to the site where this job will be launched for execution. ``testJob.sh`` is a file in your computer that must exist so that we can submit the job.
 
-  testJob.sh::
+- Create the file ``testJob.sh`` with contents::
 
-        #!/bin/bash
+        #!/bin/sh
         /bin/hostname
         /bin/date
         /bin/ls -la
   
-- After creation of JDL file the next step is to submit the job, using the command::
+It is strongly recommended you test locally in your computer that the executable you are going to submit to DIRAC actually works.
 
-        dirac-wms-job-submit InputAndOuputSandbox.jdl
+- Now you can submit this job with the command::
+
+        $ dirac-wms-job-submit InputAndOuputSandbox.jdl
 
 
 4.3 Jobs with Input and Output Data
@@ -150,4 +177,3 @@ on the policies adopted by your Virtual Organization.
 - And finally, after the job achieves status **Done**, you can retrieve the job Output Sandbox::
 
         dirac-wms-job-get-output [--dir output_directory] <Job_ID>
-
