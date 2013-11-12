@@ -58,27 +58,3 @@ Alternatively, if your shell is TCSH do::
   source $HOME/DIRAC/cshrc
 
 You may want to add this line to your shell initialization scripts (``$HOME/.bash_profile`` or ``$HOME/.tcshrc`` for BASH or TCSH, respectively) so that the DIRAC commands be available every time to log in.
-
-1.3 Configuration
---------------------
-
-Once the client software is installed, it should be configured in order to access the corresponding DIRAC services. In order to be able to access the Configuration Server from your installation you need to create a valid proxy::
-
-  dirac-proxy-init
-
-You will be prompted for your password, a proxy will be created. You will get an output like::
-
-  Generating proxy... 
-  Enter Certificate password:
-  DN /DC=es/DC=irisgrid/O=ecm-ub/CN=Ricardo-Graciani-Diaz is not registered 
-
-Since you are not yet connected to any DIRAC installation, the command reports that the DN is not registered. If you have not yet registered in the DIRAC installation you plan to use, you can use this output to contact the responsible of the installation. 
-The minimal necessary configuration of your client is done by the following command::
-
-  dirac-configure defaults-gridfr.cfg 
-
-Now the client installation is complete. You can now generate your user proxy with::
-
-  dirac-proxy-init -g dirac_user
-
-where the *dirac_user* is the group in which you are registered in DIRAC. 
