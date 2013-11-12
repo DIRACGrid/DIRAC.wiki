@@ -136,7 +136,8 @@
 
 
   For example::
-        $ 
+        $ dirac-dms-remove-replicas  /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt CPPM-disk
+        Successfully removed CPPM-disk replica of /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt
 
 5.6 Removing Files
 --------------------
