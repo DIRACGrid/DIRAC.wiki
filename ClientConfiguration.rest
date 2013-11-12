@@ -22,6 +22,4 @@ The argument ``defaults-cngrid.cfg`` is the name of the configuration file downl
 
 Now your DIRAC client is configured and ready to use. You can now generate your user proxy with::
 
-  dirac-proxy-init -g dirac_user
-
-where the *dirac_user* is the group in which you are registered in DIRAC. 
+  dirac-proxy-init 
