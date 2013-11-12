@@ -136,9 +136,7 @@
 
 
   For example::
-        $  dirac-dms-remove-replicas /vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt IBCP-disk
-        Successfully removed DIRAC-USER replica of /vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt
-
+        $ 
 
 5.6 Removing Files
 --------------------
@@ -150,8 +148,8 @@
 
   For example::
 
-        $ dirac-dms-remove-files  /vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt 
-        $
+        $ dirac-dms-remove-replicas  /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt CPPM-disk
+        Successfully removed CPPM-disk replica of /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt
 
 5.7 Getting the list of user files
 ---------------------------------------
@@ -162,10 +160,7 @@
 
   After running the command a file with all the LFNs will be created, the file name is associated with the user's VO::
 
-        $ dirac-dms-user-lfns
-         /vo.formation.idgrilles.fr/user/v/vhamar: 0 files, 1 sub-directories 
-         /vo.formation.idgrilles.fr/user/v/vhamar/2: 0 files, 3 sub-directories 
-         /vo.formation.idgrilles.fr/user/v/vhamar/2/2389: 1 files, 0 sub-directories 
-         /vo.formation.idgrilles.fr/user/v/vhamar/2/2390: 1 files, 0 sub-directories 
-         /vo.formation.idgrilles.fr/user/v/vhamar/2/2391: 1 files, 0 sub-directories 
-         3 matched files have been put in vo.formation.idgrilles.fr-user-v-vhamar.lfns
+        $ $ dirac-dms-user-lfns
+        /vo.france-asia.org/user/v/vhamar: 7 files, 1 sub-directories 
+        /vo.france-asia.org/user/v/vhamar/newDir: 0 files, 0 sub-directories 
+        7 matched files have been put in vo.france-asia.org-user-v-vhamar.lfns 
