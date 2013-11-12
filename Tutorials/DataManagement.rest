@@ -2,7 +2,6 @@
 5. Data Management Basic
 =============================
 
-
 5.1 Getting information
 -----------------------------
 
@@ -21,7 +20,7 @@
         DIRAC-USER                         Active          Active 
         KEK-disk                           Active          Active 
         KEK2-disk                          Active          Active 
-        CPPM-disk                          Active          Active 
+        CPPM-disk                          Active          Active
 
   SE names are defined in the DIRAC Configuration. These are the names that you will use with various data management commands. 
 
@@ -53,8 +52,7 @@
   For example, the metadata for TestPekin-2.txt file is::
 
       $ dirac-dms-catalog-metadata  /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt
-      FileName                                                                                             Size       GUID                                     Status   Checksum  
-      /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt                                                    1128       69F783D6-59AB-B753-A698-E662F8B89850     1        b525b3bb                                                                                  
+                                                                               
 
 5.3.2 File Metadata
 @@@@@@@@@@@@@@@@@@@@
