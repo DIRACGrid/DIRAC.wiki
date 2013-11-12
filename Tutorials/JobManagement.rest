@@ -121,19 +121,14 @@ Before the grid file can be used, it should be uploaded first to the Grid. This 
 
 For example::
 
-        bash-3.2$ dirac-dms-add-file /vo.formation.idgrilles.fr/user/v/vhamar/test.txt test.txt M3PEC-disk -o LogLevel=INFO
-        2010-10-17 17:15:04 UTC dirac-dms-add-file.py  WARN: ReplicaManager.__getClientCertGroup: Proxy information does not contain the VOMs information.
-        2010-10-17 17:15:05 UTC dirac-dms-add-file.py  INFO: ReplicaManager.putAndRegister: Checksum information not provided. Calculating adler32.
-        2010-10-17 17:15:05 UTC dirac-dms-add-file.py  INFO: ReplicaManager.putAndRegister: Checksum calculated to be cc500ba0.
-        2010-10-17 17:15:06 UTC dirac-dms-add-file.py  WARN: StorageElement.isValid: The 'operation' argument is not supplied. It should be supplied in the future.
-        2010-10-17 17:15:06 UTC dirac-dms-add-file.py  INFO: SRM2Storage.__putFile: Using 1 streams
-        2010-10-17 17:15:06 UTC dirac-dms-add-file.py  INFO: SRM2Storage.__putFile: Executing transfer of file:test.txt to srm://se0.m3pec.u-bordeaux1.fr:8446/srm/managerv2?SFN=/dpm/m3pec.u-bordeaux1.fr/home/vo.formation.idgrilles.fr/user/v/vhamar/test.txt
-        2010-10-17 17:15:13 UTC dirac-dms-add-file.py  INFO: SRM2Storage.__putFile: Successfully put file to storage.
-        2010-10-17 17:15:13 UTC dirac-dms-add-file.py ERROR: StorageElement.getPfnForProtocol: Requested protocol not available for SE. DIP for M3PEC-disk
-        2010-10-17 17:15:14 UTC dirac-dms-add-file.py  INFO: ReplicaManger.putAndRegister: Sending accounting took 0.5 seconds
-        {'Failed': {},
-         'Successful': {'/vo.formation.idgrilles.fr/user/v/vhamar/test.txt': {'put': 7.5088520050048828,
-                                                                      'register': 0.40918898582458496}}}
+        bash-4.1$ dirac-dms-add-file /vo.france-asia.org/user/v/vhamar/TestPekin-1.txt Test-Pekin.txt CPPM-disk -o LogLevel=INFO
+        Uploading /vo.france-asia.org/user/v/vhamar/TestPekin-1.txt 
+        putAndRegister: Checksum information not provided. Calculating adler32. 
+        putAndRegister: Checksum calculated to be e4be4920. 
+        __putFile: Executing transfer of file:Test-Pekin.txt to srm://marsedpm.in2p3.fr:8446/srm/managerv2?SFN= /dpm/in2p3.fr/home/vo.france-asia.org/user/v/vhamar/TestPekin-1.txt using 1 streams 
+        __putFile: Successfully put file to storage. 
+        putAndRegister: Sending accounting took 1.2 seconds 
+        Successfully uploaded file to CPPM-disk 
 
 - Use the same testJob.sh shell script as in the previous exercise.
 
@@ -143,9 +138,9 @@ For example::
         Executable = "testJob.sh";
         StdOutput = "StdOut";
         StdError = "StdErr";
-        InputSandbox = {"testJob.sh","LFN:/vo.formation.idgrilles.fr/user/v/vhamar/test.txt"};
+        InputSandbox = {"testJob.sh","LFN:/vo.france-asia.org/user/v/vhamar/test.txt"};
         OutputSandbox = {"StdOut","StdErr"};
-        OutputSE = "M3PEC-disk";
+        OutputSE = "CPPM-disk";
         OutputData = {"StdOut"};
 
 - After creation of JDL file the next step is submit a job, using the command::
@@ -159,9 +154,9 @@ For example::
         StdOutput = "StdOut";
         StdError = "StdErr";
         InputSandbox = {"testJob.sh"};
-        InputData = {"LFN:/vo.formation.idgrilles.fr/user/v/vhamar/test.txt"};
+        InputData = {"LFN:/vo.france-asia.org/user/v/vhamar/test.txt"};
         OutputSandbox = {"StdOut","StdErr"};
-        OutputSE = "M3PEC-disk";
+        OutputSE = "CPPM-disk";
         OutputData = {"StdOut"};
 
 An important difference of specifying input data as InputSandbox or InputData is that in the first case the
