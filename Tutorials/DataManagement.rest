@@ -15,14 +15,13 @@
 
   For example::
 
-        $ dirac-dms-show-se-status
-        Storage Element               Read Status    Write Status
-        DIRAC-USER                         Active          Active
-        IN2P3-disk                         Active          Active
-        IPSL-IPGP-disk                     Active          Active
-        IRES-disk                        InActive        InActive
-        M3PEC-disk                         Active          Active
-        ProductionSandboxSE                Active          Active
+        bash-4.1$ dirac-dms-show-se-status
+        ProductionSandboxSE                Active          Active 
+        IN2P3-disk                         Active          Active 
+        DIRAC-USER                         Active          Active 
+        KEK-disk                           Active          Active 
+        KEK2-disk                          Active          Active 
+        CPPM-disk                          Active          Active 
 
   SE names are defined in the DIRAC Configuration. These are the names that you will use with various data management commands. 
 
@@ -35,10 +34,9 @@
 
   Output must look like this::
 
-        $ dirac-dms-add-file LFN:/vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt Test-Lyon.orig M3PEC-disk
-        {'Failed': {},
-         'Successful': {'/vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt': {'put': 8.3242118358612061,
-                                                                                    'register': 0.51048803329467773}}}
+         $ dirac-dms-add-file /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt test-121113 CPPM-disk 
+         Uploading /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt 
+         Successfully uploaded file to CPPM-disk 
 
   Note: The output of this command must be successful before continuing with other exercises.
 
@@ -52,11 +50,11 @@
 
         dirac-dms-catalog-metadata <LFN>
 
-  For example, the metadata for Test-Lyon.txt file is::
+  For example, the metadata for TestPekin-2.txt file is::
 
-        $ dirac-dms-catalog-metadata /vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt
-        FileName                                                                                             Size       GUID                                     Status   Checksum
-        /vo.formation.idgrilles.fr/user/v/vhamar/Test-Lyon.txt                                               15         1D6155B6-0405-BAB0-5552-7913EFD734A7     1        2ec4058b
+      $ dirac-dms-catalog-metadata  /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt
+      FileName                                                                                             Size       GUID                                     Status   Checksum  
+      /vo.france-asia.org/user/v/vhamar/TestPekin-2.txt                                                    1128       69F783D6-59AB-B753-A698-E662F8B89850     1        b525b3bb                                                                                  
 
 5.3.2 File Metadata
 @@@@@@@@@@@@@@@@@@@@
