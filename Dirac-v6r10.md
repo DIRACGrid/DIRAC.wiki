@@ -22,12 +22,14 @@ Transformation System
 The biggest changes are at the DB level. Few other changes are:
 * the TransformationClient now provides an easily extensible State Machine for Transformation Status and for the status of the Transformation Files.
 * when deriving a transformation, the Transformation Files status will be deterministic.
-* the methods for the Replicas table have been deleted [check if it can be removed tout-court]
+* the methods for the Replicas table have been deleted
 
 
 TransformationDB
 ----------------
 The tables definition is switching from MyISAM to InnoDB, and few triggers are being introduced. Applying this change needs special care. It has to be noted that, for this release, both the tables definition, and the triggers, are defined in the TransformationDB.sql file, and that system administrators are required to manually intervene at the database level to apply them. The changes to apply follow:
+
+* TransformationDB.Replicas can be fully removed, including its content.
 << insert here >>
 
 In any case, it is not strictly necessary to apply such changes: tables defined within MyISAM will keep working.
@@ -35,3 +37,7 @@ In any case, it is not strictly necessary to apply such changes: tables defined 
 Workflow
 ========
 The new workflow package provides four generic modules. Detailed instructions on how to use it and extend it can be found in the DIRAC.Workflow.Modules.ModuleBase module.
+
+ResourceStatus
+==============
+Some new policies have been introduced and are ready to be used. The configuration of the authorization should be changed from "get = all" to "select = all".
