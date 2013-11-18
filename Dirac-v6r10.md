@@ -41,3 +41,8 @@ The new workflow package provides four generic modules. Detailed instructions on
 ResourceStatus
 ==============
 Some new policies have been introduced and are ready to be used. The configuration of the authorization should be changed from "get = all" to "select = all".
+
+WorkloadManagementSystem
+========================
+* A small change has been applied to the JobLoggingDB: the primary key changed, as well as a new Trigger has been introduced. Details can be seen in https://github.com/DIRACGrid/DIRAC/pull/1724/files
+* A new JobPolicy is in place <<insert here>>
