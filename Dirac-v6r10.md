@@ -12,7 +12,7 @@ Using the new RMS system everywhere means using it for all the replication activ
 If you are upgrading from DIRAC v6r9, no new agents nor services need to be started.
 
 FTSDB
-=====
+-----
 A new DB, and a new set of tables will be created at the start of the FTSManagerService. This DB, together with the new implementation of the service and clients, will substitute the old system. 
 
 
