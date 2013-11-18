@@ -11,13 +11,22 @@ New RMS everywhere
 Using the new RMS system everywhere means using it for all the replication activities, that were using the old RMS system up to version v6r9. The old system, populating the old set of tables, will not be feed any more. System administrators might want to check that all the requests are treated within the old system before stopping the corresponding agents.
 If you are upgrading from DIRAC v6r9, no new agents nor services need to be started.
 
+Changes have been applied in several places, including Accounting and Transformation System.
+
 FTSDB
 -----
-A new DB, and a new set of tables will be created at the start of the FTSManagerService. This DB, together with the new implementation of the service and clients, will substitute the old system. 
+Part of the changes for the new RMS, a new DB, and a new set of tables will be created at the start of the FTSManagerService. This DB, together with the new implementation of the service and clients, will substitute the old system. 
+
+Transformation System
+=====================
+The biggest changes are at the DB level. Few other changes are:
+* the TransformationClient now provides an easily extensible State Machine for Transformation Status and for the status of the Transformation Files.
+* when deriving a transformation, the Transformation Files status will be deterministic.
+* the methods for the Replicas table have been deleted [check if it can be removed tout-court]
 
 
 TransformationDB
-================
+----------------
 The tables definition is switching from MyISAM to InnoDB, and few triggers are being introduced. Applying this change needs special care. It has to be noted that, for this release, both the tables definition, and the triggers, are defined in the TransformationDB.sql file, and that system administrators are required to manually intervene at the database level to apply them. The changes to apply follow:
 << insert here >>
 
