@@ -30,7 +30,8 @@ TransformationDB
 The tables definition is switching from MyISAM to InnoDB, and few triggers are being introduced. Applying this change needs special care. It has to be noted that, for this release, both the tables definition, and the triggers, are defined in the TransformationDB.sql file, and that system administrators are required to manually intervene at the database level to apply them. The changes to apply follow:
 
 * TransformationDB.Replicas can be fully removed, including its content.
-<< insert here >>
+* The primary key of TransformationDB.DataFiles should be only "FileID" (see https://github.com/DIRACGrid/DIRAC/pull/1724/files for details)
+* << insert here >>
 
 In any case, it is not strictly necessary to apply such changes: tables defined within MyISAM will keep working.
 
