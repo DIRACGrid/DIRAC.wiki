@@ -69,6 +69,27 @@ finish the changes would be v7r0. We would then drop the helper that insure the 
 
 Several methods seem to be unused. We can maybe remove them, unless they are here for future use or used at a place I could not spot. 
 
+|Method|Behavior|
+|:---:|:---:|
+|createCatalogDirectory|Call FC.createDirectory|
+|createCatalogLink|Call FC.createLink|
+|getCatalogDirectoryReplicas|Call FC.getDirectoryReplicas|
+|getCatalogDirectorySize|Call FC.getDirectorySize|
+|getCatalogIsDirectory|Call FC.isDirectory|
+|getCatalogIsFile|Call FC.isFile|
+|getCatalogIsLink|Call FC.isLink|
+|getCatalogReadLink|Call FC.readLink|
+|getPrestageStorageFileStatus|Call SE.prestageFileStatus|
+|getStorageDirectory|Call  SE.getDirectory|
+|getStorageDirectoryIsDirectory|Call SE.isDirectory|
+|getStorageDirectoryMetadata|Call SE.getDirectoryMetadata|
+|getStorageDirectorySize|Call SE.getDirectorySize|
+|getStorageFileIsFile|Call SE.isFile|
+|putStorageFile|Call SE.putFile|
+|releaseStorageFile|Call SE.releaseFile|
+|removeCatalogLink|Call FC.removeLink|
+|replicateStorageFile|Call SE.replicateFile|
+|setCatalogReplicaHost|Call FC.setReplicaHost|
 
 # glogger messages
 
