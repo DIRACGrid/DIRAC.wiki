@@ -34,3 +34,5 @@ RFC #14: `Number of streams in putFile method of SRM2Storage <https://github.com
 RFC #15: `Fast job splitting <https://github.com/DIRACGrid/DIRAC/wiki/Splitter-Executor>`_
 
 RFC #16: `Extended Job Manifest with Execution logic <https://github.com/DIRACGrid/DIRAC/wiki/Extended-JobManifest-including-execution-logic>`_
+
+RFC #17: `Refactoring of the ReplicaManager <https://github.com/DIRACGrid/DIRAC/wiki/Refactoring-of-the-RM>`_
