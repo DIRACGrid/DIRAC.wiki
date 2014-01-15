@@ -1,4 +1,4 @@
-The main point of this version is to remove the uselessly complex ReplicaManager class, and implement the [RFC #17](https://github.com/DIRACGrid/DIRAC/wiki/Refactoring-of-the-RM)
+The main point of this version is to remove the uselessly complex ReplicaManager class. It does not contain any change from the logic perspective, but introduces slightly different interface. It is a first step in the implementation of [RFC #17](https://github.com/DIRACGrid/DIRAC/wiki/Refactoring-of-the-RM). The replacement of PFN with (LFN,SE name) is to happen in v6r12.
 
 # ReplicaManager class deprecated
 
@@ -36,3 +36,8 @@ dm = DataManager(catalogs = ['LFC'])
 res = dm.registerFile( fileTuple )
 ```
 
+# StorageElement class
+
+The StorageElement class was slightly refactored in order to prepare the replacement of PFN with (LFN,SE name). The interface remains the same except for getPfnForProtocol and getPfnForLfn which now follow the successful/failed return convention, and a new getLfnForPfn method, that replaces the eponymous methods in the FileCatalog and the ReplicaManager. 
+
+Also, it is now encouraged to call the StorageElement methods with an LFN rather than a PFN. If you give it a PFN, a warning will be issued. 
