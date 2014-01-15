@@ -22,3 +22,17 @@ res = Utils.executeSingleFileOrDirWrapper(DataManager().doSomething(arg1, arg2 )
 ```
 
 The catalogs parameter of the ReplicaManager is also removed. It allowed you to specify on which catalogs your method should act. This information should be now given in the constructor of the DataManager or the FileCatalog itself, and all the methods called with these instances will act only on the given catalogs.
+
+
+```python
+rm = ReplicaManager()
+res = rm.registerFile( fileTuple, catalog = 'LFC' )
+```
+
+becomes
+
+```python
+dm = DataManager(catalogs = ['LFC'])
+res = dm.registerFile( fileTuple )
+```
+
