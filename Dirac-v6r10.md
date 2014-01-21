@@ -41,7 +41,7 @@ Applying this change needs special care. It has to be noted that, for this relea
 * TransformationDB.Replicas can be fully removed, including its content.
 * The other changes are coded in https://github.com/DIRACGrid/DIRAC/pull/1731/files, and includes settings of PKs, FKs, and a trigger. Pay special attention to the TransformationFiles and TransformationTasks table.
 
-In any case, to repeat: VOs can schedule the change of the schema at their favourite time, independently from the introduction of DIRAC v6r0, because tables defined within MyISAM will keep working.
+In any case, to repeat: VOs can schedule the change of the schema at their favourite time, independently from the introduction of DIRAC v6r10, because tables defined within MyISAM will keep working.
 
 Workflow
 ========
