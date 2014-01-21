@@ -19,6 +19,12 @@ FTSDB
 -----
 As part of the changes for the new RMS, a new DB, and a new set of tables will be created at the start of the FTSManagerService, provided that the FTSDB has been previously created. This DB, together with the new implementation of the service and clients, will substitute the old system. Old requests present in the old system will keep to be treated by the old services and agents. 
 
+ReqDB
+-----
+Apply the following:
+
+> ALTER Table Operation MODIFY Arguments MEDIUMBLOB;
+
 Transformation System
 =====================
 Few code changes are:
