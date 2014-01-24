@@ -28,7 +28,7 @@ Apply the following:
 
 Accounting
 ==========
-Changes at the DB level to clean up indexes and speed up queries. The following changes must be done in the mysql database independently from the installation:
+Changes at the DB level to clean up indexes and speed up queries. The following changes could be done in the mysql database independently from the release installed:
 
 - drop of duplicate indexes on `ac_key*` tables (`value index`)
 - drop of duplicate indexes on `ac_in*` tables (`idIndex`)
@@ -60,6 +60,8 @@ As an example, here is the SQL for WMSHistory:
 > DROP INDEX `bucketLengthIndex` 	    ON `ac_bucket_LHCb-Production_WMSHistory`;
 
 > DROP INDEX `UniqueConstraint`       ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+Please note: create and drop index operations may take from minutes to several hours (even days), depending on table size
 
 Transformation System
 =====================
