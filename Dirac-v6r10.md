@@ -25,6 +25,42 @@ Apply the following:
 
 > ALTER Table Operation MODIFY Arguments MEDIUMBLOB;
 
+
+Accounting
+==========
+Changes at the DB level to clean up indexes and speed up queries. The following changes must be done in the mysql database independently from the installation:
+
+- drop of duplicate indexes on `ac_key*` tables (`value index`)
+- drop of duplicate indexes on `ac_in*` tables (`idIndex`)
+- creation of multi-field index on `ac_bucket*` tables (`UniqueIndex`). Fields are reordered wrt `UniqueConstraint` index, beginning with `startTime`
+- drop of (all) unused single-field indexes on `ac_bucket*` tables
+- drop of less performant multi-field index on `ac_bucket*` tables (`UniqueConstraint`)
+
+As an example, here is the SQL for WMSHistory:
+> CREATE UNIQUE INDEX UniqueIndex ON `ac_bucket_LHCb-Production_WMSHistory`(`startTime`,`Status`,`Site`,`User`,`UserGroup`,`JobGroup`,`MinorStatus`,`ApplicationStatus`,`JobSplitType`,`bucketLength`);
+
+> DROP INDEX `MinorStatusIndex`       ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `UserGroupIndex`         ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `JobGroupIndex` 	    ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `UserIndex`              ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `JobSplitTypeIndex`      ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `ApplicationStatusIndex` ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `SiteIndex` 	            ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `StatusIndex` 	    ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `startTimeIndex` 	    ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `bucketLengthIndex` 	    ON `ac_bucket_LHCb-Production_WMSHistory`;
+
+> DROP INDEX `UniqueConstraint`       ON `ac_bucket_LHCb-Production_WMSHistory`;
+
 Transformation System
 =====================
 Few code changes are:
