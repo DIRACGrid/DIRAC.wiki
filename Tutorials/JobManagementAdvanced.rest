@@ -175,7 +175,8 @@ or applications to manage user jobs and data.
 - First step, create a Python script specifying job requirements.
 
   Test-API.py::
-
+                from DIRAC.Core.Base import Script
+                Script.parseCommandLine()
 		from DIRAC.Interfaces.API.Dirac import Dirac
 		from DIRAC.Interfaces.API.Job import Job
 		
@@ -203,6 +204,8 @@ or applications to manage user jobs and data.
 
 - Create a script Status-API.py::
 
+        from DIRAC.Core.Base import Script
+        Script.parseCommandLine()
         from DIRAC.Interfaces.API.Dirac import Dirac
         from DIRAC.Interfaces.API.Job import Job
         import sys
@@ -223,6 +226,8 @@ or applications to manage user jobs and data.
 
 - Example Output-API.py::
 
+        from DIRAC.Core.Base import Script
+        Script.parseCommandLine()
         from DIRAC.Interfaces.API.Dirac import Dirac
         from DIRAC.Interfaces.API.Job import Job
         import sys
@@ -253,6 +258,8 @@ Let's perform this exercise in the python shell.
         Python 2.5.5 (r255:77872, Mar 25 2010, 14:17:52) 
         [GCC 4.1.2 20080704 (Red Hat 4.1.2-46)] on linux2
         Type "help", "copyright", "credits" or "license" for more information.
+        >>> from DIRAC.Core.Base import Script
+        >>> Script.parseCommandLine()
         >>> from DIRAC.Interfaces.API.Dirac import Dirac
         >>> from DIRAC.Interfaces.API.Job import Job
         >>> j = Job()
@@ -291,6 +298,8 @@ Let's perform this exercise in the python shell.
 
 - Create a Test-API-Multiple.py script, for example::
 
+        from DIRAC.Core.Base import Script
+        Script.parseCommandLine()
         from DIRAC.Interfaces.API.Dirac import Dirac
         from DIRAC.Interfaces.API.Job import Job
 
@@ -316,6 +325,8 @@ Let's perform this exercise in the python shell.
 
 - Create a Test-API-JDL.py::
 
+          from DIRAC.Core.Base import Script
+          Script.parseCommandLine()
           from DIRAC.Interfaces.API.Job import Job
           j = Job()
           j.setName('APItoJDL')
