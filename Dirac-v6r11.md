@@ -41,3 +41,16 @@ res = dm.registerFile( fileTuple )
 The StorageElement class was slightly refactored in order to prepare the replacement of PFN with (LFN,SE name). The interface remains the same except for getPfnForProtocol and getPfnForLfn which now follow the successful/failed return convention, and a new getLfnForPfn method, that replaces the eponymous methods in the FileCatalog and the ReplicaManager. 
 
 Also, it is now encouraged to call the StorageElement methods with an LFN rather than a PFN. If you give it a PFN, a warning will be issued. 
+
+
+
+
+# Few changes to ReqDB
+
+PR https://github.com/DIRACGrid/DIRAC/pull/1815 fixes the missing FK of ReqDB. To apply by hand the changes:
+
+- PK of Request table is RequestID now (was RequestID + RequestName)
+- RequestName is UNIQUE (unique index)
+- added FK to Operation table to reference the request (index on Operation.RequestID automatically created)
+- added FK to File table to reference the operation (index on File.OperationID automatically created)
+
