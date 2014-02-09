@@ -45,7 +45,9 @@ If none of the methods above work for you, you can use a browser for downloading
 Execute the script you downloaded in the previous step. It will download the relevant software packages and configuration files that the organizers have prepared for the tutorial you are attending. The configuration files contain information such as the hostname of DIRAC server your commands will interact with, etc. Do::
 
   cd $HOME/DIRAC
-  ./dirac-install -V cngrid
+  ./dirac-install -V gridfr
+
+Here ``gridfr`` is a name of a predefined installation type configured to work with the France-Grilles DIRAC service.
 
 After a few minutes, you will notice that your directory ``$HOME/DIRAC`` has been populated with some files and subdirectories. In particular, you will find a ``*.cfg`` file as well as two files named ``bashrc`` and ``cshrc``. Those two latter files contain the instructions to your shell for setting up your working environment so the DIRAC client commands are available to you. They will set up a few environmental variables such as ``$PATH`` and ``$LD_LIBRARY_PATH``.
 
