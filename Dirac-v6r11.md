@@ -54,3 +54,7 @@ PR https://github.com/DIRACGrid/DIRAC/pull/1815 fixes the missing FK of ReqDB. T
 - added FK to Operation table to reference the request (index on Operation.RequestID automatically created)
 - added FK to File table to reference the operation (index on File.OperationID automatically created)
 
+# Reports made to the Accounting
+
+To answer the ticket https://github.com/DIRACGrid/DIRAC/issues/1331, the reported value when removing a file is now the data size deleted. There is also a report done when using getFile.
+
