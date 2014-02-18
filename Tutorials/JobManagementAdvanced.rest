@@ -175,6 +175,7 @@ or applications to manage user jobs and data.
 - First step, create a Python script specifying job requirements.
 
   Test-API.py::
+
                 from DIRAC.Core.Base import Script
                 Script.parseCommandLine()
 		from DIRAC.Interfaces.API.Dirac import Dirac
