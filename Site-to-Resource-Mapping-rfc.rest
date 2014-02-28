@@ -22,6 +22,7 @@ The proposed CS structure for describing mappings is illustrated by the followin
          Manchester.uk = RAL-DST
          Imperial.uk = RAL-DST
          PIC.es = IN2P3-DST
+         UseMapping = Close
       }
       NeverUse
       {
@@ -44,6 +45,7 @@ As it is seen in the example, the mappings have the following properties:
 - mapping can be defined for any "Resource Type"
 - mappings can be defined independently for different Setups, e.g. Production and Certification 
 - *UseLocalResources* flag suggests that eligible resources belonging to the site must be added to the resulting set of mapped resources 
+- *UseMapping* option provides a list of mappings to be recursively included in the given mapping
 
 In the code the mappings are accessed with a Operations helper::
 
