@@ -35,6 +35,14 @@ Changes at the DB level to clean up indexes and speed up queries. The following 
 - creation of multi-field index on `ac_bucket*` tables (`UniqueIndex`). Fields are reordered wrt `UniqueConstraint` index, beginning with `startTime`
 - drop of (all) unused single-field indexes on `ac_bucket*` tables
 - drop of less performant multi-field index on `ac_bucket*` tables (`UniqueConstraint`)
+- change the following record::
+
+    update ac_catalog_Types set 
+    keyFields='Status,Site,User,UserGroup,JobGroup,MinorStatus,ApplicationStatus,JobSplitType' 
+    where name='Dirac-Production_WMSHistory';
+
+  here DIRAC-Production is the DIRAC setup. Do that for all the setups.  
+
 
 As an example, here is the SQL for WMSHistory:
 > CREATE UNIQUE INDEX UniqueIndex ON `ac_bucket_LHCb-Production_WMSHistory`(`startTime`,`Status`,`Site`,`User`,`UserGroup`,`JobGroup`,`MinorStatus`,`ApplicationStatus`,`JobSplitType`,`bucketLength`);
