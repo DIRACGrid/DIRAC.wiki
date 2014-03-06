@@ -58,3 +58,6 @@ PR https://github.com/DIRACGrid/DIRAC/pull/1815 fixes the missing FK of ReqDB. T
 
 To answer the ticket https://github.com/DIRACGrid/DIRAC/issues/1331, the reported value when removing a file is now the data size deleted. There is also a report done when using getFile.
 
+# API changes
+
+- Job.setSystemConfig() method is dropped. Use setPlatform() which has the same meaning but is consistent with the rest of the WMS nomenclature
