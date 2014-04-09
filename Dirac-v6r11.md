@@ -54,6 +54,16 @@ PR https://github.com/DIRACGrid/DIRAC/pull/1815 fixes the missing FK of ReqDB. T
 - added FK to Operation table to reference the request (index on Operation.RequestID automatically created)
 - added FK to File table to reference the operation (index on File.OperationID automatically created)
 
+# Few changes to field definitions affecting several DBs/tables
+
+Fields defined as VARCHAR(256) are now VARCHAR(255). This eventually fixes issues when utf8 encoding is used in the database and an index is created on these fields: it prevents mysql error 1071.
+Current databases in deployment to be changed by hand are:
+- AccountingDB (several tables: keyFields, valueFields, bucketsLength)
+- TransferDB (Channel: SourceSE, SourceSURL, TargetSE, TargetSURL; FTSReq: SourceSE, TargetSE)
+- NotificationDB (ntf_AlarmLog: Modifications)
+- JobDB (Jobs: ApplicationStatus)
+- JobLoggingDB (LoggingInfo: ApplicationStatus)
+
 # Reports made to the Accounting
 
 To answer the ticket https://github.com/DIRACGrid/DIRAC/issues/1331, the reported value when removing a file is now the data size deleted. There is also a report done when using getFile.
