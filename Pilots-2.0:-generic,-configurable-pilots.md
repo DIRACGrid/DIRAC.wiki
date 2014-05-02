@@ -31,9 +31,20 @@ We propose a solution where:
 
 The proposed solution requires that each command follows a coding convention, and can be found in a specific part of the code, e.g. "<VO>DIRAC.WorkloadManagementSystem.Command.MyCommand":
 
-``
+```Python
 class MyCommand(object):
     def do():
-        """ Here, we specify what the command do
+        """ Here, we specify what the command does
         """
-``
+```
+
+For each computing resource, VOs **can** specify a pilot type, by simply modifying a description field (here represented as key-value pair in a dictionary), e.g.:
+```Python
+{ 
+  'CREAM': ['RunEnvironmentTest', 'InstallDIRAC', 'ConfigureDIRAC', 'RunJobAgent'],
+  'CLOUD': ['RunEnvironmentTest', 'InstallDIRAC', 'ConfigureDIRAC', 'RunMonitoringAgent', 'RunJobAgent', 'UploadPilotOutput'],
+  'BOINC': ['InstallDIRAC', 'ConfigureDIRAC', 'RunJobAgent', 'UploadPilotOutput'],
+}
+```
+
+Server side, a pilot script is generated
