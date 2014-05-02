@@ -45,7 +45,8 @@ For each computing resource, VOs **can** specify a pilot type, by simply modifyi
 { 
   'CREAM': ['RunEnvironmentTest', 'InstallDIRAC', 'ConfigureDIRAC', 'RunJobAgent'],
   'CLOUD': ['RunEnvironmentTest', 'InstallDIRAC', 'ConfigureDIRAC', 'RunMonitoringAgent', 'RunJobAgent', 'UploadPilotOutput'],
-  'BOINC': ['InstallDIRAC', 'ConfigureDIRAC', 'RunJobAgent', 'UploadPilotOutput'],
+  'BOINC': ['ConfigureDIRAC', 'RunJobAgent', 'UploadPilotOutput'],
+  'VAC': ['ConfigureDIRAC', 'RunMonitoringAgent', 'RunJobAgent', 'UploadPilotOutput'],
 }
 ```
 
