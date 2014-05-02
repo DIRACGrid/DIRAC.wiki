@@ -36,3 +36,5 @@ RFC #15: `Fast job splitting <https://github.com/DIRACGrid/DIRAC/wiki/Splitter-E
 RFC #16: `Extended Job Manifest with Execution logic <https://github.com/DIRACGrid/DIRAC/wiki/Extended-JobManifest-including-execution-logic>`_
 
 RFC #17: `Refactoring of the ReplicaManager <https://github.com/DIRACGrid/DIRAC/wiki/Refactoring-of-the-RM>`_
+
+RFC #18: `Generic, configurable, pilots <https://github.com/DIRACGrid/DIRAC/wiki/Pilots2>`_
