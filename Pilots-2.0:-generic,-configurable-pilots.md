@@ -47,4 +47,20 @@ For each computing resource, VOs **can** specify a pilot type, by simply modifyi
 }
 ```
 
-Server side, a pilot script is generated
+Server side, a pilot script is generated, e.g. (nota bene: this code is just a stub):
+```Python
+def generatePilot( commandsList ):
+
+   for command in commandsList: 
+        try:
+            __import__("%sDIRAC.WorkloadManagementSystem.Command.%s" %( self.vo, command ))
+            importLine = "from %sDIRAC.WorkloadManagementSystem.Command.%s" %( self.vo, command )
+        except ImportError:
+            __import__("DIRAC.WorkloadManagementSystem.Command.%s" % command )
+            importLine = "from DIRAC.WorkloadManagementSystem.Command.%s" % command
+
+        addToScript = importLine + "%s().do()" %command
+
+```
+
+Once the pilot script is generated, it is then added, by the TaskQueue/Site/Cloud director to the list of files that compose the pilot tarball.
