@@ -37,4 +37,4 @@ RFC #16: `Extended Job Manifest with Execution logic <https://github.com/DIRACGr
 
 RFC #17: `Refactoring of the ReplicaManager <https://github.com/DIRACGrid/DIRAC/wiki/Refactoring-of-the-RM>`_
 
-RFC #18: `Generic, configurable, pilots <https://github.com/DIRACGrid/DIRAC/wiki/Pilots2>`_
+RFC #18: `Generic, configurable, pilots <https://github.com/DIRACGrid/DIRAC/wiki/Pilots-2.0:-generic,-configurable-pilots>`_
