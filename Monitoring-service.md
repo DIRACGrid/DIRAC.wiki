@@ -12,5 +12,5 @@ This is the recollection of requirements defined the 29th of April 2014 in Barce
 
 
 
-For the highest priority user story we need the development in https://github.com/DIRACGrid/DIRAC/wiki/Monitoring-service followed by operation actions.
+For the highest priority user story we need the development in https://github.com/DIRACGrid/DIRAC/issues/1930 followed by operation actions.
 
