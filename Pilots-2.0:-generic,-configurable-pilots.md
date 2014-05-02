@@ -16,9 +16,11 @@ The current solution lacks extensibility, and maintainability. Its building bloc
 
 # Proposal
 We propose a solution where:
-* the pilot script is generated, at runtime, server-side
-* a toolbox of pilots capabilities (that we will call "commands") is available for generating the pilot script
-* each command implement a single, atomic, functions, e.g.:
+* The pilot script can be generated at runtime.
+* The pilot script can be generated server side, for every resource embracing the Grid model, and the IaaS (Infrastructure as a Service) model (e.g. clouds). In DIRAC terminology this is true for every resource for which a "Director" is needed.
+* The pilot script can be generated client side. This is necessary for every resource embracing the IaaC (Infrastructure as a Client) model.
+* A toolbox of pilots capabilities (that we will call "commands") is available for generating the pilot script
+* each command implements a single, atomic, functions, e.g.:
   * run tests
   * install DIRAC
   * configure DIRAC
@@ -47,7 +49,7 @@ For each computing resource, VOs **can** specify a pilot type, by simply modifyi
 }
 ```
 
-Server side, a pilot script is generated, e.g. (nota bene: this code is just a stub):
+Server side, or client side, a pilot script is generated, e.g. (nota bene: this code is just a stub):
 ```Python
 def generatePilot( commandsList ):
 
@@ -63,4 +65,4 @@ def generatePilot( commandsList ):
 
 ```
 
-Once the pilot script is generated, it is then added, by the TaskQueue/Site/Cloud director to the list of files that compose the pilot tarball.
+For Grid and IaaS typed of resources, once the pilot script is generated, it is then added, by the TaskQueue/Site/Cloud director to the list of files that compose the pilot tarball.
