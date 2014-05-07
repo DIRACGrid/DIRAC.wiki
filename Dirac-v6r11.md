@@ -71,3 +71,11 @@ To answer the ticket https://github.com/DIRACGrid/DIRAC/issues/1331, the reporte
 # API changes
 
 - Job.setSystemConfig() method is dropped. Use setPlatform() which has the same meaning but is consistent with the rest of the WMS nomenclature
+
+# WorkloadManagement
+
+Pilot script installs DIRAC client with python 2.7 by default
+
+New PoolComputingElement class to be used to explore algorithms of using multi-core computing slots
+
+Possibility to specify arbitrary Tags in the computing resources description that can be matched to the job requirements 
