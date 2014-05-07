@@ -16,9 +16,9 @@ res = ReplicaManager().doSomething(arg1, arg2, singleFile = True )
 becomes
 
 ```python
-from DIRAC.Resources.Utilities import Utils
+from DIRAC.Core.Utilities.ReturnValues import returnSingleResult
 
-res = Utils.executeSingleFileOrDirWrapper(DataManager().doSomething(arg1, arg2 ))
+res = returnSingleResult(DataManager().doSomething(arg1, arg2 ))
 ```
 
 The catalogs parameter of the ReplicaManager is also removed. It allowed you to specify on which catalogs your method should act. This information should be now given in the constructor of the DataManager or the FileCatalog itself, and all the methods called with these instances will act only on the given catalogs.
