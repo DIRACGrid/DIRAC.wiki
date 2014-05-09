@@ -74,7 +74,7 @@ To answer the ticket https://github.com/DIRACGrid/DIRAC/issues/1331, the reporte
 
 # WorkloadManagement
 
-Pilot script installs DIRAC client with python 2.7 by default
+Pilot script installs DIRAC client with python 2.7 by default and with LCG bindings 2014-04-09
 
 New PoolComputingElement class to be used to explore algorithms of using multi-core computing slots
 
