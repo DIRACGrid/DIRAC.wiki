@@ -3,7 +3,7 @@
 
 This is a proposal for a refactoring of the "pilots" code. The goal of this proposal is, first of all, to make today's pilots easy to configure, and easy to extend.
 
-We start with a definition of pilot. A pilot is what creates the possibility to run jobs on a worker node. A pilot can be sent, as a script to be run. Or, it can be fetched. A pilot can run on every computing resource, e.g.: CREAM Computing element, DIRAC Computing element, Virtual Machine in the form of contextualization script.
+We start with a definition of pilot. A pilot is what creates the possibility to run jobs on a worker node. A pilot can be sent, as a script to be run. Or, it can be fetched. A pilot can run on every computing resource, e.g.: on CREAM Computing elements, on DIRAC Computing elements, on Virtual Machines in the form of contextualization script, or IAAC (Infrastructure as a Client) provided that these machines are properly configured.
 
 A pilot has, at a minimum, to:
 * install DIRAC
@@ -20,10 +20,10 @@ The current solution lacks extensibility, and maintainability. Its building bloc
 # Proposal
 We propose a solution where:
 * The pilot script can be generated at runtime.
-* The pilot script can be generated server side, for every resource embracing the Grid model, and the IaaS (Infrastructure as a Service) model (e.g. clouds). In DIRAC terminology this is true for every resource for which a "Director" is needed.
+* The pilot script can be generated server side, for every resource embracing the Grid model (e.g. CREAM, ARC CEs) computing , and the IaaS (Infrastructure as a Service) model (e.g. clouds) in the form of contextualization script. In DIRAC terminology this is true for every resource for which a "Director" is needed.
 * The pilot script can be generated client side. This is necessary for every resource embracing the IaaC (Infrastructure as a Client) model.
 * A toolbox of pilots capabilities (that we will call "commands") is available for generating the pilot script
-* each command implements a single, atomic, functions, e.g.:
+* Each command implements a single, atomic, functions, e.g.:
   * run tests
   * install DIRAC
   * configure DIRAC
@@ -43,7 +43,7 @@ class MyCommand(object):
         """
 ```
 
-For each computing resource, VOs **can** specify a pilot type, by simply modifying a description field (here represented as key-value pair in a dictionary), e.g.:
+For each computing resource, VOs **can** specify a pilot type, by simply modifying a description field (here represented as key-value pair in a python dictionary), e.g.:
 ```Python
 { 
   'CREAM': ['RunEnvironmentTest', 'InstallDIRAC', 'ConfigureDIRAC', 'RunJobAgent'],
@@ -52,6 +52,7 @@ For each computing resource, VOs **can** specify a pilot type, by simply modifyi
   'VAC': ['ConfigureDIRAC', 'RunMonitoringAgent', 'RunJobAgent', 'UploadPilotOutput'],
 }
 ```
+This information can be persisted in the Configuration System, for easy modification, while a default will be provided.
 
 Server side, or client side, a pilot script is generated, e.g. (nota bene: this code is just a stub):
 ```Python
@@ -70,3 +71,7 @@ def generatePilot( commandsList ):
 ```
 
 For Grid and IaaS typed of resources, once the pilot script is generated, it is then added, by the TaskQueue/Site/Cloud director to the list of files that compose the pilot tarball.
+
+For IaaC, the "generatePilot(flavor)" function becomes the pilot itself. Then, its result can be written on disk and run. This would maintain the same exact way of running as per other resources. But, to reach that point, you first need your machines to have a partial installation.
+
+The "generatePilot(flavor)" function has then to be coded in a way that can be run in a virgin environment, to avoid incurring in a chicken-and-egg problem.
