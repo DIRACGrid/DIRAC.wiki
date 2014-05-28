@@ -19,7 +19,7 @@ It is important that under any circumstances, the DFC data remain consistent. Po
 
 * It should be easy to move files and transfer their ownership to another user
 * Proper permission management (detailed criteria to be detailed)  
-* Accounting functionality: files/user, size/user, files/SE, size/SE
+* Accounting functionality: files/user, size/user, files/SE, size/SE, files/directory, size/directory
 * It should be possible to set a replica as temporarily unavailable 
 * Advanced search features: regex ( see https://github.com/DIRACGrid/DIRAC/issues/1793, https://github.com/DIRACGrid/DIRAC/issues/1098, https://github.com/DIRACGrid/DIRAC/issues/1037), all files (LFN) on a given SE
 
