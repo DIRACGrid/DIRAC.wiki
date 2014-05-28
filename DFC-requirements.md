@@ -5,7 +5,7 @@ In order to improve the DFC and have it satisfying for as many VOs as possible, 
 ## Scalability
 
 The DFC should perform at least as well as the LFC LHCb is currently using:
-* Operation time < 100 mn
+* Operation time < 100 ms
 * minimum 50 operations per second
 * Horizontally scalable (multiple service instances against one DB)
 * 100M files, 200M replicas and 20M directories
