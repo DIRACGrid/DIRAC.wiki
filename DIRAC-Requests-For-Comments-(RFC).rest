@@ -39,4 +39,4 @@ RFC #17: `Refactoring of the ReplicaManager <https://github.com/DIRACGrid/DIRAC/
 
 RFC #18: `Generic, configurable, pilots <https://github.com/DIRACGrid/DIRAC/wiki/Pilots-2.0:-generic,-configurable-pilots>`_
 
-RFC #19: `DFC requirements <https://github.com/DIRACGrid/DIRAC/wiki/RFC-%2319-:-DFC-requirements>`_  
+RFC #19: `DFC requirements <https://github.com/DIRACGrid/DIRAC/wiki/DFC-requirements>`_  
