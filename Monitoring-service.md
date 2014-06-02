@@ -9,8 +9,11 @@ This is the recollection of requirements defined the 29th of April 2014 in Barce
 5. **AS** Administrator **I WANT/NEED TO** free the accounting from recorded info that are considered useless
 8. **AS** VO **I WANT/NEED TO** add metrics
 9. **AS** Shifter **I WANT/NEED TO** be notified of certain events
-
-
+10. **AS** Shifter **I WANT/NEED TO** see the distribution of the CPU Time per job (both Normalised and Not Normalised). Currently only the Cumulative CPU Time is availaible, but there is no detail about the CPU Time per job distribution. 
+11. **AS** Shifter **I WANT/NEED TO** see the distribution of the Memory Usage per job.
+12. **AS** Shifter **I WANT/NEED TO** see the Pie plot of the Normalised CPU Time consumed.
 
 For the highest priority user story we need the development in https://github.com/DIRACGrid/DIRAC/issues/1930 followed by operation actions.
+
+
 
