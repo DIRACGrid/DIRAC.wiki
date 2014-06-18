@@ -79,3 +79,12 @@ Pilot script installs DIRAC client with python 2.7 by default and with LCG bindi
 New PoolComputingElement class to be used to explore algorithms of using multi-core computing slots
 
 Possibility to specify arbitrary Tags in the computing resources description that can be matched to the job requirements 
+
+
+# Changes for ProxyDB [as from DIRAC v6r11p3]
+As committed within https://github.com/DIRACGrid/DIRAC/pull/1988 the table ProxyDB_Log has a new primary key, as well as an index. These changes HAVE to be applied, by hand, BEFORE the release is installed. 
+```
+ALTER TABLE `ProxyDB`.`ProxyDB_Log` ADD COLUMN `ID` bigint NOT NULL AUTO_INCREMENT FIRST;
+ALTER TABLE `ProxyDB`.`ProxyDB_Log` ADD INDEX `Timestamp` (`Timestamp`);
+```
+Timing can be problematic, with a possible high point of 1 minute per 1M rows (this table has, up to now, has only grown).
