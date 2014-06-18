@@ -87,4 +87,4 @@ As committed within https://github.com/DIRACGrid/DIRAC/pull/1988 the table Proxy
 ALTER TABLE `ProxyDB`.`ProxyDB_Log` ADD COLUMN `ID` bigint NOT NULL AUTO_INCREMENT FIRST;
 ALTER TABLE `ProxyDB`.`ProxyDB_Log` ADD INDEX `Timestamp` (`Timestamp`);
 ```
-Timing can be problematic, with a possible high point of 1 minute per 1M rows (this table has, up to now, has only grown).
+Timing can be problematic, with a possible high point of 1 minute per 1M rows (this table, up to now, has only grown).
