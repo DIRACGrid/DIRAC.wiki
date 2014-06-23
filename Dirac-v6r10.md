@@ -30,7 +30,7 @@ Accounting
 ==========
 Changes at the DB level to clean up indexes and speed up queries. The following changes could be done in the mysql database independently from the release installed:
 
-- drop of duplicate indexes on `ac_key*` tables (`value index`)
+- drop of duplicate indexes on `ac_key*` tables (`valueindex`)
 - drop of duplicate indexes on `ac_in*` tables (`idIndex`)
 - creation of multi-field index on `ac_bucket*` tables (`UniqueIndex`). Fields are reordered wrt `UniqueConstraint` index, beginning with `startTime`
 - drop of (all) unused single-field indexes on `ac_bucket*` tables
