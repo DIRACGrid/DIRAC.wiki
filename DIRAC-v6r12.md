@@ -30,3 +30,6 @@ As visible in https://github.com/DIRACGrid/DIRAC/pull/1983, some fixes and impro
 
 # Changes for RequestManagementDB (Resource Status System)
 As committed within https://github.com/DIRACGrid/DIRAC/pull/1950 there is a new field in the DowntimeCache table: `'GOCDBServiceType' : 'VARCHAR(32) NOT NULL'`
+
+# Changes for SystemLoggingDB (Framework)
+As committed within https://github.com/fstagni/DIRAC/commit/23c0c741014e0589fcdbd6ba17dabfdf3558c8e4 SystemLoggingDB.FixedTextMessages.FixedString moved to VARCHAR(767)
