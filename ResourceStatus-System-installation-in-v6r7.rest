@@ -48,7 +48,7 @@ While connected to the DB machine, issue the command to populate the DB with the
 
 RSS - basic - needs the following service to be up and running: ResourceStatusSystem/ResourceStatus, please install it using the dirac-admin-sysadmin-cli command, and make sure it is running.  
 
-In case of any errors first check that you have information about DataBase 'Host' in configuration file.
+In case of any errors, check that you have the information about DataBase 'Host' in the configuration file.
 
 4.- Populate tables
 =====================  
