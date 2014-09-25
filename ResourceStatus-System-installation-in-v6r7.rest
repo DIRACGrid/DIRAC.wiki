@@ -46,7 +46,7 @@ While connected to the DB machine, issue the command to populate the DB with the
 3.- Run service(s)
 =======================
 
-RSS - basic - needs the following service to be up and running: ResourceStatusSystem/ResourceStatus, please install it using the dirac-admin-sysadmin-cli command, and make sure it is running.  
+RSS - basic - needs the following service to be up and running: ResourceStatusSystem/ResourceStatus, please install it using the dirac-admin-sysadmin-cli command, and make sure it is running. Check that your user has 'SiteManager' privilege, otherwise it will be "Unauthorized query" error.
 
 In case of any errors, check that you have the information about DataBase 'Host' in the configuration file.
 
