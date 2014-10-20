@@ -47,7 +47,7 @@ Also, it is now encouraged to call the StorageElement methods with an LFN rather
 
 # Few changes to ReqDB
 
-PR https://github.com/DIRACGrid/DIRAC/pull/1815 fixes the missing FK of ReqDB. To apply by hand the changes:
+PR https://github.com/DIRACGrid/DIRAC/pull/1815 fixes the missing FK of ReqDB. The following changes have to be applied by hand:
 
 - PK of Request table is RequestID now (was RequestID + RequestName)
 - RequestName is UNIQUE (unique index)
