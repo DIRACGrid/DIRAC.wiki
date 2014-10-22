@@ -89,6 +89,8 @@ Applying this change needs special care. It has to be noted that, for this relea
 
 In any case, to repeat: VOs can schedule the change of the schema at their favourite time, independently from the introduction of DIRAC v6r10, because tables defined within MyISAM will keep working.
 
+After the tables were changed, restart the TransformationManager.
+
 Workflow
 ========
 The new workflow package provides four generic modules. Detailed instructions on how to use it and extend it can be found in the DIRAC.Workflow.Modules.ModuleBase module.
