@@ -28,3 +28,15 @@ There are some mandatory changes in the CS structure, even if you choose to keep
 * In Systems/DataManagement/Agents/FTSAgents, the attribute FTSGraphValidityPeriod is removed, and the attribute RWAccessValidityPeriod is replaced with FTSPlacementValidityPeriod
 
 The FTS3 rest API release is needed in the externals, but is not yet deployed. For testing, you can get it here https://github.com/cern-it-sdc-id/fts3-rest/tree/master
+
+
+# Changes for RMS (MANDATORY)
+
+The new RMS is now using SQLAlchemy as a backend. This specific change is fully transparent. However, he uniqueness of the RequestName is not enforced anymore, and this requires two actions :
+*  All the interfaces of the ReqClient have been changed to using RequestID instead of RequestName in the method signatures. Please change the code accordingly. The names remained the same except for
+  * getRequestNamesList -> getRequestIDsList
+  * getRequestNamesForJob -> getRequestIDsForJob
+* Existing databases have to be altered :
+```
+alter table Request drop key RequestName;
+```
