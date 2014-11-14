@@ -38,5 +38,9 @@ The new RMS is now using SQLAlchemy as a backend. This specific change is fully 
   * getRequestNamesForJob -> getRequestIDsForJob
 * Existing databases have to be altered :
 ```
-alter table Request drop key RequestName;
+ALTER TABLE Request DROP KEY RequestName;
+```
+In order to deal better with SE in downtime or similar events, an extra field needs to be added to the Request table:
+```
+ALTER TABLE Request ADD COLUMN NotBefore DATETIME DEFAULT NULL;
 ```
