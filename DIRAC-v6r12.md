@@ -30,7 +30,7 @@ It is now possible to set the delay at which jobs in final states are removed fr
 As visible in https://github.com/DIRACGrid/DIRAC/pull/1983, some fixes and improvements of the DFC requires the tables to be INNODB. It is thus necessary to update your DB so that all the tables use that engine (ALTER TABLE myTable ENGINE = INNODB;)
 
 
-# Changes for RequestManagementDB (Resource Status System)
+# Changes for ResourceManagementDB (Resource Status System)
 As committed within https://github.com/DIRACGrid/DIRAC/pull/1950 there is a new field in the DowntimeCache table: `'GOCDBServiceType' : 'VARCHAR(32) NOT NULL'`
 
 # Changes for SystemLoggingDB (Framework)
