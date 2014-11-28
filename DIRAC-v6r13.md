@@ -53,4 +53,4 @@ Two new CS field avoid to hard code the registration protocols and third party p
 /Resources/FileCatalogs/RegistrationProtocols
 /Resources/FileCatalogs/ThirdPartyProtocols
 ```
-The default value is 'srm' for both. Two Helpers are available
+The default value is ['srm', 'dips'] for both. Two Helpers are available
