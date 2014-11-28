@@ -48,8 +48,9 @@ ALTER TABLE Request ADD COLUMN NotBefore DATETIME DEFAULT NULL;
 
 # Changes for DMS
 
-A new CS field avoid to hardcode the registration protocol at several places:
+Two new CS field avoid to hard code the registration protocols and third party protocols at several places:
 ```
 /Resources/FileCatalogs/RegistrationProtocols
+/Resources/FileCatalogs/ThirdPartyProtocols
 ```
-The default value is 'srm'
+The default value is 'srm' for both. Two Helpers are available
