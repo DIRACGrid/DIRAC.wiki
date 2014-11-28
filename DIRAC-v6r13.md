@@ -44,3 +44,12 @@ In order to deal better with SE in downtime or similar events, an extra field ne
 ```
 ALTER TABLE Request ADD COLUMN NotBefore DATETIME DEFAULT NULL;
 ```
+
+
+# Changes for DMS
+
+A new CS field avoid to hardcode the registration protocol at several places:
+```
+/Resources/FileCatalogs/RegistrationProtocols
+```
+The default value is 'srm'
