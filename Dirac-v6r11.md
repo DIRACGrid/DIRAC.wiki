@@ -93,5 +93,5 @@ Timing can be problematic, with a possible high point of 1 minute per 1M rows (t
 #FrameworkSystem
 Change to the UserProfileDB
 ```
-ALTER TABLE up_ProfilesData ADD PublishAccess varchar(10) DEFAULT USER;
+ALTER TABLE up_ProfilesData ADD PublishAccess varchar(10) DEFAULT 'USER';
 ```
