@@ -89,3 +89,9 @@ ALTER TABLE `ProxyDB`.`ProxyDB_Log`
  ADD INDEX `Timestamp` (`Timestamp`);
 ```
 Timing can be problematic, with a possible high point of 1 minute per 1M rows (this table, up to now, has only grown).
+
+#FrameworkSystem
+Change to the UserProfilesDB
+```
+ALTER TABLE up_ProfilesData ADD PublishAccess varchar(10) DEFAULT USER;
+```
