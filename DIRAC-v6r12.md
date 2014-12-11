@@ -68,3 +68,12 @@ Since v6r12 each accounting type can be stored in a different DB. By default all
     }
     
 With the previous configuration all accounting data will be stored and retrieved from the usual database except for the _WMSHistory_ type that will be stored and retrieved from the _Acc2_ database.
+
+# Changes in the configuration of RequestExecutingAgent (RequestManagementSystem)
+
+There is a new RequestOperation to be added, so in the list of OperationHandlers found in CS you should add:
+SetFileStatus
+{
+  Location = DIRAC/TransformationSystem/Agent/RequestOperations/SetFileStatus
+  MaxAttempts = 256
+}
