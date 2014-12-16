@@ -77,3 +77,13 @@ SetFileStatus
   Location = DIRAC/TransformationSystem/Agent/RequestOperations/SetFileStatus
   MaxAttempts = 256
 }
+
+# Changes in the run configuration of few agents
+
+The following agents/executors should be run with CSEC_MECH=ID (add to "run" file): 
+- All Optimizers 
+- All WorkflowTask and RequestTask agents 
+- TransformationAgent 
+- MCExtensionAgent 
+- ValidateOutputDataAgent 
+- DataRecoveryAgent
