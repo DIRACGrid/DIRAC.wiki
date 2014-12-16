@@ -87,3 +87,4 @@ The following agents/executors should be run with CSEC_MECH=ID (add to "run" fil
 - MCExtensionAgent 
 - ValidateOutputDataAgent 
 - DataRecoveryAgent
+After changes done in https://github.com/DIRACGrid/DIRAC/pull/2199
