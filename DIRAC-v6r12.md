@@ -82,7 +82,7 @@ SetFileStatus
 
 The following agents/executors should be run with CSEC_MECH=ID (add to "run" file): 
 - All Optimizers 
-- All WorkflowTask and RequestTask agents 
+- All WorkflowTask agents 
 - TransformationAgent 
 - ValidateOutputDataAgent 
 
