@@ -18,7 +18,7 @@ DataManagement
       {
         [...]
         DirectoryManager = DirectoryClosure
-        FileManager = FileManagerPS
+        FileManager = FileManagerPs
       }
     }
   }
