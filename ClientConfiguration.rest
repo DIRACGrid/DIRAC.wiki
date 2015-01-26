@@ -37,6 +37,6 @@ One can look up the details of the newly created proxy with the following comman
   username     : atsareg
   properties   : NormalUser
 
-If you are going to use COMDIRAC extensions, please follow this link:
+If you are going to use COMDIRAC extensions, please follow this link and go to configuration subsection:
 
 https://github.com/DIRACGrid/COMDIRAC/wiki/Client-Installation-and-Configuration 
