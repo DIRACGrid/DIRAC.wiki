@@ -202,3 +202,11 @@ on the policies adopted by your Virtual Organization.
 - And finally, after the job achieves status **Done**, you can retrieve the job Output Sandbox::
 
         dirac-wms-job-get-output [--dir output_directory] <Job_ID>
+
+4.4.3 COMDIRAC job management
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+- To continue with COMDIRAC commands, follow this link:
+
+https://github.com/DIRACGrid/COMDIRAC/wiki/Job-Management 
+
