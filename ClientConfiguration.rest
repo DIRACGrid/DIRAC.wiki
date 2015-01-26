@@ -12,7 +12,7 @@ You will be prompted for your password, a proxy will be created. You will get an
   Enter Certificate password:
 
 Note that your certificate must be already installed in your system as described in 
-`https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization` section.
+`Installing your credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_ section.
 
 The minimal necessary configuration of your client is done by the following command::
 
