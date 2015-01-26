@@ -12,13 +12,14 @@ You will be prompted for your password, a proxy will be created. You will get an
   Enter Certificate password:
 
 Note that your certificate must be already installed in your system as described in 
-`Installing your credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_ section.
+`Installing your credentials <https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization>`_ section. The -x flag of the command prevents it from contacting the DIRAC Configuration Service for your user profile data
+because your client is not yet configured to know it address. This is done with the next step.
 
 The minimal necessary configuration of your client is done by the following command::
 
   dirac-configure defaults-gridfr.cfg
 
-The argument ``defaults-gridfr.cfg`` is the name of the configuration file downloaded to your installation directory (say $HOME/DIRAC) when you installed the DIRAC client. The name of this file may vary, so check what configuration file you actually have.
+The argument ``defaults-gridfr.cfg`` is the name of the configuration file downloaded to your installation directory (say $HOME/DIRAC) when you installed the DIRAC client. The name of this file may vary depending on which DIRAC service you are going to work with, so check what configuration file you actually have.
 
 Now your DIRAC client is configured and ready to use. You can now generate your user proxy with::
 
@@ -37,6 +38,5 @@ One can look up the details of the newly created proxy with the following comman
   username     : atsareg
   properties   : NormalUser
 
-If you are going to use COMDIRAC extensions, please follow this link and go to configuration subsection:
+If you are going to use COMDIRAC extensions, please follow `COMDIRAC client configuration <https://github.com/DIRACGrid/COMDIRAC/wiki/Client-Installation-and-Configuration>`_  and go to configuration subsection.
 
-https://github.com/DIRACGrid/COMDIRAC/wiki/Client-Installation-and-Configuration 
