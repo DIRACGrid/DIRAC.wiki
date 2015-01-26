@@ -203,7 +203,7 @@ on the policies adopted by your Virtual Organization.
 
         dirac-wms-job-get-output [--dir output_directory] <Job_ID>
 
-4.4.3 COMDIRAC job management
+4.4.4 COMDIRAC job management
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 - To continue with COMDIRAC commands, follow this link:
