@@ -16,9 +16,9 @@ Since you are not yet connected to any DIRAC installation, the command reports t
 
 The minimal necessary configuration of your client is done by the following command::
 
-  dirac-configure defaults-cngrid.cfg
+  dirac-configure defaults-gridfr.cfg
 
-The argument ``defaults-cngrid.cfg`` is the name of the configuration file downloaded to your installation directory (say $HOME/DIRAC) when you installed the DIRAC client. The name of this file may vary, so check what configuration file you actually have.
+The argument ``defaults-gridfr.cfg`` is the name of the configuration file downloaded to your installation directory (say $HOME/DIRAC) when you installed the DIRAC client. The name of this file may vary, so check what configuration file you actually have.
 
 Now your DIRAC client is configured and ready to use. You can now generate your user proxy with::
 
