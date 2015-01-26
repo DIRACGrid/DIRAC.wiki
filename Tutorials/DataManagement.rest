@@ -165,3 +165,10 @@
         /vo.france-asia.org/user/v/vhamar: 7 files, 1 sub-directories 
         /vo.france-asia.org/user/v/vhamar/newDir: 0 files, 0 sub-directories 
         7 matched files have been put in vo.france-asia.org-user-v-vhamar.lfns 
+
+5.8 COMDIRAC Data Management commands
+---------------------------------------
+
+To continue with the exercises follow the link:
+
+https://github.com/DIRACGrid/COMDIRAC/wiki/Data-Management
