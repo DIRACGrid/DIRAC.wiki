@@ -4,15 +4,15 @@
 
 Once the client software is installed, it needs to be configured to access the corresponding DIRAC services. In order to be able to access the DIRAC configuration server from your installation you need first to create a valid proxy::
 
-  dirac-proxy-init
+  dirac-proxy-init -x
 
 You will be prompted for your password, a proxy will be created. You will get an output like::
 
   Generating proxy... 
   Enter Certificate password:
-  DN /DC=es/DC=irisgrid/O=ecm-ub/CN=Ricardo-Graciani-Diaz is not registered 
 
-Since you are not yet connected to any DIRAC installation, the command reports that the DN is not registered. If you have not being registered as a user of the the DIRAC installation used for this tutorial, you can use the output of this command and provide it to the tutorial organizers. They will take the necessary steps so you are registered as a user of the DIRAC service.
+Note that your certificate must be already installed in your system as described in 
+`https://github.com/DIRACGrid/DIRAC/wiki/AuthentificationAuthorization` section.
 
 The minimal necessary configuration of your client is done by the following command::
 
