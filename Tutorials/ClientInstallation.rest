@@ -45,7 +45,7 @@ If none of the methods above work for you, you can use a browser for downloading
 Execute the script you downloaded in the previous step. It will download the relevant software packages and configuration files that the organizers have prepared for the tutorial you are attending. The configuration files contain information such as the hostname of DIRAC server your commands will interact with, etc. Do::
 
   cd $HOME/DIRAC
-  ./dirac-install -V gridfr -e COMDIRAC
+  ./dirac-install -V gridfr 
 
 Here ``gridfr`` is a name of a predefined installation type configured to work with the France-Grilles DIRAC service.
 
