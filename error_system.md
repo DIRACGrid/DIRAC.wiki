@@ -51,6 +51,7 @@ If not res[‘OK’]:
 ### Generating the error:
 
 Old : ```return S_ERROR(“A message, generally high level”)```
+
 New : ```return S_ERROR( DError(errNumber, ‘technical message’) )```. The errNumber, since standardized, has an associated message that often looks like what we would return before (e.g. No such file or directory), hence the compatibility.
 
 So, not too difficult change!
