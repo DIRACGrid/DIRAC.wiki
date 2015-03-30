@@ -8,11 +8,11 @@ The goal is to make the TS a completely data-driven system and a 'workflow engin
 # Implement MetaFilters
 To achieve a data-driven system, the TS must expose a Catalog Plugin, instrumenting 5 methods:
 
-addFile
-addReplica
-setFileStatus
-setReplicaStatus
-setMetaData
+* addFile
+* addReplica
+* setFileStatus
+* setReplicaStatus
+* setMetaData
 
 Also an ApplyQuery utility (here after also called 'filter') is necessary to check if the metadata dictionary of a given file is compatible with the metaqueries of the active Transformations. The similar functionality can be achieved by instrumenting the main File Catalog ( DFC ) with a message emitting mechanism in the events mentioned above. This will be explored.
 
