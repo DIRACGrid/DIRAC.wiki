@@ -1,13 +1,6 @@
 The goal is to make the TS a completely data-driven system and a 'workflow engine'. To achieve this goal, we have identified 4 steps in order of priority:
 
-1.	`Implement MetaFilters <https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-evolution>`_.
-   `DIRAC FAQs <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-FAQs>`_.
-
-
-Tutorials:
-----------
-   `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
-
+1.	Implement MetaFilters 
 2.	Support for chained Transformations
 3.	Use MQ (Message Queue) complementary to polling
 4.	DIRAC workflow 'machine' abstraction
@@ -21,14 +14,14 @@ setReplicaStatus
 setMetaData
 Also an ApplyQuery utility (here after also called 'filter') is necessary to check if the metadata dictionary of a given file is compatible with the metaqueries of the active Transformations. The similar functionality can be achieved by instrumenting the main File Catalog ( DFC ) with a message emitting mechanism in the events mentioned above. This will be explored.
 
-## 1.1	addFile
+## addFile
 The addFile method uses the ApplyQuery utility to filter files having UserMetaData satisfying the query conditions of the active Transformations.
 In this way new registered data are 'automatically' added to the correct Transformations.
 
-## 1.2	addReplica
+## addReplica
 The transformation metadata filter can in principle include the location of replicas, processing only data at a given site, for example. Therefore, new tasks can be triggered by addReplica call.
 
-## 1.3	setFileStatus
+## setFileStatus
 An example of use case is the 'quality flag' of LHCb, which uses the File Status metadata. The first time a file is registered has Status 'AprioriGood' in the FC and by default is added to the TS if it passes the filter. Then, when the quality flag of the file changes (e.g. during validation procedure), the filter must be applied to the updated metadata dictionary of the File. This is achieved by instrumenting the setFileStatus method with the ApplyQuery utility.
 
 Here below an example illustrating the sequence:
@@ -65,10 +58,10 @@ BadQuality
 Problematic
 
 
-## 1.4 setReplicaStatus
+## setReplicaStatus
 Since 'SE' is yet another metadata that could be used in a Transformation, the setReplicaStatus should also be instrumented with the ApplyQuery utility similarly to what described for the setFileStatus.
 
-## 1.5	setMetaData
+## setMetaData
 It can happen that new UserMetadata are added to a file once it's already registered. In this case, the file could become eventually eligible to be attached to some Transformation. To cover this case, the setMetaData method should:
 * Get the UserMetaData of the File
 * Update the UserMetaData with the new metadata
