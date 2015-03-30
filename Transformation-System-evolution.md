@@ -1,4 +1,5 @@
 The goal is to make the TS a completely data-driven system and a 'workflow engine'. To achieve this goal, we have identified 4 steps in order of priority:
+
 1.	Implement MetaFilters 
 2.	Support for chained Transformations
 3.	Use MQ (Message Queue) complementary to polling
@@ -6,6 +7,7 @@ The goal is to make the TS a completely data-driven system and a 'workflow engin
 
 # Implement MetaFilters
 To achieve a data-driven system, the TS must expose a Catalog Plugin, instrumenting 4 methods:
+
 addFile
 addReplica
 setFileStatus
@@ -21,6 +23,7 @@ The transformation metadata filter can in principle include the location of repl
 
 ## setFileStatus
 An example of use case is the 'quality flag' of LHCb, which uses the File Status metadata. The first time a file is registered has Status 'AprioriGood' in the FC and by default is added to the TS if it passes the filter. Then, when the quality flag of the file changes (e.g. during validation procedure), the filter must be applied to the updated metadata dictionary of the File. This is achieved by instrumenting the setFileStatus method with the ApplyQuery utility. Here below an example illustrating the sequence:
+
 0.	We have:
 Transformation1(key1=val1) # Transformation which does not put any condition on the quality flag
 Transformation2(key1=val1 Status=GoodQuality) # Transformation requiring a 'good' quality flag
@@ -38,6 +41,7 @@ key1=val1 Status=BadQuality
 To achieve this the setFileStatus should:
 * get the list of the Transformations having the file attached -> need to implement a getTransformationsForFile(lfn) method that returns the list of the TransIDs
 * for each of these Transformations, apply the filter Utility to take into account the updated Status of the File
+
 We've also discussed the possibility to define a kind of 'File State machine' which associates the Statuses in the FC to the Statuses in the TS, e.g.:
 FS
 TS
@@ -55,6 +59,7 @@ Since 'SE' is yet another metadata that could be used in a Transformation, the s
 
 ## setMetaData
 It can happen that new UserMetadata are added to a file once it's already registered. In this case, the file could become eventually eligible to be attached to some Transformation. To cover this case, the setMetaData method should:
+
 * Get the UserMetaData of the File
 * Update the UserMetaData with the new metadata
 * Apply the filter Utility to the updated metadatadict of the file, and if it passes the filter add the file to the new Transformations (for the Transformations having the file already attached, the add operation should not have any effect)
