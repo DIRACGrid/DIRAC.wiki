@@ -43,17 +43,13 @@ To achieve this the setFileStatus should:
 * get the list of the Transformations having the file attached -> need to implement a getTransformationsForFile(lfn) method that returns the list of the TransIDs
 * for each of these Transformations, apply the filter Utility to take into account the updated Status of the File
 
-We've also discussed the possibility to define a kind of 'File State machine' which associates the Statuses in the FC to the Statuses in the TS, e.g.:
-FS
-TS
-AprioriGood
-Unused
-AprioriGood
-Unused
-Trash       
-Problematic
-BadQuality  
-Problematic
+We've also discussed the possibility to define a kind of 'File State machine' which associates the Statuses in the FC to the Statuses in the TS, _e.g._:
+
+FS                    TS
+AprioriGood           Unused
+AprioriGood           Unused
+Trash                 Problematic
+BadQuality            Problematic
 
 ## setReplicaStatus
 Since 'SE' is yet another metadata that could be used in a Transformation, the setReplicaStatus should also be instrumented with the ApplyQuery utility similarly to what described for the setFileStatus.
