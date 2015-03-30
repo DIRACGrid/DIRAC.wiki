@@ -45,15 +45,15 @@ To achieve this the setFileStatus should:
 
 We've also discussed the possibility to define a kind of 'File State machine' which associates the Statuses in the FC to the Statuses in the TS, _e.g._:
 
-------------------------------
+_______________________________
 FS                    TS
-------------------------------
+_______________________________
 AprioriGood           Unused
-------------------------------
+_______________________________
 AprioriGood           Unused
----------------------------------
+_______________________________
 Trash                 Problematic
----------------------------------
+_______________________________
 BadQuality            Problematic
 
 ## setReplicaStatus
