@@ -2,6 +2,12 @@ The goal is to make the TS a completely data-driven system and a 'workflow engin
 
 1.	`Implement MetaFilters <https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-evolution>`_.
    `DIRAC FAQs <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-FAQs>`_.
+
+
+Tutorials:
+----------
+   `DIRAC Tutorials <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Tutorials>`_.
+
 2.	Support for chained Transformations
 3.	Use MQ (Message Queue) complementary to polling
 4.	DIRAC workflow 'machine' abstraction
