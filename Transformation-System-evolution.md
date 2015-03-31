@@ -28,6 +28,7 @@ An example of use case is the 'quality flag' of LHCb, which uses the File Status
 1. We have:
 
 `Transformation1(key1=val1) # Transformation which does not put any condition on the quality flag`
+
 `Transformation2(key1=val1 Status=GoodQuality) # Transformation requiring a 'good' quality flag`
 
 2. file1(key1=val1) is added (note that when no Status is specified, by default is 'AprioriGood' in the FC) 
