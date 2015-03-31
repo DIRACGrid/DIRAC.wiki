@@ -25,33 +25,33 @@ The transformation metadata filter can in principle include the location of repl
 ## setFileStatus
 An example of use case is the 'quality flag' of LHCb, which uses the File Status metadata. The first time a file is registered has Status 'AprioriGood' in the FC and by default is added to the TS if it passes the filter. Then, when the quality flag of the file changes (e.g. during validation procedure), the filter must be applied to the updated metadata dictionary of the File. This is achieved by instrumenting the setFileStatus method with the ApplyQuery utility. Here below an example illustrating the sequence:
 
-1. We have:
+* We have:
 
 `Transformation1(key1=val1) # Transformation which does not put any condition on the quality flag`
 
 `Transformation2(key1=val1 Status=GoodQuality) # Transformation requiring a 'good' quality flag`
 
-2. file1(key1=val1) is added 
+* file1(key1=val1) is added 
 
 `(note that when no Status is specified, by default is 'AprioriGood' in the FC) `
 
 `-> addFile applies the filter and the file is added to Transformation1 and to Transformation2?`
 
-3. file1 changes status:
+* file1 changes status:
 
 `key1=val1 Status=GoodQuality`
 
 `-> setFileStatus applies the filter and the file remains attached to Transformation1 and Transformation2?`
 
-4. file1 changes status:
+* file1 changes status:
 
 `key1=val1 Status=BadQuality`
 
 `-> setFileStatus applies the filter and the file is removed from Transformation2? Or the file status in the TS changes from 'Unused' to 'Problematic'? What about Transformation1?`
 
 To achieve this the setFileStatus should:
-* get the list of the Transformations having the file attached -> need to implement a getTransformationsForFile(lfn) method that returns the list of the TransIDs
-* for each of these Transformations, apply the filter Utility to take into account the updated Status of the File
+** get the list of the Transformations having the file attached -> need to implement a getTransformationsForFile(lfn) method that returns the list of the TransIDs
+** for each of these Transformations, apply the filter Utility to take into account the updated Status of the File
 
 We've also discussed the possibility to define a kind of 'File State machine' which associates the Statuses in the FC to the Statuses in the TS, _e.g._:
 
