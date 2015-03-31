@@ -45,16 +45,10 @@ To achieve this the setFileStatus should:
 
 We've also discussed the possibility to define a kind of 'File State machine' which associates the Statuses in the FC to the Statuses in the TS, _e.g._:
 
-_______________________________
-FS                    TS
-_______________________________
-AprioriGood           Unused
-_______________________________
-AprioriGood           Unused
-_______________________________
-Trash                 Problematic
-_______________________________
-BadQuality            Problematic
+File Status <-> Status in TS
+AprioriGood <-> Unused
+Trash <-> Problematic
+BadQuality <-> Problematic
 
 ## setReplicaStatus
 Since 'SE' is yet another metadata that could be used in a Transformation, the setReplicaStatus should also be instrumented with the ApplyQuery utility similarly to what described for the setFileStatus.
