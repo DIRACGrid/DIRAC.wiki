@@ -39,13 +39,13 @@ An example of use case is the 'quality flag' of LHCb, which uses the File Status
 
 * file1 changes status:
 
-`key1=val1 Status=GoodQuality`
+`key1=val1; Status=GoodQuality`
 
 `-> setFileStatus applies the filter and the file remains attached to Transformation1 and Transformation2?`
 
 * file1 changes status:
 
-`key1=val1 Status=BadQuality`
+`key1=val1; Status=BadQuality`
 
 `-> setFileStatus applies the filter and the file is removed from Transformation2? Or the file status in the TS changes from 'Unused' to 'Problematic'? What about Transformation1?`
 
