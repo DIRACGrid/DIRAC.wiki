@@ -25,23 +25,22 @@ The transformation metadata filter can in principle include the location of repl
 ## setFileStatus
 An example of use case is the 'quality flag' of LHCb, which uses the File Status metadata. The first time a file is registered has Status 'AprioriGood' in the FC and by default is added to the TS if it passes the filter. Then, when the quality flag of the file changes (e.g. during validation procedure), the filter must be applied to the updated metadata dictionary of the File. This is achieved by instrumenting the setFileStatus method with the ApplyQuery utility. Here below an example illustrating the sequence:
 
-0. We have:
-
+1. We have:
 Transformation1(key1=val1) # Transformation which does not put any condition on the quality flag
 
 Transformation2(key1=val1 Status=GoodQuality) # Transformation requiring a 'good' quality flag
 
-1. file1(key1=val1) is added (note that when no Status is specified, by default is 'AprioriGood' in the FC) 
+2. file1(key1=val1) is added (note that when no Status is specified, by default is 'AprioriGood' in the FC) 
 
 -> addFile applies the filter and the file is added to Transformation1 and to Transformation2?
 
-2. file1 changes status:
+3. file1 changes status:
 
 key1=val1 Status=GoodQuality
 
 -> setFileStatus applies the filter and the file remains attached to Transformation1 and Transformation2?
 
-3. file1 changes status:
+4. file1 changes status:
 
 key1=val1 Status=BadQuality
 
