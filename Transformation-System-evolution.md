@@ -31,21 +31,23 @@ An example of use case is the 'quality flag' of LHCb, which uses the File Status
 
 `Transformation2(key1=val1 Status=GoodQuality) # Transformation requiring a 'good' quality flag`
 
-2. file1(key1=val1) is added (note that when no Status is specified, by default is 'AprioriGood' in the FC) 
+2. file1(key1=val1) is added 
 
--> addFile applies the filter and the file is added to Transformation1 and to Transformation2?
+`(note that when no Status is specified, by default is 'AprioriGood' in the FC) `
+
+`-> addFile applies the filter and the file is added to Transformation1 and to Transformation2?`
 
 3. file1 changes status:
 
-key1=val1 Status=GoodQuality
+`key1=val1 Status=GoodQuality`
 
--> setFileStatus applies the filter and the file remains attached to Transformation1 and Transformation2?
+`-> setFileStatus applies the filter and the file remains attached to Transformation1 and Transformation2?`
 
 4. file1 changes status:
 
-key1=val1 Status=BadQuality
+`key1=val1 Status=BadQuality`
 
--> setFileStatus applies the filter and the file is removed from Transformation2? Or the file status in the TS changes from 'Unused' to 'Problematic'? What about Transformation1?
+`-> setFileStatus applies the filter and the file is removed from Transformation2? Or the file status in the TS changes from 'Unused' to 'Problematic'? What about Transformation1?`
 
 To achieve this the setFileStatus should:
 * get the list of the Transformations having the file attached -> need to implement a getTransformationsForFile(lfn) method that returns the list of the TransIDs
