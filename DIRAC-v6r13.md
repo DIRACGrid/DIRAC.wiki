@@ -75,3 +75,7 @@ https://github.com/DIRACGrid/DIRAC/pull/2259 introduces plugins for TaskManager
 
 The method "generateTasks" of transformation plugins has been renamed simply "run" (this may affect extensions). The plugins for TaskManager are 2, and define how the list of destination sites is created: "BySE" and "ByJobType". By default nothing changes, as for using a plugin that is not "BySE" VOs need to explicitely set a CS entry (/Operations//Transformations/DestinationPlugin) and at the moment the value can only be "ByJobType" other then "BySE".
 If "ByJobType" is selected, the CS section "JobTypeMapping" in Operations have to be present. A list of exclusions and allowance can define how each and every job can be routed based on its type. A proper configuration can allow any kind of computing model. Special flags like "ALL" can be specified. 
+
+# Changes for ALL databases
+
+The base database class DB does not take any more the maxQueueSize argument used before for managing the internal pool of database connections. Now we have switched to a database connection per service thread. As a consequence, all the database classes inheriting the base DB class must not use the obsoleted maxQueueSize argument in their constructors, and hence should not pass this argument to the constructor of the superclass. 
