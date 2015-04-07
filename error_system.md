@@ -3,8 +3,11 @@
 ## Problem with current system
 
 We have several problems with the current S_ERROR(msg) system : 
+
 1. Error propagation: a low level error is most of the time not propagated to the top, where we can debug it. We loose information.
+
 2. Error comparison: so far, we do string comparison. Fine. But these are not standardized, and hence we are sometimes badly handling the error.
+
 3. Error traceability: because we are so bad at propagation and fail to have a clear log policy, it is not always possible to know how did we get to this error.
 
 As an example:
