@@ -49,6 +49,22 @@ In order to deal better with SE in downtime or similar events, an extra field ne
 ALTER TABLE Request ADD COLUMN NotBefore DATETIME DEFAULT NULL;
 ```
 
+Finally, we also rely on the cascade delete feature : 
+```
+ALTER TABLE Operation DROP FOREIGN KEY Operation_ibfk_1;
+
+ALTER TABLE Operation
+ADD CONSTRAINT Operation_ibfk_1
+FOREIGN KEY (`RequestID`) REFERENCES `Request` (`RequestID`)
+ON DELETE CASCADE;
+
+ALTER TABLE File DROP FOREIGN KEY File_ibfk_1;
+
+ALTER TABLE File
+ADD CONSTRAINT File_ibfk_1
+FOREIGN KEY (`OperationID`) REFERENCES `Operation` (`OperationID`)
+ON DELETE CASCADE;
+```
 
 # Changes for DMS
 
