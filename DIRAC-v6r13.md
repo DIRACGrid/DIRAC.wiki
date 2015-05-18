@@ -89,7 +89,12 @@ There is a new script (dirac-admin-add-shifter) for adding of modifying the list
 
 https://github.com/DIRACGrid/DIRAC/pull/2259 introduces plugins for TaskManager
 
-The method "generateTasks" of transformation plugins has been renamed simply "run" (this may affect extensions). The plugins for TaskManager are 2, and define how the list of destination sites is created: "BySE" and "ByJobType". By default nothing changes, as for using a plugin that is not "BySE" VOs need to explicitely set a CS entry (/Operations//Transformations/DestinationPlugin) and at the moment the value can only be "ByJobType" other then "BySE".
+* The method "generateTasks" of transformation plugins has been renamed simply "run" (this may affect extensions). 
+* The plugins for TaskManager are 2, and define how the list of destination sites is created: 
+  1. "BySE"
+  2. "ByJobType". 
+By default nothing changes, as for using a plugin that is not "BySE" VOs need to explicitely set a CS entry (/Operations//Transformations/DestinationPlugin) and at the moment the value can only be "ByJobType" other then "BySE".
+
 If "ByJobType" is selected, the CS section "JobTypeMapping" in Operations have to be present. A list of exclusions and allowance can define how each and every job can be routed based on its type. A proper configuration can allow any kind of computing model. Special flags like "ALL" can be specified. 
 
 # Changes for Framework System
