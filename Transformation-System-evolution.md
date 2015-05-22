@@ -89,6 +89,9 @@ The idea is to use a MQ system, so that a signal is sent to these 3 Agents to tr
 Once the support of 'chained Transformation' (hereafter 'workflows') is there, the next step is to prepare a generalized interface so that a user is able to easily build its own workflows. This requires to express in the most generalized way the human procedure of building workflows.
 
 ## Current status 
-First implementation is visible here: 
+* First implementation is visible here: 
 https://github.com/arrabito/DIRAC/tree/TSrelv6r13
 where the addFile and addReplica methods have been instrumented.
+* Integration test code is available here:
+https://github.com/arrabito/TestDIRAC/blob/testTestDIRACTS/Integration/TransformationSystem/TestClientTransformation.py
+
