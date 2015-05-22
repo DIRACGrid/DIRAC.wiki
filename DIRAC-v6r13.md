@@ -97,6 +97,51 @@ By default nothing changes, as for using a plugin that is not "BySE" VOs need to
 
 If "ByJobType" is selected, the CS section "JobTypeMapping" in Operations have to be present. A list of exclusions and allowance can define how each and every job can be routed based on its type. A proper configuration can allow any kind of computing model. Special flags like "ALL" can be specified. 
 
+By default, all sites are allowed to do every job. The actual rules are freely specified in the Operation JobTypeMapping section. The content of the section may look like this:
+
+```
+        User
+        {
+          Exclude = PAK
+          Exclude += Ferrara
+          Exclude += Bologna
+          Exclude += Paris
+          Exclude += CERN
+          Exclude += IN2P3
+          Allow
+          {
+            Paris = IN2P3
+            CERN = CERN
+            IN2P3 = IN2P3
+          }
+        }
+        DataReconstruction
+        {
+          Exclude = PAK
+          Exclude += Ferrara
+          Exclude += CERN
+          Exclude += IN2P3
+          Allow
+          {
+            Ferrara = CERN
+            CERN = CERN
+            IN2P3 = IN2P3
+            IN2P3 += CERN
+          }
+        }
+        Merge
+        {
+          Exclude = ALL
+          Allow
+          {
+            CERN = CERN
+            IN2P3 = IN2P3
+          }
+        }
+```        
+The sites in the exclusion list will be removed. The allow section says where each site may help another site.
+
+
 # Changes for Framework System
 
 Introduction of a static monitoring system consisting of a database (InstalledComponentsDB) and a service (ComponentMonitoring) for keeping track of which components (services, databases, agents ...) are installed and where (which host), as well as the date and time of un/installation.
