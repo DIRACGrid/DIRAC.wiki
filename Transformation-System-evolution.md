@@ -1,3 +1,5 @@
+- Authors: L.Arrabito, F.Stagni, A.Tsaregorodtsev 
+
 The goal is to make the TS a completely data-driven system and a 'workflow engine'. To achieve this goal, we have identified 4 steps in order of priority:
 
 1.	Implement MetaFilters 
