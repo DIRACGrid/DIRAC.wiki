@@ -78,7 +78,9 @@ The default value is ['srm', 'dips'] for both. Two Helpers are available
 
 The DataLogging service, as it was, won't be populated any more. New installations won't install it. A replacement will come in a future release.
 
+# Changnes fro File Catalog
 
+The getDirectoryMetadata method is replaced by the getDirectoryUserMetadata method to avoid confusion between getting standard and user defined metadata. The clients calling this method must be updated
 
 # Changes for CS
 
@@ -153,3 +155,15 @@ New script dirac-populate-component-db allows to populate the newly introduced m
 # Changes for ALL databases
 
 The base database class DB does not take any more the maxQueueSize argument used before for managing the internal pool of database connections. Now we have switched to a database connection per service thread. As a consequence, all the database classes inheriting the base DB class must not use the obsoleted maxQueueSize argument in their constructors, and hence should not pass this argument to the constructor of the superclass. 
+
+# Changes for Site descriptions
+
+Due to introduction of a uniform way of describing access to different batch systems and SSH CEs, the Computing Elements of type SSHTorque, SSHGE, SSHLSF msut be described slightly differently in the CS. For example:
+```
+CEType = SSHTorque
+```
+must be replaced by
+```
+CEType = SSH
+BatchSystem = Torque
+```
