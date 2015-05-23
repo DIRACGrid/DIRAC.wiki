@@ -80,7 +80,7 @@ The DataLogging service, as it was, won't be populated any more. New installatio
 
 # Changnes for File Catalog
 
-The getDirectoryMetadata method is replaced by the getDirectoryUserMetadata method to avoid confusion between getting standard and user defined metadata. The clients calling this method must be updated
+The *getDirectoryMetadata* method is replaced by the *getDirectoryUserMetadata* method to avoid confusion between getting standard and user defined metadata. The clients calling this method must be updated
 
 # Changes for CS
 
