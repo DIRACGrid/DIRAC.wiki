@@ -84,7 +84,9 @@ The *getDirectoryMetadata* method is replaced by the *getDirectoryUserMetadata* 
 
 # Changes for CS
 
-There is a new script (dirac-admin-add-shifter) for adding of modifying the list of shifters in CS
+There is a new script (dirac-admin-add-shifter) for adding of modifying the list of shifters in CS. One more
+important new command is dirac-admin-add-resources for walking through the BDII to add all the computing and
+storage resources for a given VO. 
 
 
 # Changes for Transformation System
