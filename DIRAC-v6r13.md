@@ -160,7 +160,7 @@ The base database class DB does not take any more the maxQueueSize argument used
 
 # Changes for Site descriptions
 
-Due to introduction of a uniform way of describing access to different batch systems and SSH CEs, the Computing Elements of type SSHTorque, SSHGE, SSHLSF msut be described slightly differently in the CS. For example:
+Due to introduction of a uniform way of describing access to different batch systems and SSH CEs, the Computing Elements of type SSHTorque, SSHGE, SSHLSF must be described slightly differently in the CS. For example:
 ```
 CEType = SSHTorque
 ```
