@@ -170,10 +170,10 @@ CEType = SSH
 BatchSystem = Torque
 ```
 
-# Potential problem with a client installation
+# Possible problem with a client installation
 
 While updating already existing installations that do not use separate directories for different DIRAC
-versions, one can encounter the following error ( example ):
+versions (typically for client installations), one can encounter the following error ( example ):
 
 ```
 2015-06-10 14:24:56 UTC WorkloadManagement/JobManager EXCEPT: File "/opt/dirac/DIRAC/Resources/Catalog/FileCatalog.py", line 10, in
