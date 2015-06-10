@@ -169,3 +169,16 @@ must be replaced by
 CEType = SSH
 BatchSystem = Torque
 ```
+
+# Potential problem with a client installation
+
+While updating already existing installations that do not use separate directories for different DIRAC
+versions, one can encounter the following error ( example ):
+
+```
+2015-06-10 14:24:56 UTC WorkloadManagement/JobManager EXCEPT: File "/opt/dirac/DIRAC/Resources/Catalog/FileCatalog.py", line 10, in
+2015-06-10 14:24:56 UTC WorkloadManagement/JobManager EXCEPT: from DIRAC.Resources.Utilities import checkArgumentFormat
+``` 
+
+In this case it is necessary to remove by hand the following directory which stays from the previous version
+installation: DIRAC/Resources/Utilities
