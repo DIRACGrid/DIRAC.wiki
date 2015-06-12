@@ -88,3 +88,8 @@ The following agents/executors should be run with CSEC_MECH=ID (add to "run" fil
 - ValidateOutputDataAgent 
 
 After changes done in https://github.com/DIRACGrid/DIRAC/pull/2199
+
+
+# Changes for the Transformation System WorkflowTaskAgent and RequestTaskAgent
+
+If these agents are submitting tasks, they need a shifterProxy option defined in the CS
