@@ -41,7 +41,7 @@ Needs a fresh DB installation. Only `ResourceStatusDB` is needed. Information on
 
 While connected to the DB machine, issue the command to populate the DB with the tables that are actually going to be used::
 
-    $ dirac-rss-setup -o LogLevel=INFO
+    $ dirac-rss-sync -o LogLevel=VERBOSE
 
 3.- Run service(s)
 =======================
