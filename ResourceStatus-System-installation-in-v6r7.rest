@@ -103,7 +103,6 @@ If you did not see any problem, activate RSS by setting the CS option::
 
 There are few agents that are required:
 
-    - SummarizeLogsAgent
-    - DatabaseCleanerAgent   
+    - SummarizeLogsAgent   
 
 Please, install them and make sure they are up and running. Old agents, like the *InspectorAgent(s) can be safely removed.
