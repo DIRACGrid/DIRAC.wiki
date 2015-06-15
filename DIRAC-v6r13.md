@@ -78,7 +78,7 @@ The default value is ['srm', 'dips'] for both. Two Helpers are available
 
 The DataLogging service, as it was, won't be populated any more. New installations won't install it. A replacement will come in a future release.
 
-# Changnes for File Catalog
+# Changes for File Catalog
 
 The *getDirectoryMetadata* method is replaced by the *getDirectoryUserMetadata* method to avoid confusion between getting standard and user defined metadata. The clients calling this method must be updated
 
