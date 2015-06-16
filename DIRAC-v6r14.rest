@@ -1,0 +1,7 @@
+DIRAC v6r14 release
+======================
+
+The new features included in the release are:
+
+  - Support for the RFC proxies
+   
