@@ -10,7 +10,7 @@ The goal is to make the TS a completely data-driven system and a 'workflow engin
 4.	DIRAC workflow 'machine' abstraction
 
 ## 1. Implement MetaFilters
-To achieve a data-driven system, the TS must expose a Catalog Plugin, instrumenting 5 methods:
+To achieve a data-driven system, the TS must expose a Catalog Plugin, instrumenting the following 3 methods:
 
 * addFile
 * addReplica
