@@ -152,7 +152,7 @@ Introduction of a static monitoring system consisting of a database (InstalledCo
 The database should be installed **before** the service.
 Upon installation of the database and service, both will be registered in the monitoring system. Any component's un/installation after that point will be automatically recorded by the monitoring system.
 
-New script dirac-populate-component-db allows to populate the newly introduced monitoring system with all the currently installed components in DIRAC. This script should be used only once, after installing the monitoring service, as it will create duplicate entries in the monitoring system after every use.
+[NOTE: wait for v6r14] New script dirac-populate-component-db allows to populate the newly introduced monitoring system with all the currently installed components in DIRAC. This script should be used only once, after installing the monitoring service, as it will create duplicate entries in the monitoring system after every use.
 
 # Changes for ALL databases
 
