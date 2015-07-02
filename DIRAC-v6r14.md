@@ -10,3 +10,17 @@ The main new features included in the release are:
    
 
 New script dirac-populate-component-db was first introduced with v6r13, but due to few issues, the suggestion was to NOT use it until v6r14 is actually used. It allows to populate the newly introduced monitoring system with all the currently installed components in DIRAC. This script should be used only once, after installing the monitoring service, as it will create duplicate entries in the monitoring system after every use.
+
+# DFC VOMS Policy
+
+* A new SecurityManager is added: PolicyBasedSecurityManager. This allows to define in the CS a python file which will be called to evaluate the permission. The CS attribute is SecurityPolicy.
+One of such a policy is already defined: VOMSPolicy. This implements some sort of group of group, so that a file can belong to several group at the time. The groups are linked by their VOMS role. Also, this implements a 3 level posix system, except that it is not traversal.
+* This adds a much finer grain granularity to permission management. We don't only ask "can I write", but "can I add replica", "can I delete file", etc
+* The FileCatalog exposes the method 'hasAccess'
+* The DataManager now uses this hasAccess method rather than evaluating the write permission itself. Obviously, the LFC plugin and the other Security managers have been adapted to it.
+
+To enable this VOMS Policy, do the following changes in the CS:
+```
+System/DataManagement/Services/FileCatalog/SecurityManager = PolicyBasedSecurityManager
+System/DataManagement/Services/FileCatalog/SecurityPolicy = DIRAC/DataManagementSystem/DB/FileCatalogComponents/SecurityPolicies/VOMSPolicy
+```
