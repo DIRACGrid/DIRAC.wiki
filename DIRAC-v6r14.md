@@ -25,6 +25,6 @@ System/DataManagement/Services/FileCatalog/SecurityManager = PolicyBasedSecurity
 System/DataManagement/Services/FileCatalog/SecurityPolicy = DIRAC/DataManagementSystem/DB/FileCatalogComponents/SecurityPolicies/VOMSPolicy
 ```
 
-DFC FileManagerPs
+# DFC FileManagerPs
 
 If you are using this file manager, you should add to your database the procedure 'ps_get_full_lfn_for_file_ids'. Just copy paste the code of the procedure to your DB.
