@@ -24,3 +24,7 @@ To enable this VOMS Policy, do the following changes in the CS:
 System/DataManagement/Services/FileCatalog/SecurityManager = PolicyBasedSecurityManager
 System/DataManagement/Services/FileCatalog/SecurityPolicy = DIRAC/DataManagementSystem/DB/FileCatalogComponents/SecurityPolicies/VOMSPolicy
 ```
+
+DFC FileManagerPs
+
+If you are using this file manager, you should add to your database the procedure 'ps_get_full_lfn_for_file_ids'. Just copy paste the code of the procedure to your DB.
