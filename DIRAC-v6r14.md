@@ -9,7 +9,17 @@ The main new features included in the release are:
   * New Transformation plugins 
    
 
+# Framework Changes
+
 New script dirac-populate-component-db was first introduced with v6r13, but due to few issues, the suggestion was to NOT use it until v6r14 is actually used. It allows to populate the newly introduced monitoring system with all the currently installed components in DIRAC. This script should be used only once, after installing the monitoring service, as it will create duplicate entries in the monitoring system after every use.
+
+In v6r14 the InstalledComponents DB has been extended with two new columns to register who the installation and uninstallation of components was made by. In order to support this extension run the following commands in MySQL:
+
+`use InstalledComponentsDB`
+
+`alter table InstalledComponents add column InstalledBy varchar(32), add column UnInstalledBy(32);`
+
+This will add the new two columns to the table, allowing for compatibility with the new extension.
 
 # DFC VOMS Policy
 
