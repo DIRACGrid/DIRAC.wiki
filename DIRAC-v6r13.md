@@ -182,3 +182,11 @@ versions (typically for client installations), one can encounter the following e
 
 In this case it is necessary to remove by hand the following directory which stays from the previous version
 installation: DIRAC/Resources/Utilities
+
+# SystemLoggingDB schema update:
+
+Because the IPv6 support is now enabled we need more space to store the IP address
+
+```
+ALTER TABLE ClientIPs MODIFY Column `ClientIPNumberString` varchar(45) NOT NULL DEFAULT '0.0.0.0';
+```
