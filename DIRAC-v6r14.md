@@ -17,7 +17,7 @@ In v6r14 the InstalledComponents DB has been extended with two new columns to re
 
 `use InstalledComponentsDB`
 
-`alter table InstalledComponents add column InstalledBy varchar(32), add column UnInstalledBy(32);`
+`alter table InstalledComponents add column InstalledBy varchar(32), add column UnInstalledBy varchar(32);`
 
 This will add the new two columns to the table, allowing for compatibility with the new extension.
 
