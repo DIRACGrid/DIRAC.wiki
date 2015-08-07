@@ -21,6 +21,10 @@ In v6r14 the InstalledComponents DB has been extended with two new columns to re
 
 This will add the new two columns to the table, allowing for compatibility with the new extension.
 
+It is recommended to restart the 'ComponentMonitoring' service after modifying the database:
+
+`runsvctrl t path/to/dirac/runit/Framework/ComponentMonitoring/`
+
 # DFC VOMS Policy
 
 * A new SecurityManager is added: PolicyBasedSecurityManager. This allows to define in the CS a python file which will be called to evaluate the permission. The CS attribute is SecurityPolicy.
