@@ -19,7 +19,7 @@ Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot 
 Release information:
 --------------------
    
-   The current production version is `v6r13p9 <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasehistory.DIRAC.v6r13p9.html>`_
+   The current production version is `v6r13p12 <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasehistory.DIRAC.v6r13p12.html>`_
 
    `DIRAC v6r15: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r15>`_
 
