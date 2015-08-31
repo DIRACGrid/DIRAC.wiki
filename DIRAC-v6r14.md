@@ -48,5 +48,5 @@ If you are using this file manager, you should add to your database the procedur
 
 # ARC Computing Element
 
-The new implementation of the ARCComputingElement uses the ARC service REST interface through a Python binding provided by the ARC Project. In order to use it, the LCG bindings in the DIRAC installation must be of the version
-2015-07-09 or later 
+The new implementation of the ARCComputingElement uses the ARC service REST interface through a Python binding provided by the ARC Project. In order to use it, the LCG bindings in the DIRAC installation must be of the version 2015-07-09 or later.
+The environment variable ARC_PLUGIN_PATH=$DIRACLIB/arc should be set manually in bashrc/cshrc.
