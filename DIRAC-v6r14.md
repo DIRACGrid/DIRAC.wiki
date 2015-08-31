@@ -35,9 +35,12 @@ One of such a policy is already defined: VOMSPolicy. This implements some sort o
 
 To enable this VOMS Policy, do the following changes in the CS:
 ```
+System/DataManagement/Services/FileCatalog/OldSecurityManager = <whateverYouHadBefore>
 System/DataManagement/Services/FileCatalog/SecurityManager = PolicyBasedSecurityManager
 System/DataManagement/Services/FileCatalog/SecurityPolicy = DIRAC/DataManagementSystem/DB/FileCatalogComponents/SecurityPolicies/VOMSPolicy
 ```
+
+The OldSecurityManager parameter is important because it keeps backward compatibility if clients from older versions want to talk with more recent service implementing the PolicyBased system
 
 # DFC FileManagerPs
 
