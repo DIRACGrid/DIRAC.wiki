@@ -44,3 +44,5 @@ RFC #19: `DFC requirements <https://github.com/DIRACGrid/DIRAC/wiki/DFC-requirem
 RFC #20: `Error system <https://github.com/DIRACGrid/DIRAC/wiki/error_system>`_  
 
 RFC #21: `Transformation System evolution <https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-evolution>`_  
+
+RFC #22: `On the use of messaging services (i.e. RabbitMQ) <https://github.com/DIRACGrid/DIRAC/wiki/RabbitMQ>`_  
