@@ -26,4 +26,12 @@ Executors work in a similar fashion to MQ systems. It should be studied if MQs c
 
 From now on, we use RabbitMQ's jargon, and we consider specifically the case of integration of RabbitMQ within the DIRAC framework.
 
-RabbitMQ 
+RabbitMQ has a server and a client part. The server part is host of the queues, the client part is for sending (RMQ Producers) and receiving (RMQ Consumers) messages to the queues inside the servers. Accessing queues can be assimilated to accessing databases (or, better, accessing services that expose database functionalities). RMQ producers are clients, while RMQ Consumers can be considered, in DIRAC jargon, like any other DIRAC component (e.g. like agents, or better like executors).
+
+### Accessing RMQ queues within DIRAC
+
+
+
+### RMQ consumers as DIRAC components
+
+RMQ consumers can be run with runsv. 
