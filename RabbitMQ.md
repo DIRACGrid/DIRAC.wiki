@@ -33,6 +33,18 @@ RabbitMQ has a server and a client part. The server part is host of the queues, 
 
 ### Accessing RMQ queues within DIRAC
 
+#### The CS
+
+`/DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/User`
+`>                                                                                                            /Host`
+`>             `                                                                                               /...
+>
+> And
+>
+> /LocalInstallation/MessageQueueing/Password
+>
+> which is the same thing that we do today for MySQL DBs.
+>
 
 
 ### RMQ consumers as DIRAC components
