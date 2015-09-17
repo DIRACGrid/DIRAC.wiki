@@ -37,9 +37,9 @@ RabbitMQ has a server and a client part. The server part is host of the queues, 
 
 The CS can be used for storing access info to RMQ queues. The following locations are advised:
 
-  /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/User
+  `/DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/User
   /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/Host
-  /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/...
+  /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/...`
 
 And
 
