@@ -43,11 +43,11 @@ The CS can be used for storing access info to RMQ queues. The following location
 
 And
 
-  /LocalInstallation/MessageQueueing/Password
+  `/LocalInstallation/MessageQueueing/Password`
 
-On the local cfg where DIRAC is running
+On the local cfg where DIRAC is running.
 
-These are mimicking the same locations that we use today for MySQL DBs.
+These locations are mimicking the locations that we use today for MySQL DBs and we believe that they can be enough on a first approximation.
 
 
 ### RMQ consumers as DIRAC components
