@@ -27,7 +27,7 @@ Executors work in a similar fashion to MQ systems. It should be studied if MQs c
 
 ## Integration with DIRAC
 
-From now on, we use RabbitMQ's jargon, and we consider specifically the case of integration of RabbitMQ within the DIRAC framework.
+From now on, we use RabbitMQ's jargon, and we consider specifically the case of integration of RabbitMQ within the DIRAC framework. For an explanation of AMQP (one of the protocols supported by RabbitMQ, see https://www.rabbitmq.com/tutorials/amqp-concepts.html)
 
 RabbitMQ has a server and a client part. The server part is host of the queues, the client part is for sending (RMQ Producers) and receiving (RMQ Consumers) messages to the queues inside the servers. Accessing queues can be assimilated to accessing databases (or, better, accessing services that expose database functionalities). RMQ producers are clients, while RMQ Consumers can be considered, in DIRAC jargon, like any other DIRAC component (e.g. like agents, or better like executors).
 
@@ -79,4 +79,3 @@ the message.
 f that plugin accepts proxies AND you can force something to be added to the message based on the DN+ip (for instance) then it's fine. That way we can prove origin of messages and react accordingly.
 
 RabbitMQ uses OpenSSL for its TLS support, and you can turn on OpenSSL support for RFC proxies with an environment variable. 
-
