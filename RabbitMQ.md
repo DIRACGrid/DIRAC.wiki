@@ -35,16 +35,19 @@ RabbitMQ has a server and a client part. The server part is host of the queues, 
 
 #### The CS
 
-`/DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/User`
-`>                                                                                                            /Host`
-`>             `                                                                                               /...
->
-> And
->
-> /LocalInstallation/MessageQueueing/Password
->
-> which is the same thing that we do today for MySQL DBs.
->
+The CS can be used for storing access info to RMQ queues. The following locations are advised:
+
+  /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/User
+  /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/Host
+  /DIRAC/Systems/[System]/[Setup]/MessageQueueing/[QueueName]/...
+
+And
+
+  /LocalInstallation/MessageQueueing/Password
+
+On the local cfg where DIRAC is running
+
+These are mimicking the same locations that we use today for MySQL DBs.
 
 
 ### RMQ consumers as DIRAC components
