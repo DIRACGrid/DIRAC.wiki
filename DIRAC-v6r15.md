@@ -9,3 +9,4 @@ The main new feature in v6r15 release
 * Changes in the DIRAC installation tools to allow installation from CVMFS if available
 * RSS updates adding the CE availability policies
 * Pilot logging subsystem using messaging
+* The Module DIRAC.Core.Security.File was renamed DIRAC.Core.Security.ProxyFile
