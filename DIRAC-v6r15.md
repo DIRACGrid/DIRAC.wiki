@@ -22,3 +22,9 @@ DataManagement/WriteProtocols
 ```
 
 For the extensions, the Resource Helpers getRegistrationProtocols and getThirdPartyProtocols are replaced with methods (same name) in the DMSHelpers class
+
+## No general import in the top-level __init__.py
+
+The general "from DIRAC.Core.Utilities import *" in the top-level __init__.py is removed. The DIRAC code
+is updated to import utilities from where they are defined. However in the extensions such imports can be
+still done. This should be fixed bythe extension developers
