@@ -23,6 +23,8 @@ DataManagement/WriteProtocols
 
 For the extensions, the Resource Helpers getRegistrationProtocols and getThirdPartyProtocols are replaced with methods (same name) in the DMSHelpers class
 
+These lists can be overwritten at the level of a StorageElement, and they should be if it is a special case. For example, for LHCb, the OnlineRunDB storageElements needs to have "http" as WriteProtocols 
+
 ## No general import in the top-level __init__.py
 
 The general "from DIRAC.Core.Utilities import *" in the top-level __init__.py is removed. The DIRAC code
