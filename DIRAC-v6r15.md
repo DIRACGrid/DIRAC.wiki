@@ -30,3 +30,14 @@ These lists can be overwritten at the level of a StorageElement, and they should
 The general "from DIRAC.Core.Utilities import *" in the top-level __init__.py is removed. The DIRAC code
 is updated to import utilities from where they are defined. However in the extensions such imports can be
 still done. This should be fixed bythe extension developers
+
+## DErrno and DError object
+
+The DError object implements what was discussed in RFC https://github.com/DIRACGrid/DIRAC/wiki/error_system
+
+A new DError object has to be returned in place of S_ERROR, or used instead of a string in the Failed dictionnary. It is totally backward compatible. It contains an error code and a technical error message.
+
+The habit should be now taken to compare the errors using cmpError function instead of more or less clever string parsing, and in case of error, always return the original error.
+
+Full documentation on how to use the object can be found here
+http://diracgrid.org/files/docs/DeveloperGuide/AddingNewComponents/Utilities/DErrno/index.html#derror
