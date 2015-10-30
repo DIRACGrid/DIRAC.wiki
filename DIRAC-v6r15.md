@@ -41,3 +41,7 @@ The habit should be now taken to compare the errors using cmpError function inst
 
 Full documentation on how to use the object can be found here
 http://diracgrid.org/files/docs/DeveloperGuide/AddingNewComponents/Utilities/DErrno/index.html#derror
+
+## VOMS2CSAgent
+
+The new VOMS2CSAgent agent performs synchronization of the user data in the VOMS service with the DIRAC Registry. It replaces the UserAndGroupAgent. It is working with multiple VOs in multi-VO installations. It also uses the VO data from the CS located in the /Registry/VO section. The /Registry/VOMS section is obsoleted, please, update your Configuration. 
