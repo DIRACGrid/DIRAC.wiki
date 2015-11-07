@@ -1,8 +1,58 @@
-This is a brief introduction to the DIRAC system usage based on examples of commands usage
+Preliminary remarks
+===================
+
+This is a brief introduction to the DIRAC system usage based on examples of commands usage. All the DIRAC commands are available once the environment is set up ::
+
+  $ source /opt/dirac/bashrc
+
+This is usually done in the login script of a user account
+
+All the DIRAC commands have *-h* argument to provide help information, for example ::
+
+  $ dirac-info -h
+
+  Report info about local DIRAC installation
+  Usage:
+    dirac-info [option|cfgfile] ... Site
+
+  General options:
+    -o  --option <value>         : Option=value to add
+    -s  --section <value>        : Set base section for relative parsed options
+    -c  --cert <value>           : Use server certificate to connect to Core Services
+    -d  --debug                  : Set debug mode (-ddd is extra debug)
+    -   --autoreload             : Automatically restart if there's any change in the module
+    -   --license                : Show DIRAC's LICENSE
+    -h  --help                   : Shows this help
 
 Starting DIRAC session
 ----------------------
 
 The DIRAC client session is started with ::
   
-  dinit
+  $ dinit training_user
+  Enter Certificate password:
+  subject      : /O=GRID-FR/C=FR/O=CNRS/OU=CPPM/CN=Andrei Tsaregorodtsev/CN=proxy
+  issuer       : /O=GRID-FR/C=FR/O=CNRS/OU=CPPM/CN=Andrei Tsaregorodtsev
+  identity     : /O=GRID-FR/C=FR/O=CNRS/OU=CPPM/CN=Andrei Tsaregorodtsev
+  timeleft     : 23:59:59
+  DIRAC group  : training_user
+  rfc          : False
+  path         : /tmp/x509up_u1042
+  username     : atsareg
+  properties   : NormalUser
+
+Users with PUSP pregenerated proxies ( Per User SubProxies ), please do ::
+
+  $ dinit -p
+  subject      : /C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot: EGI Training Service - Diego Orazio Scardaci/CN=user:user40/CN=1819504809/CN=6272127063/CN=8326967355
+  issuer       : /C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot: EGI Training Service - Diego Orazio Scardaci/CN=user:user40/CN=1819504809/CN=6272127063
+  identity     : /C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot: EGI Training Service - Diego Orazio Scardaci/CN=user:user40
+  subproxyUser : user40
+  timeleft     : 20:41:31
+  DIRAC group  : training_user
+  rfc          : True
+  path         : /tmp/x509up_u1040
+  username     : user40
+  properties   : NormalUser
+  VOMS         : True
+  VOMS fqan    : ['/training.egi.eu']
