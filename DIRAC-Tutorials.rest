@@ -35,4 +35,4 @@ The pages below contain information specific to each tutorial:
 Quick introduction 
 -------------------
 
-`Quick introduction <https://github.com/DIRACGrid/DIRAC/wiki/Quick-DIRAC-Tutorial>`_
+`Quick introduction <https://github.com/DIRACGrid/DIRAC/wiki/Quick-DIRAC-Tutorial>`_ to the use of DIRAC system. 
