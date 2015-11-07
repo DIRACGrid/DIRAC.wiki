@@ -1,5 +1,5 @@
 Preliminary remarks
-===================
+--------------------
 
 This is a brief introduction to the DIRAC system usage based on examples of commands usage. All the DIRAC commands are available once the environment is set up ::
 
@@ -23,6 +23,17 @@ All the DIRAC commands have *-h* argument to provide help information, for examp
     -   --autoreload             : Automatically restart if there's any change in the module
     -   --license                : Show DIRAC's LICENSE
     -h  --help                   : Shows this help
+
+Get information
+----------------
+
+Get information about the client and service that the client will work with ::
+
+  $ dirac-info
+
+Get information about user credentials ::
+
+  $ dirac-proxy-info
 
 Starting DIRAC session
 ----------------------
