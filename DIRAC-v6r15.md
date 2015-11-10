@@ -52,3 +52,8 @@ http://diracgrid.org/files/docs/DeveloperGuide/AddingNewComponents/Utilities/DEr
 ## VOMS2CSAgent
 
 The new VOMS2CSAgent agent performs synchronization of the user data in the VOMS service with the DIRAC Registry. It replaces the UserAndGroupAgent. It is working with multiple VOs in multi-VO installations. It also uses the VO data from the CS located in the /Registry/VO section. The /Registry/VOMS section is obsoleted, please, update your Configuration. 
+
+
+## Pilot and support for multiprocessor jobs
+
+Since version v6r14p11, DIRAC pilots included by default 2 more commands: CheckCECapabilities and CheckWNCapabilities. These commands have the role to enrich the local dirac pilot configuration file with information including possible tags (e.g. a MultiProcess Tag, if given), the number of available processors, and the total amount of memory of the worker node. 
