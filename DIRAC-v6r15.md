@@ -32,6 +32,12 @@ Added a new table HostLogging to the already existing InstalledComponentsDB data
 This new table will store logging information on the hosts periodically and will now replace the CLI's _getHostInfo_ call ( since checking the database is faster than obtaining the fields for every call ).
 In order to ensure that the data starts logging into the database it is necessary to restart the SystemAdministrator service once the software has been updated for every host that should have its information logged.
 
+## TransformationSystem changes
+
+TransformationDB TaskInputs table change:
+
+`ALTER TABLE TaskInputs CHANGE COLUMN InputVector InputVector MEDIUMTEXT;`
+
 ## No general import in the top-level __init__.py
 
 The general "from DIRAC.Core.Utilities import *" in the top-level __init__.py is removed. The DIRAC code
