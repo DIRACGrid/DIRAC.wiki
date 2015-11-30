@@ -1,6 +1,6 @@
 # On the use of messaging services (i.e. [RabbitMQ](https://www.rabbitmq.com/))
 
-- Authors: Federico Stagni, Zoltan Mathe, Wojciech Ian Kremzien
+- Authors: Federico Stagni, Zoltan Mathe, Wojtek Ian Krzemien
 
 Messaging systems like RabbitMQ can be useful for performing several tasks in DIRAC. This RFC is created for discussing use cases, and for integration within the DIRAC framework.
 
