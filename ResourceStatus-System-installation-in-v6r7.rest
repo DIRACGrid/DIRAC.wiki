@@ -32,23 +32,27 @@ For a more detailed explanation, take a look to the official documentation:
 1.- Fresh DB 
 ===============
 
-Needs a fresh DB installation. Only `ResourceStatusDB` is needed. Information on former ResourceStatusDB can be discarded. Delete the old database tables. If there is no old database, just install a new one, either using the dirac-admin-sysadmin-cli or directly from the machine as follows::
+Needs a fresh DB installation. `ResourceStatusDB` and `ResourceManagementDB` are needed. Information on former ResourceStatusDB can be discarded. Delete the old database tables. If there is no old database, just install a new one, either using the dirac-admin-sysadmin-cli or directly from the machine as follows::
 
     $ dirac-install-db ResourceStatusDB
+    $ dirac-install-db ResourceManagementDB
 
 2.- Generate DB tables
 =======================
 
-While connected to the DB machine, issue the command to populate the DB with the tables that are actually going to be used::
-
-    $ dirac-rss-sync -o LogLevel=VERBOSE
+The DB tables will be created when the services are started for the first time.
 
 3.- Run service(s)
 =======================
 
-RSS - basic - needs the following service to be up and running: ResourceStatusSystem/ResourceStatus, please install it using the dirac-admin-sysadmin-cli command, and make sure it is running.
+RSS - basic - needs the following services to be up and running: ResourceStatusSystem/ResourceStatus, ResourceStatusSystem/ResourceManagement please install them using the dirac-admin-sysadmin-cli command, and make sure it is running.::
+
+  install service ResourceStatusSystem ResourceManagement
+  install service ResourceStatusSystem ResourceStatus
 
 In case of any errors, check that you have the information about DataBase 'Host' in the configuration file.
+
+The host(s) running the RSS services or agents need the 'SiteManager' property.
 
 4.- Populate tables
 =====================  
