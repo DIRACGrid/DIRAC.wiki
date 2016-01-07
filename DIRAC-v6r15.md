@@ -59,6 +59,9 @@ http://diracgrid.org/files/docs/DeveloperGuide/AddingNewComponents/Utilities/DEr
 
 The new VOMS2CSAgent agent performs synchronization of the user data in the VOMS service with the DIRAC Registry. It replaces the UserAndGroupAgent. It is working with multiple VOs in multi-VO installations. It also uses the VO data from the CS located in the /Registry/VO section. The /Registry/VOMS section is obsoleted, please, update your Configuration. 
 
+## WMS
+
+SiteDirector Flag to download pilot output to PilotAgentsDB moved to False (was: True)
 
 ## Pilot and support for multiprocessor jobs
 
