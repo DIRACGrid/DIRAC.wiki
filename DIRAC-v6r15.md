@@ -2,6 +2,7 @@
 
 The main new feature in v6r15 release
 
+* New externals which don't ship anymore MySQL
 * New class for handling errors in S_ERROR() return structure
 * Changes in the File Catalog client to have all the methods defined locally
 * Changes FileCatalog container class for simplifications 
@@ -10,6 +11,12 @@ The main new feature in v6r15 release
 * RSS updates adding the CE availability policies
 * Pilot logging subsystem using messaging
 * The Module DIRAC.Core.Security.File was renamed DIRAC.Core.Security.ProxyFile
+
+## Externals
+
+The PR https://github.com/DIRACGrid/Externals/pull/8 provided several changes to the externals shipped with DIRAC. The main change introduced within this version is that MySQL is NOT anymore part of the externals. If your installation has been using the DIRAC version of MySQL that has been included up to DIRAC v6r14, then you will have to intervene on your databases BEFORE deploying version v6r15. Some suggestions on the best way to proceed may be advertised later in this wiki. Alternatively, users may find suggestions by writing on the DIRAC google forum.
+
+The new externals tag for servers (v6r4) are compiled for few (more modern) platforms (e.g. for CentOS 7).
 
 ## DMS
 
