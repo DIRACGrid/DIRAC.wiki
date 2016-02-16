@@ -32,6 +32,24 @@ For the extensions, the Resource Helpers getRegistrationProtocols and getThirdPa
 
 These lists can be overwritten at the level of a StorageElement, and they should be if it is a special case. For example, for LHCb, the OnlineRunDB storageElements needs to have "http" as WriteProtocols 
 
+## DFC With FK and PS
+
+New procedures need to be added (BEFORE THE CODE):
+```
+ps_set_dir_gid_recursive
+ps_set_dir_uid_recursive
+ps_set_dir_mode_recursive
+```
+
+And two procedures need to be recreated for bug fix (https://github.com/DIRACGrid/DIRAC/pull/2806) :
+
+```
+ps_delete_replica_from_file_and_se_ids
+ps_delete_files
+```
+
+Simply copy paste the code of the mentioned procedures, with eventually the drop statement before, from DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql
+
 ## Framework changes
 
 Added a new table HostLogging to the already existing InstalledComponentsDB database. Once the software has been updated, this new table can be automatically created by restarting the ComponentMonitoring service.
