@@ -50,6 +50,8 @@ ps_delete_files
 
 Simply copy paste the code of the mentioned procedures, with eventually the drop statement before, from DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql
 
+The StorageUsage tables will have to be rebuilt at a convenient time by calling the ps_rebuild_directory_usage procedure
+
 ## Framework changes
 
 Added a new table HostLogging to the already existing InstalledComponentsDB database. Once the software has been updated, this new table can be automatically created by restarting the ComponentMonitoring service.
