@@ -50,7 +50,7 @@ ps_delete_files
 
 Simply copy paste the code of the mentioned procedures, with eventually the drop statement before, from DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql
 
-The StorageUsage tables will have to be rebuilt at a convenient time by calling the ps_rebuild_directory_usage procedure
+The DirectoryUsage tables will have to be rebuilt at a convenient time by calling the ps_rebuild_directory_usage procedure
 
 ## Framework changes
 
