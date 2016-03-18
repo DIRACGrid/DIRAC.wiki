@@ -71,16 +71,9 @@ The general "from DIRAC.Core.Utilities import *" in the top-level __init__.py is
 is updated to import utilities from where they are defined. However in the extensions such imports can be
 still done. This should be fixed bythe extension developers
 
-## DErrno and DError object
+## New S_ERROR structure
 
-The DError object implements what was discussed in RFC https://github.com/DIRACGrid/DIRAC/wiki/error_system
-
-A new DError object has to be returned in place of S_ERROR, or used instead of a string in the Failed dictionnary. It is totally backward compatible. It contains an error code and a technical error message.
-
-The habit should be now taken to compare the errors using cmpError function instead of more or less clever string parsing, and in case of error, always return the original error.
-
-Full documentation on how to use the object can be found here
-http://diracgrid.org/files/docs/DeveloperGuide/AddingNewComponents/Utilities/DErrno/index.html#derror
+[FIXMEFIXMEFIXMEFIXMEFIXMEFIXME]
 
 ## VOMS2CSAgent
 
@@ -93,3 +86,8 @@ SiteDirector Flag to download pilot output to PilotAgentsDB moved to False (was:
 ## Pilot and support for multiprocessor jobs
 
 Since version v6r14p11, DIRAC pilots included by default 2 more commands: CheckCECapabilities and CheckWNCapabilities. These commands have the role to enrich the local dirac pilot configuration file with information including possible tags (e.g. a MultiProcess Tag, if given), the number of available processors, and the total amount of memory of the worker node. 
+
+## RSS
+
+In order to specify the notification Groups, the old field has moved its CS location from Operations-->Defaults-->ResourceStatus-->PolicyActions-->notificationGroups to
+Operations-->Defaults-->ResourceStatus-->Config-->notificationGroups
