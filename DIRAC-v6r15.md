@@ -89,5 +89,11 @@ Since version v6r14p11, DIRAC pilots included by default 2 more commands: CheckC
 
 ## RSS
 
-In order to specify the notification Groups, the old field has moved its CS location from Operations-->Defaults-->ResourceStatus-->PolicyActions-->notificationGroups to
+In order to specify the notification Groups, the old field has moved its CS location from 
+```
+Operations-->Defaults-->ResourceStatus-->PolicyActions-->notificationGroups
+```
+to
+``
 Operations-->Defaults-->ResourceStatus-->Config-->notificationGroups
+```
