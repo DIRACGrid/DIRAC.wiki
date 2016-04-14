@@ -94,6 +94,14 @@ In order to specify the notification Groups, the old field has moved its CS loca
 Operations-->Defaults-->ResourceStatus-->PolicyActions-->notificationGroups
 ```
 to
-``
+```
 Operations-->Defaults-->ResourceStatus-->Config-->notificationGroups
+```
+
+There is also a new agent to install:
+```
+[user@diracClient ~]$ dirac-admin-sysadmin-cli --host=yourhost.some.where
+Pinging yourhost.some.where... 
+[yourhost.some.where]> install agent ResourceStatus EmailAgent
+...
 ```
