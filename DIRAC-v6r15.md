@@ -76,10 +76,19 @@ still done. This should be fixed by the extension developers
 The S_ERROR function returns a more complicated structures than it used to before and have 2 alternative
 ways of calling:
 
-`1. S_ERROR( "Error message" )
-2. S_ERROR( Errno, "Error message" ) `
+`1. S_ERROR( "Error message" )`
 
-Therefore it retains backward compatibility with all the codes that used this function before  
+`2. S_ERROR( Errno, "Error message" )`
+
+Therefore it retains backward compatibility with all the codes that used this function before.
+The new form 2. has the first integer argument which represents a Error code. Numerical Error
+codes are defined in the /DIRAC/Core/Utilities/DErrno.py module. DIRAC extensions can define
+new specific Error codes in the corresponding DErrno.py module which will be automatically
+incorporated. 
+The return dictionary contains two additional fields "Errno" and "CallStack". "Errno" contains
+the numerical error. The "CallStack" contains the calling stack of the line in which the S_ERROR
+is called. The calling stack is printed out in the logger.debug() function if the new S_ERROR
+return dictionary is passed to it.  
 
 ## VOMS2CSAgent
 
