@@ -69,11 +69,17 @@ TransformationDB TaskInputs table change:
 
 The general "from DIRAC.Core.Utilities import *" in the top-level __init__.py is removed. The DIRAC code
 is updated to import utilities from where they are defined. However in the extensions such imports can be
-still done. This should be fixed bythe extension developers
+still done. This should be fixed by the extension developers
 
 ## New S_ERROR structure
 
-[FIXMEFIXMEFIXMEFIXMEFIXMEFIXME]
+The S_ERROR function returns a more complicated structures than it used to before and have 2 alternative
+ways of calling:
+
+`1. S_ERROR( "Error message" )
+2. S_ERROR( Errno, "Error message" ) `
+
+Therefore it retains backward compatibility with all the codes that used this function before  
 
 ## VOMS2CSAgent
 
