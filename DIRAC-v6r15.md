@@ -9,7 +9,6 @@ The main new feature in v6r15 release
 * Updates in the File Catalog: recursive operations, dynamic module loading and others
 * Changes in the DIRAC installation tools to allow installation from CVMFS if available
 * RSS updates adding the CE availability policies
-* Pilot logging subsystem using messaging
 * The Module DIRAC.Core.Security.File was renamed DIRAC.Core.Security.ProxyFile
 
 ## Externals
