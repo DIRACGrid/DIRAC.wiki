@@ -2,14 +2,15 @@
 
 The main new feature in v6r15 release
 
-* New externals which don't ship anymore MySQL
 * New class for handling errors in S_ERROR() return structure
 * Changes in the File Catalog client to have all the methods defined locally
 * Changes FileCatalog container class for simplifications 
 * Updates in the File Catalog: recursive operations, dynamic module loading and others
 * Changes in the DIRAC installation tools to allow installation from CVMFS if available
 * RSS updates adding the CE availability policies
-* The Module DIRAC.Core.Security.File was renamed DIRAC.Core.Security.ProxyFile
+* Enhanced Parametric jobs with multiple parameter sequences
+* Initial support for using multi-processor computing slots
+* Making use of the Machine-Job-features information if available on worker nodes or in the virtual machines;
 
 ## Externals
 
