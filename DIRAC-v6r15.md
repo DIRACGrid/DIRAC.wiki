@@ -1,6 +1,7 @@
 # DIRAC v6r15 release
 
 [release notes](https://github.com/DIRACGrid/DIRAC/blob/integration/release.notes)
+
 [project versions](https://github.com/DIRACGrid/DIRAC/blob/integration/releases.cfg)
 
 
