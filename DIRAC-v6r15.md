@@ -1,6 +1,11 @@
 # DIRAC v6r15 release
 
+[release notes](https://github.com/DIRACGrid/DIRAC/blob/integration/release.notes)
+[project versions](https://github.com/DIRACGrid/DIRAC/blob/integration/releases.cfg)
+
+
 The main new feature in v6r15 release
+
 
 * New class for handling errors in S_ERROR() return structure
 * Changes in the File Catalog client to have all the methods defined locally
@@ -12,7 +17,6 @@ The main new feature in v6r15 release
 * Initial support for using multi-processor computing slots
 * Making use of the Machine-Job-features information if available on worker nodes or in the virtual machines;
 
-Please refer to https://github.com/DIRACGrid/DIRAC/blob/integration/releases.cfg to know the versions of the DIRAC projects used.
 
 ## Externals
 
