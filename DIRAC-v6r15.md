@@ -12,6 +12,8 @@ The main new feature in v6r15 release
 * Initial support for using multi-processor computing slots
 * Making use of the Machine-Job-features information if available on worker nodes or in the virtual machines;
 
+Please refer to https://github.com/DIRACGrid/DIRAC/blob/integration/releases.cfg to know the versions of the DIRAC projects used.
+
 ## Externals
 
 The PR https://github.com/DIRACGrid/Externals/pull/8 provided several changes to the externals shipped with DIRAC. The main change introduced within this version is that MySQL is NOT anymore part of the externals. If your installation has been using the DIRAC version of MySQL that has been included up to DIRAC v6r14, then you will have to intervene on your databases BEFORE deploying version v6r15. Some suggestions on the best way to proceed may be advertised later in this wiki. Alternatively, users may find suggestions by writing on the DIRAC google forum.
