@@ -21,6 +21,8 @@ Release information:
    
    The current production version is `v6r14p31 <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasehistory.DIRAC.v6r14p31.html>`_
 
+   `DIRAC v6r16: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r16>`_ 
+
    `DIRAC v6r15: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r15>`_
 
    `DIRAC v6r14: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r14>`_
