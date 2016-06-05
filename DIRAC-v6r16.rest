@@ -1,0 +1,10 @@
+DIRAC v6r16 release
+==========================
+
+The main new feature in v6r15 release
+---------------------------------------
+
+- MQ connection client
+- ElasticSearchDB connection
+- ElasticSearch/RabbitMQ based monitoring of the job history
+- Dynamic Component Monitoring 
