@@ -103,6 +103,8 @@ code and inErr is the result of the new S_ERROR output.
 
 The new VOMS2CSAgent agent performs synchronization of the user data in the VOMS service with the DIRAC Registry. It replaces the UserAndGroupAgent. It is working with multiple VOs in multi-VO installations. It also uses the VO data from the CS located in the /Registry/VO section. The /Registry/VOMS section is obsoleted, please, update your Configuration. 
 
+The VOMS2CSAgent now completely replaces the CE2CSAgent, which has been removed.
+
 ## GOCDB2CSAgent
 
 The new GOCDB2CSAgent is used to synchronize information between GOCDB and DIRAC configuration System (CS). For now, it will update the PERFSonar endpoints
