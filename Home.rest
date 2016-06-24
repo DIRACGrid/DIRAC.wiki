@@ -23,7 +23,8 @@ Release information:
 
   The latest LcgBundle is `2016-06-24 <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles#2016-06-24>`_
 
-  List of available ` here <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles>`_
+  List of available `here <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles>`_
+
 
    `DIRAC v6r16: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r16>`_ 
 
