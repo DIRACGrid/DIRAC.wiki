@@ -21,8 +21,8 @@ Release information:
    
    The current production version is `v6r15p5 <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasehistory.DIRAC.v6r15p5.html>`_
 
-  The lates LcgBundle is "Here" <link>
-  List of available <LcgBundles>.
+  The lates LcgBundle is "Here" <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles?=>
+  List of available <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles>.
 
    `DIRAC v6r16: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r16>`_ 
 
