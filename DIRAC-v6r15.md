@@ -136,3 +136,12 @@ Pinging yourhost.some.where...
 [yourhost.some.where]> install agent ResourceStatus EmailAgent
 ...
 ```
+
+## AccountingDB (added July 4, 2016)
+ CHANGE: INTEGER -> BIGINT for "id" in "in" accountingDB tables
+```
+Use AccountingDB;
+show table status WHERE Name like "%\_in\_%";
+ALTER TABLE `<INSERT TABLE NAME>` MODIFY id BIGINT;
+```
+You have to create one "ALTER TABLE" command for each table name given by "show table status..."
