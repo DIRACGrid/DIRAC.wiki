@@ -142,6 +142,6 @@ Pinging yourhost.some.where...
 ```
 Use AccountingDB;
 show table status WHERE Name like "%\_in\_%";
-ALTER TABLE `<INSERT TABLE NAME>` MODIFY id BIGINT;
+ALTER TABLE `<INSERT TABLE NAME>` MODIFY id BIGINT AUTO_INCREMENT;
 ```
 You have to create one "ALTER TABLE" command for each table name given by "show table status..."
