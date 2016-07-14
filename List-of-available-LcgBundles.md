@@ -1,3 +1,37 @@
+# 2016-06-27
+
+arc : 15.03u7
+canl : 2.2.6
+castor : 2.1.13-6
+cream : 1.16.2
+davix : 0.6.3
+dcap : 2.47.10-3
+dm-util : 1.16.0-2
+DPM : 1.8.8-2
+epel : 20160623
+FTS : 2.2.9
+FTS3 : 3.4.6
+gfal : 1.16.0-1
+gfal2 : 2.11.1
+gridftp-ifce : 2.3.1-1
+gridsite : 2.2.6
+htcondor : 8.5.5
+is-ifce : 1.15.0-0
+lb : 4.1.2
+LCG : 84
+lcg-dm-common : 1.8.8-3
+LFC : 1.8.8-2
+libtool : 2.4.2
+mjf : 0.0.2-2
+mysql : 5.5.27
+qt : 4.8.4
+srm-ifce : 1.23.3
+tcmalloc : 2.4
+voms : 2.0.13
+WMS : 3.6.2
+xrootd : 4.3.0
+
+
 # 2016-06-24
 
 arc : 15.03u4  
