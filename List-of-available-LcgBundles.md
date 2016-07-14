@@ -30,17 +30,15 @@ tcmalloc : 2.4
 voms : 2.0.13
 WMS : 3.6.2
 xrootd : 4.3.0
-
-
 # 2016-06-24
 
-arc : 15.03u4  
-canl : 2.2.4  
-castor : 2.1.13-6  
-cream : 1.16.2  
-davix : 0.4.0  
-dcap : 2.47.8-1  
-dm-util : 1.16.0-2  
+arc : 15.03u4
+canl : 2.2.4
+castor : 2.1.13-6
+cream : 1.16.2
+davix : 0.4.0
+dcap : 2.47.8-1
+dm-util : 1.16.0-2
 DPM : 1.8.8-2  
 epel : 20150421  
 FTS : 2.2.9  
