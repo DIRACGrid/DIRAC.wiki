@@ -99,13 +99,18 @@ return dictionary is passed to it. In order to facilitate comparison of return s
 numerical Error a cmpError( inErr, compErr ) function is provided, where compErr is a numerical Erro
 code and inErr is the result of the new S_ERROR output.  
 
-## VOMS2CSAgent
+## Configuration System Agents
+
+Starting from DIRAC v6r15p8, the CS agents VOMS2CSAgent, GOC2CSAgent and Bdii2CSAgent have a new option flag DryRun. When the option is True, the agents won't modify the CS, rather just print out the proposed changes. 
+The option is False by default, but True for new installations. 
+
+### VOMS2CSAgent
 
 The new VOMS2CSAgent agent performs synchronization of the user data in the VOMS service with the DIRAC Registry. It replaces the UserAndGroupAgent. It is working with multiple VOs in multi-VO installations. It also uses the VO data from the CS located in the /Registry/VO section. The /Registry/VOMS section is obsoleted, please, update your Configuration. 
 
 On a similar note: the Bdii2CSAgent now completely replaces the CE2CSAgent, which has been removed.
 
-## GOCDB2CSAgent
+### GOCDB2CSAgent
 
 The new GOCDB2CSAgent is used to synchronize information between GOCDB and DIRAC configuration System (CS). For now, it will update the PERFSonar endpoints
 
