@@ -16,7 +16,8 @@ The main new feature in v6r15 release
 * RSS updates adding the CE availability policies
 * Enhanced Parametric jobs with multiple parameter sequences
 * Initial support for using multi-processor computing slots
-* Making use of the Machine-Job-features information if available on worker nodes or in the virtual machines;
+* Making use of the Machine-Job-features information if available on worker nodes or in the virtual machines
+* Change of Port for ReqProxy service (as of DIRAC v6r15p10)
 
 
 ## Externals
@@ -58,6 +59,10 @@ ps_delete_files
 Simply copy paste the code of the mentioned procedures, with eventually the drop statement before, from DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql
 
 The DirectoryUsage tables will have to be rebuilt at a convenient time by calling the ps_rebuild_directory_usage procedure
+
+## RMS changes
+
+As of DIRAC v6r15p10, the port of ReqProxy changed from 9198 to 9161. Please check if this change affects your installation. Related discussion in https://github.com/DIRACGrid/DIRAC/pull/3033
 
 ## Framework changes
 
@@ -115,7 +120,7 @@ On a similar note: the Bdii2CSAgent now completely replaces the CE2CSAgent, whic
 The new GOCDB2CSAgent is used to synchronize information between GOCDB and DIRAC configuration System (CS). For now, it will update the PERFSonar endpoints
 
 
-## WMS
+## Workload Management System
 
 SiteDirector Flag to download pilot output to PilotAgentsDB moved to False (was: True)
 
@@ -123,7 +128,7 @@ SiteDirector Flag to download pilot output to PilotAgentsDB moved to False (was:
 
 Since version v6r14p11, DIRAC pilots included by default 2 more commands: CheckCECapabilities and CheckWNCapabilities. These commands have the role to enrich the local dirac pilot configuration file with information including possible tags (e.g. a MultiProcess Tag, if given), the number of available processors, and the total amount of memory of the worker node. 
 
-## RSS
+## Resource Status System
 
 In order to specify the notification Groups, the old field has moved its CS location from 
 ```
