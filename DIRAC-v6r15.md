@@ -55,8 +55,17 @@ As of DIRAC v6r15p10, the port of ReqProxy changed from 9198 to 9161. Please che
 
 Added a new table HostLogging to the already existing InstalledComponentsDB database. Once the software has been updated, this new table can be automatically created by restarting the ComponentMonitoring service.
 
+Note: If you are already installed v6r15, you have to modify the Extension column::
+alter table HostLogging RENAME COLUMN Extension to Extensions;
+
 This new table will store logging information on the hosts periodically and will now replace the CLI's _getHostInfo_ call ( since checking the database is faster than obtaining the fields for every call ).
 In order to ensure that the data starts logging into the database it is necessary to restart the SystemAdministrator service once the software has been updated for every host that should have its information logged.
+
+Required settings:
+You have to modify the Authorization section of the ComponentMonitor in the CS:
+Authorizaltion:
+updateLog = TrustedHost
+getLog = authenticated
 
 ## TransformationSystem changes
 
