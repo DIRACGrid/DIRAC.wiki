@@ -10,7 +10,10 @@ The main new feature in v6r15 release
 - Dynamic Component Monitoring 
 
 
-## DMS
+
+
+##DMS
+
 
 Important change: The values for registration and third party protocols have to be moved from Resources to Operation, and new lists are needed :
 ```
