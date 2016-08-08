@@ -26,19 +26,6 @@ The PR https://github.com/DIRACGrid/Externals/pull/8 provided several changes to
 
 The new externals tag for servers (v6r4) are compiled for few (more modern) platforms (e.g. for CentOS 7).
 
-## DMS
-
-Important change: The values for registration and third party protocols have to be moved from Resources to Operation, and new lists are needed :
-```
-DataManagement/RegistrationProtocols # Comes from Resources/FileCatalogs
-DataManagement/ThirdPartyProtocols # Comes from Resources/FileCatalogs
-DataManagement/AccessProtocols
-DataManagement/WriteProtocols
-```
-
-For the extensions, the Resource Helpers getRegistrationProtocols and getThirdPartyProtocols are replaced with methods (same name) in the DMSHelpers class
-
-These lists can be overwritten at the level of a StorageElement, and they should be if it is a special case. For example, for LHCb, the OnlineRunDB storageElements needs to have "http" as WriteProtocols 
 
 ## DFC With FK and PS
 
