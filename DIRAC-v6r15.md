@@ -62,7 +62,7 @@ Required settings:
 
 You have to modify the Authorization section of the ComponentMonitor in the CS:
 
-   `1. updateLog = TrustedHost`
+   `1. updateLog = Host`
 
    `2. getLog = authenticated`
 
