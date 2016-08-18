@@ -60,9 +60,9 @@ In order to ensure that the data starts logging into the database it is necessar
 
 Required settings:
 
-You have to modify the Authorization section of the ComponentMonitor in the CS:
+You have to modify the Authorization section of the ComponentMonitor in the CS (starting from v6r15p12):
 
-   `1. updateLog = Host`
+   `1. updateLog = group:host` 
 
    `2. getLog = authenticated`
 
