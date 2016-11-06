@@ -28,7 +28,9 @@ Documentation about development aspects for the new system can be found here:
 
 ##MQ connection client
 
-
+Classes for managing MQ connections as DIRAC Resources MQListener and MQPublisher are introduced. 
+The current implementation is only for the Stomp MQ protocol which is provided by multiple MQ
+implementations and, in particular, by the RabbitMQ. 
 
 ##Web
 
