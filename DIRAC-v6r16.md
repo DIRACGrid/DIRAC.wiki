@@ -28,6 +28,8 @@ Documentation about development aspects for the new system can be found here:
 
 ##MQ connection client
 
+
+
 ##Web
 
 The AccountingPlot application is replaced by Accounting application, which allows to create more than one plots and to easy manage the plots. Monitoring application is for the new system.
