@@ -14,5 +14,5 @@ For the extensions, the Resource Helpers getRegistrationProtocols and getThirdPa
 
 These lists can be overwritten at the level of a StorageElement, and they should be if it is a special case. For example, for LHCb, the OnlineRunDB storageElements needs to have "http" as WriteProtocols
 
-Regarding ResourceStatusSystem (RSS) there is a need to change the schema of the table `SpaceTokenOccupancyCache` (`ResourceManagementDB`).
+Regarding ResourceStatusSystem (RSS) there is a need to change the schema of the table `SpaceTokenOccupancyCache` (`ResourceManagementDB`). <br>
 Column `Endpoint` must be set to `varchar(128)` 
