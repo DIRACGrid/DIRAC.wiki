@@ -18,3 +18,15 @@ These lists can be overwritten at the level of a StorageElement, and they should
 ##DMS
 
 There is a need to change the schema of the table `SpaceTokenOccupancyCache` (`ResourceManagementDB`). Column `Endpoint` must be set to `varchar(128)` 
+
+## Migration to GFAL2
+
+The underlying library for protocol should now be GFAL2. In order for it to work, 2 environment variables need to be present: ```GFAL_CONFIG_DIR``` and ```GFAL_PLUGIN_DIR```. They need to be both on the client and on the server part (bashrc). If installed via the LCGBundle, the paths should look like:
+```
+export GFAL_CONFIG_DIR=/opt/dirac/pro/Linux_x86_64_glibc-2.12/etc/gfal2.d
+export GFAL_PLUGIN_DIR=/opt/dirac/pro/Linux_x86_64_glibc-2.12/lib/gfal2-plugins/
+```
+
+In order to actually use it, you need to change your CS: the PluginName of your SEs should be GFAL2_SRM2 instead of SRM2. Similar for GFAL2_XROOT.
+
+**CAUTION** The low level gfal and gfal2 libraries are incompatible. In practice, this means that you have to migrate ALL your SEs at once. You cannot declare in the CS SEs with gfal based plugins, and others with gfal2 based plugins. 
