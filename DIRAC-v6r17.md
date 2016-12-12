@@ -33,3 +33,13 @@ export GFAL_PLUGIN_DIR=/opt/dirac/pro/Linux_x86_64_glibc-2.12/lib/gfal2-plugins/
 In order to actually use it, you need to change your CS: the PluginName of your SEs should be GFAL2_SRM2 instead of SRM2. Similar for GFAL2_XROOT.
 
 **CAUTION** The low level gfal and gfal2 libraries are incompatible. In practice, this means that you have to migrate ALL your SEs at once. You cannot declare in the CS SEs with gfal based plugins, and others with gfal2 based plugins. 
+
+
+## [TECHNOLOGY PREVIEW]
+
+Support for stomp MQs
+
+
+## [TECHNOLOGY PREVIEW]
+
+TS Metafilters: https://github.com/DIRACGrid/DIRAC/pull/3180
