@@ -19,7 +19,7 @@ htcondor : 8.5.5
 is-ifce : 1.15.0-0  
 lb : 4.1.2  
 LCG : 86  
-lcg-dm-common : 1.8.11 
+lcg-dm-common : 1.8.11  
 LFC : 1.8.11  
 libtool : 2.4.2  
 mjf : 0.0.2-2  
