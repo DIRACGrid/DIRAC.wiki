@@ -19,8 +19,10 @@ These lists can be overwritten at the level of a StorageElement, and they should
 
 There is a need to change the schema of the table `SpaceTokenOccupancyCache` (`ResourceManagementDB`). 
 - Column `Endpoint` must be set to `varchar(128)` 
-- Column `Total` default value must be set to `NULL`
-- Column `Free` default value must be set to `NULL`
+
+```
+ALTER TABLE SpaceTokenOccupancyCache MODIFY COLUMN `Endpoint` varchar(128) NOT NULL DEFAULT 'NULL';
+```
 
 ## Migration to GFAL2
 
