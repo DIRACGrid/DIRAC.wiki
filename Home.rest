@@ -21,7 +21,7 @@ Release information:
    
    The current production version is `v6r16p3 <http://lhcbproject.web.cern.ch/lhcbproject/dist/Dirac_project/installSource/releasehistory.DIRAC.v6r16p3.html>`_
 
-  The latest lcgBundles is `2016-11-03 <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles#2016-11-03>`_ and is build for slc6-gcc49 and centos7-gcc49
+  The latest lcgBundles is `2016-11-03 <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles#2016-12-09>`_ and is build for slc6-gcc49 and centos7-gcc62
 
   List of available `lcgBundles <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles>`_
 
