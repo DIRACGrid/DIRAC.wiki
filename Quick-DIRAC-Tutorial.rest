@@ -276,7 +276,7 @@ Exercise
 -------------------------
 
 In further examples `mandelbrot <http://dirac.egi.eu/demo/mandelbrot>`_ application creating
-Mandelbrot images will be used
+Mandelbrot images will be used.
 
 Specifying output data
 =======================
