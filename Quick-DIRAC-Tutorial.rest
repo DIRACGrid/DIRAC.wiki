@@ -275,6 +275,9 @@ Exercise
 5. Jobs with output data
 -------------------------
 
+In further examples `mandelbrot <http://dirac.egi.eu/demo/mandelbrot>` application creating
+Mandelbrot images will be used
+
 Specifying output data
 =======================
 
