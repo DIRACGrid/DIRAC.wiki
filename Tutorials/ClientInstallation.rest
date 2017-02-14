@@ -24,14 +24,14 @@ Download the script that will take care of the DIRAC client installation to a di
 
   mkdir -p $HOME/DIRAC
   cd $HOME/DIRAC
-  wget -O dirac-install --no-check-certificate -np https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py  
+  wget -O dirac-install --no-check-certificate -np https://raw.github.com/DIRACGrid/DIRAC/integration/Core/scripts/dirac-install.py  
   chmod +x dirac-install
 
 If you don't have ``wget`` in your machine you can try using ``curl``::
 
   mkdir -p $HOME/DIRAC
   cd $HOME/DIRAC
-  curl -k --output dirac-install https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py
+  curl -k --output dirac-install https://raw.github.com/DIRACGrid/DIRAC/integration/Core/scripts/dirac-install.py
   chmod +x dirac-install
 
 If none of the methods above work for you, you can use a browser for downloading the script by clicking `here <https://raw.github.com/DIRACGrid/DIRAC/master/Core/scripts/dirac-install.py>`_. Save the downloaded script into ``$HOME/DIRAC`` and then do::
