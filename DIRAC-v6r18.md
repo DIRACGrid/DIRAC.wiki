@@ -1,6 +1,6 @@
 ##RSS
 
-The Policy below needs to be added in the CS under `Operations > Defaults > ResourceStatus > Policies`:
+The below policy needs to be added in the CS under `Operations > Defaults > ResourceStatus > Policies`:
 ```
 PropagationPolicy
 {
