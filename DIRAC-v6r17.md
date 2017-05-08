@@ -1,5 +1,5 @@
 
-##DMS
+## DMS
 
 
 Important change: The values for registration and third party protocols have to be moved from Resources to Operation, and new lists are needed :
@@ -15,7 +15,7 @@ For the extensions, the Resource Helpers getRegistrationProtocols and getThirdPa
 These lists can be overwritten at the level of a StorageElement, and they should be if it is a special case. For example, for LHCb, the OnlineRunDB storageElements needs to have "http" as WriteProtocols
 
 
-##RSS
+## RSS
 
 There is a need to change the schema of the table `SpaceTokenOccupancyCache` (`ResourceManagementDB`). 
 - Column `Endpoint` must be set to `varchar(128)` 
