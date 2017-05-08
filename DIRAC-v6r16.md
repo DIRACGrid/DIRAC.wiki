@@ -26,19 +26,19 @@ Documentation about development aspects for the new system can be found here:
 
    http://dirac.readthedocs.io/en/rel-v6r16/DeveloperGuide/Systems/Monitoring/index.html
 
-##MQ connection client
+## MQ connection client
 
 Classes for managing MQ connections as DIRAC Resources MQListener and MQPublisher are introduced. 
 The current implementation is only for the Stomp MQ protocol which is provided by multiple MQ
 implementations and, in particular, by the RabbitMQ. 
 
-##Web
+## Web
 
 The AccountingPlot application is replaced by Accounting application, which allows to create more than one plots and to easy manage the plots. Monitoring application is for the new system.
 
 Note: The google visualization framework is replaced to the ExtJS drawing packaged except one place.
 
-##Python 2.7.12
+## Python 2.7.12
 
 The v6r16 release relies on an updated version of binary Externals. They include, in particular,
 python interpreter version 2.7.12 which has a considerably updated ssl module which makes thorough
