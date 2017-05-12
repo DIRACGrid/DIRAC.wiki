@@ -4,7 +4,9 @@ DIRAC Project
 
 The DIRAC (Distributed Infrastructure with Remote Agent Control) project is a complete Grid solution for a 
 community of users such as the LHCb Collaboration. DIRAC forms a layer between a particular community and 
-various compute resources to allow optimized, transparent and reliable usage.
+various compute resources to allow optimized, transparent and reliable usage. 
+
+Full documentation can be found at http://dirac.readthedocs.io/en/integration/index.html
 
 `A high level overview <https://lhcbweb.pic.es/DIRAC/info/general/diracOverview>`_ gives a general idea
 of the DIRAC functionality. A more detailed description of the DIRAC system can be found at this 
