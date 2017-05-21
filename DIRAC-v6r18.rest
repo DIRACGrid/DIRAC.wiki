@@ -16,17 +16,16 @@ This will initialize the Sites in the RSS databases with the Banned default stat
 allowed in the old SiteMask logic. The ComputingElements are initialized all with the Active status because
 this status is not defined in the CS descriptions.
 
-The below policy needs to be added in the CS under `Operations > Defaults > ResourceStatus > Policies`:
-```
-PropagationPolicy
-{
-  matchParams
+The below policy needs to be added in the CS under `Operations > Defaults > ResourceStatus > Policies`::
+  PropagationPolicy
   {
-    element = Site
+    matchParams
+    {
+      element = Site
+    }
+    policyType = PropagationPolicy
   }
-  policyType = PropagationPolicy
-}
-```
+
 FTS
 ===
 
