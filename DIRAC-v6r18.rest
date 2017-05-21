@@ -10,11 +10,17 @@ In order to use RSS statuses for Sites and ComputingElements, the latter must be
 CS information. This should be done with the following commands::
 
    > dirac-rss-sync --element=Site --defaultStatus=Banned --init
-   > dirac-rss-sync --element=ComputingElement --defaultStatus=Active  
+   > dirac-rss-sync --element=Resource --defaultStatus=Active --init  
 
 This will initialize the Sites in the RSS databases with the Banned default status unless the site is
 allowed in the old SiteMask logic. The ComputingElements are initialized all with the Active status because
-this status is not defined in the CS descriptions.
+this status is not defined in the CS descriptions. Note that the second command will also synchronize
+other Resources, in particular, StorageElements. 
+
+The Site status can be altered as before by manual commands::
+
+   > dirac-admin-allow-site LCG.CERN.cern "Comment"
+   > dirac-admin-ban-site LCG.CERN.cern "Comment"
 
 The below policy needs to be added in the CS under `Operations > Defaults > ResourceStatus > Policies`::
 
