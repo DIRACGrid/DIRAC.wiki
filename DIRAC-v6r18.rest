@@ -27,6 +27,8 @@ The below policy needs to be added in the CS under `Operations > Defaults > Reso
     policyType = PropagationPolicy
   }
 
+This is needed in order to propagate Site status to all the dependent resources in case of the Site status change
+
 FTS
 ===
 
