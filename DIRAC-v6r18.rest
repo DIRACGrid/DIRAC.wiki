@@ -17,6 +17,7 @@ allowed in the old SiteMask logic. The ComputingElements are initialized all wit
 this status is not defined in the CS descriptions.
 
 The below policy needs to be added in the CS under `Operations > Defaults > ResourceStatus > Policies`::
+
   PropagationPolicy
   {
     matchParams
