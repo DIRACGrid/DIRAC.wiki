@@ -22,7 +22,8 @@
 
 * Start the VM and login as root, the _su dirac_
 * Check the host accessibility by ssh: 
-  > $ ifconfig 
+
+    $ ifconfig 
 
     Note IP address of the eth1 interface, e.g. 192.168.56.101
     From the host terminal
