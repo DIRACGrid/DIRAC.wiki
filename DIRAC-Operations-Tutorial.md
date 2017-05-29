@@ -8,7 +8,7 @@
 * Submit jobs
 * Make jobs execute on an SSH Computing Element
 
-# Preparation of the VirtualBox VM__
+# Preparation of the VirtualBox VM
 
 ## VirtualBox Preferences
  
