@@ -74,3 +74,23 @@
 
 # Installation of the WMS services
 
+* Install WMS components using the SystemAdministrator Console. Run as dirac_admin user:
+
+  $ dirac-admin-sysadmin-cli --host dirac.cern.ch
+
+* Install components using _install_ command
+
+# Submit jobs
+
+* Add a _dirac_ VO to the DIRAC Registry, make dirac_user group belong to this VO 
+* Submit jobs using the Web Portal Launchpad application as user in the dirac_user group
+
+*That's it !*
+
+# Extra execise: make jobs execute in an SSH Computing Element
+
+* Configure an SSH Computing Element on the same host as the DIRAC server or on any other host accessible
+  with an SSH account
+* Create dirac_pilot group and a pilot user
+* Configure the /Operations/Defaults/Pilot section
+* Launch SiteDirector sending pilots to the SSH Computing Element
