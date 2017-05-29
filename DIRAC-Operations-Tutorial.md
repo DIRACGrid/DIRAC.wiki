@@ -34,7 +34,16 @@
 
     192.168.56.101 dirac.cern.ch dirac
 
+* Remove firewall restrictions - run as root:
+
+  $ system-config-firewall-tui
+
 * Follow instructions in /home/dirac/Tutorial/README file to prepare the host
+* Copy generated CA certificates to /opt/dirac/etc/grid-security/certificates
+* Copy generated host certificates to /opt/dirac/etc/grid-security
+* Do:
+
+  $ export X509_CERT_DIR=/opt/dirac/etc/grid-security/certificates
 
 # Installation of the minimal DIRAC service
 
@@ -44,3 +53,5 @@
      $ ./install_site install_minimal.cfg
 
      _Hint_: Populate /opt/dirac/.installCache with files in /home/dirac/Externals
+
+* Install /opt/dirac/sbin/runsvdir-start script
