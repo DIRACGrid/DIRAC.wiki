@@ -21,5 +21,7 @@
 ## Preparation of the DIRAC service host
 
 * Start the VM and login as root, the _su dirac_
+* Check the host accessibility by ssh: 
+  > ifconfig
 * Follow instructions in /home/dirac/Tutorial/README file to prepare the host
 
