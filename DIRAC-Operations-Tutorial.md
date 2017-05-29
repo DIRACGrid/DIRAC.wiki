@@ -57,14 +57,10 @@
 
      _Hint_: Populate /opt/dirac/.installCache with files in /home/dirac/Externals
 
-* Install /opt/dirac/sbin/runsvdir-start script
-* Make DIRAC services start at boot time. Add file /etc/init/dirac.conf containing:
+* Make DIRAC services start at boot time (See the Administrator Guide)
 
-   start on runlevel [123456]
-   stop on runlevel [0]
-
-   respawn
-   exec /opt/dirac/sbin/runsvdir-start
+* * Install /opt/dirac/sbin/runsvdir-start script
+* * Add file /etc/init/dirac.conf 
 
 * Reboot the VM
 
