@@ -38,3 +38,5 @@
 * Install minimal set of the DIRAC services with:
 
      $ ./install_site install_minimal.cfg
+
+     _Hint_: Populate /opt/dirac/.installCache with files in /home/dirac/Externals
