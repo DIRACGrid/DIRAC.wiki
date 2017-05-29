@@ -42,7 +42,7 @@
 * Follow instructions in /home/dirac/Tutorial/README file to prepare the host
 * Copy generated CA certificates to /opt/dirac/etc/grid-security/certificates
 * Copy generated host certificates to /opt/dirac/etc/grid-security
-* Do:
+* *IMPORTANT* Do:
 
   $ export X509_CERT_DIR=/opt/dirac/etc/grid-security/certificates
 
