@@ -6,7 +6,7 @@
 * Installation of the Framework DIRAC services
 * Installation of the WMS services
 * Submit jobs
-* Make jobs execute on an SSH Computing Element
+* Extra execise: make jobs execute on an SSH Computing Element
 
 # Preparation of the VirtualBox VM
 
