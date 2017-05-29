@@ -25,8 +25,8 @@
 
     $ ifconfig 
 
-    Note IP address of the eth1 interface, e.g. 192.168.56.101
-    From the host terminal
+    Note the IP address of the eth1 interface, e.g. 192.168.56.101
+    From the host terminal do:
 
     $ ssh root@192.168.56.101
 
@@ -34,7 +34,7 @@
 
     192.168.56.101 dirac.cern.ch dirac
 
-* Remove firewall restrictions - run as root:
+* Remove firewall restrictions in the VM - run as root:
 
   $ system-config-firewall-tui
 
@@ -44,6 +44,9 @@
 * Do:
 
   $ export X509_CERT_DIR=/opt/dirac/etc/grid-security/certificates
+
+* _Hint_: make a copy of the resulting /opt/dirac directory. If something goes wrong
+  it will help to restart from this point. 
 
 # Installation of the minimal DIRAC service
 
@@ -55,3 +58,22 @@
      _Hint_: Populate /opt/dirac/.installCache with files in /home/dirac/Externals
 
 * Install /opt/dirac/sbin/runsvdir-start script
+* Make DIRAC services start at boot time. Add file /etc/init/dirac.conf containing:
+
+   start on runlevel [123456]
+   stop on runlevel [0]
+
+   respawn
+   exec /opt/dirac/sbin/runsvdir-start
+
+* Reboot the VM
+
+# Installation of the framework services
+
+* Edit install_framework.cfg
+* Install framework services with
+
+    $ dirac-setup-site install_framework.cfg
+
+# Installation of the WMS services
+
