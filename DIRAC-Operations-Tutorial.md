@@ -35,6 +35,6 @@
 # Installation of the minimal DIRAC service
 
 * Edit install_minimal.cfg configuration file
-* Install minimal set of DIRAC service with:
+* Install minimal set of the DIRAC services with:
 
      $ ./install_site install_minimal.cfg
