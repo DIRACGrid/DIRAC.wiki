@@ -17,6 +17,7 @@
 * In VM Settings General -> Advanced set Shared Clipboard and Drag'n'drop to **bidirectional**
 * In VM Settings Network Adapter 1 set to NAT, Adapter 2 set to Host-only Adapter Name: vboxnet0
 * In VM Settings Shared Folders it can be convenient to define one shared folder
+* Start the VM, install Guest Additions.
 
 ## Preparation of the DIRAC service host
 
