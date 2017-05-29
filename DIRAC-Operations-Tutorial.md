@@ -13,7 +13,7 @@
 ## VirtualBox Preferences
  
 * In VirtualBox Preferences -> Network -> Host-only Networks add **vboxnet0** interface
-* Import SLC6_tutorial_0.4.ova VM image
+* Import SLC6_tutorial_0.4.ova VM image (http://diracgrid.org/files//tutorial/SLC6_tutorial_0.4.ova)
 * In VM Settings General -> Advanced set Shared Clipboard and Drag'n'drop to **bidirectional**
 * In VM Settings Network Adapter 1 set to NAT, Adapter 2 set to Host-only Adapter Name: vboxnet0
 * In VM Settings Shared Folders it can be convenient to define one shared folder
