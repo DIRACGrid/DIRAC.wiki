@@ -30,6 +30,10 @@
 
     $ ssh root@192.168.56.101
 
+    Edit /etc/hosts. Add
+
+    192.168.56.101 dirac.cern.ch dirac
+
 * Follow instructions in /home/dirac/Tutorial/README file to prepare the host
 
 # Installation of the minimal DIRAC service
