@@ -85,7 +85,7 @@
 * Add a _dirac_ VO to the DIRAC Registry, make dirac_user group belong to this VO 
 * Submit jobs using the Web Portal Launchpad application as user in the dirac_user group
 
-*That's it !*
+_That's it !_
 
 # Extra execise: make jobs execute in an SSH Computing Element
 
