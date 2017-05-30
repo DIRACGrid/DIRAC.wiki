@@ -8,6 +8,8 @@
 * Submit jobs
 * Extra execise: make jobs execute on an SSH Computing Element
 
+Important : Use [Administrator Guide](http://dirac.readthedocs.io/en/latest/AdministratorGuide/InstallingDIRACService/index.html) . Help us to improve the documentation ! 
+
 # Preparation of the VirtualBox VM
 
 ## VirtualBox Preferences
