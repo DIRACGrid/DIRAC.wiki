@@ -81,6 +81,7 @@ Important : Use [Administrator Guide](http://dirac.readthedocs.io/en/latest/Admi
   $ dirac-admin-sysadmin-cli --host dirac.cern.ch
 
 * Install components using _install_ command
+* _Hint_: The list of components to install can be looked up in the install_wms.cfg
 
 # Submit jobs
 
