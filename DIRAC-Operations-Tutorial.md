@@ -6,7 +6,7 @@
 * Installation of the Framework DIRAC services
 * Installation of the WMS services
 * Submit jobs
-* Extra execise: make jobs execute on an SSH Computing Element
+* Extra exercise: make jobs execute on an SSH Computing Element
 
 Important : Use [Administrator Guide](http://dirac.readthedocs.io/en/latest/AdministratorGuide/InstallingDIRACService/index.html) . Help us to improve the documentation ! 
 
@@ -90,7 +90,7 @@ Important : Use [Administrator Guide](http://dirac.readthedocs.io/en/latest/Admi
 
 _That's it !_
 
-# Extra execise: make jobs execute in an SSH Computing Element
+# Extra exercise: make jobs execute in an SSH Computing Element
 
 * Configure an SSH Computing Element on the same host as the DIRAC server or on any other host accessible
   with an SSH account
