@@ -36,3 +36,8 @@ Quick introduction
 -------------------
 
 `Quick introduction <https://github.com/DIRACGrid/DIRAC/wiki/Quick-DIRAC-Tutorial>`_ to the use of DIRAC system. 
+
+Operations Tutorial
+--------------------
+
+`Tutorial on DIRAC Services installation <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Operations-Tutorial>`_
