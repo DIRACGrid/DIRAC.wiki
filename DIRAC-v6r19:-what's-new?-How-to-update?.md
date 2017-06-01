@@ -1,10 +1,11 @@
 [In preparation]
 
+========================
 WorkloadManagementSystem
 ========================
 
 Pilots Logging service:
-+++++++++++++++++++++++
+=======================
 
 The v6r19 release introduces a new OPTIONAL feature: the pilots logging service. The pilots logging service is very well documented in the official DIRAC documentation, so please refer to that. Operationally, if you want to enable it, you will need an MQ system like RabbitMQ, and to do the following steps:
 
@@ -19,7 +20,7 @@ new PilotsLogging service (via sysadmin-cli):
 
 
 Other changes:
-++++++++++++++
+==============
 
 The PilotRequirements table from PilotAgentsDB can be removed:
 
