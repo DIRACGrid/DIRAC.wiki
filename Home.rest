@@ -28,6 +28,8 @@ Release information:
   List of available `lcgBundles <https://github.com/DIRACGrid/DIRAC/wiki/List-of-available-LcgBundles>`_
 
 
+   `DIRAC v6r19: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r19>`_ 
+
    `DIRAC v6r18: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r18>`_ 
 
    `DIRAC v6r17: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r17>`_ 
