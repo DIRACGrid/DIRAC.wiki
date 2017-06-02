@@ -49,3 +49,9 @@ Accounting
 New NetworkAgent [needs RabbitMQ connection details for collecting PerfSonar info]
 
 [to expand] [link to doc?]
+
+
+MessageQueueing resources
+=========================
+
+The machinery for the MQ systems support has been fully certified, and it's now out of the "Technology preview"
