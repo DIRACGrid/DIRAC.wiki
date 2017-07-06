@@ -1,3 +1,28 @@
+# v11r14 (In test)
+
+arc : 15.03u7  
+canl : 2.2.6   
+cream : 1.16.2  
+davix : 0.6.3  
+dcap : 2.47.10-3  
+dm-util : 1.16.0-2  
+DPM : 1.8.11  
+epel : 20160623  
+FTS : 2.2.9 (not for centos7)
+FTS3 : 3.6.8  
+gfal : 1.16.0-1  (not for centos7)
+gfal2 : 2.11.1  
+gridftp-ifce : 2.3.1-1  
+gridsite : 2.2.6  
+htcondor : 8.6.0  
+is-ifce : 1.15.0-0  
+lcg-dm-common : 1.8.11  
+mjf : 0.0.2-2  
+srm-ifce : 1.23.3   
+voms : 2.0.13  
+WMS : 3.6.2  (not centos7)
+xrootd : 4.5.0  
+
 # 2017-01-27
 
 arc : 15.03u7  
