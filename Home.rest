@@ -79,3 +79,7 @@ Tutorials:
 FAQs:
 -----
    `DIRAC FAQs <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-FAQs>`_.
+
+Hackathons:
+-----
+   `Operational <https://github.com/DIRACGrid/DIRAC/wiki/Hackathon-Ops>`_.
