@@ -87,11 +87,6 @@ For compatibility with MySQL 5.7, the FTSHistoryView needs update:
 alter view FTSHistoryView as select `FTSJob`.`Status` AS `Status`,sum(`FTSJob`.`Files`) AS `Files`,`FTSJob`.`TargetSE` AS `TargetSE`,(sum(`FTSJob`.`Completeness`) / count(distinct `FTSJob`.`FTSJobID`)) AS `Completeness`,sum(`FTSJob`.`FailedSize`) AS `FailedSize`,sum(`FTSJob`.`Size`) AS `Size`,sum(`FTSJob`.`FailedFiles`) AS `FailedFiles`,count(distinct `FTSJob`.`FTSJobID`) AS `FTSJobs`,`FTSJob`.`SourceSE` AS `SourceSE` from `FTSJob` where (`FTSJob`.`LastUpdate` > (utc_timestamp() - interval 3600 second)) group by `FTSJob`.`SourceSE`,`FTSJob`.`TargetSE`,`FTSJob`.`Status` ;
 ```
 
-MessageQueueing resources
-=========================
-
-The machinery for the MQ systems support has been fully certified, and it's now out of the "Technology preview"
-
 
 **Accounting**
 ==============
@@ -189,3 +184,10 @@ StorageElement:
 Abandon of the ProtocolName option:
 ----------------------------
 Note that the *ProtocolName* option in the configuration is not supported anymore. It is now replaced by the *PluginName* option.
+
+
+MessageQueueing resources
+=========================
+
+The machinery for the MQ systems support has been fully certified, and it's now out of the "Technology preview"
+
