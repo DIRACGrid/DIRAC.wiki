@@ -64,3 +64,13 @@ Thus, your current Backends configuration...
             <param backend3> = <value2>
         }
     }
+
+**Resources**
+===================
+
+StorageElement: 
+===============
+
+Abandon of the ProtocolName option:
+----------------------------
+Note that the *ProtocolName* option in the configuration is not supported anymore. It is now replaced by the *PluginName* option.
