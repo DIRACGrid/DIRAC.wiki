@@ -9,4 +9,4 @@ After you have your DIRAC client installed, you may want to upgrade to a more re
   cd $HOME/DIRAC
   ./dirac-install -r v6r9p24
 
-In order to know what is the more recent version of DIRAC, please visit the *News* section of the page `page <https://github.com/DIRACGrid/DIRAC/wiki>`_.
+In order to know what is the more recent version of DIRAC, please visit the *News* section of the `page <https://github.com/DIRACGrid/DIRAC/wiki>`_.
