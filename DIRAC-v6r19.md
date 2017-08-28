@@ -134,7 +134,7 @@ Thus, your current Backends configuration...
 
 
     LogBackends = <backend1>, <backend2>, <backend3>
-    BackendsConfig
+    LogBackendsConfig
     {
         <backend2>
         {
