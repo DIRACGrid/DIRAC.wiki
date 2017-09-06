@@ -8,9 +8,9 @@ dcap : 2.47.10-3
 dm-util : 1.16.0-2  
 DPM : 1.8.11  
 epel : 20160623  
-FTS : 2.2.9 (not for centos7)
+FTS : 2.2.9 (not for centos7)  
 FTS3 : 3.6.8  
-gfal : 1.16.0-1  (not for centos7)
+gfal : 1.16.0-1  (not for centos7)  
 gfal2 : 2.13.3  
 gridftp-ifce : 2.3.1-1  
 gridsite : 2.2.6  
@@ -21,7 +21,7 @@ LFC : 1.8.11
 mjf : 0.0.2-2  
 srm-ifce : 1.24.2   
 voms : 2.0.14  
-WMS : 3.6.2  (not centos7)
+WMS : 3.6.2  (not centos7)  
 xrootd : 4.5.0  
 
 # v12r4 (In test)
