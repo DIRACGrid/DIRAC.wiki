@@ -30,7 +30,7 @@ The Site status can be altered as before by manual commands::
 DBs
 ---
 
-The **Components** are not anymore managed by RSS (in fact, they have never properly been). You may remove the corresponding tables in ResourceStatusDB:
+The **Components** are not anymore managed by RSS (in fact, they have never properly been). You may remove the corresponding tables in ResourceStatusDB::
 
    drop table if exists `ComponentStatus`;
    drop table if exists `ComponentLog`;
