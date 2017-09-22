@@ -32,9 +32,9 @@ DBs
 
 The **Components** are not anymore managed by RSS (in fact, they have never properly been). You may remove the corresponding tables in ResourceStatusDB::
 
-   drop table if exists `ComponentStatus`;
-   drop table if exists `ComponentLog`;
-   drop table if exists `ComponentHistory`;
+>    drop table if exists `ComponentStatus`;
+>    drop table if exists `ComponentLog`;
+>    drop table if exists `ComponentHistory`;
 
 Modules ResourceStatusDB.py and ResourceManagementDB.py (that are used to interact with ResourceStatusDB and ResourceManagementDB mySQL DBs) have been re-written using sqlAlchemy. Backward compatibility with extensions could not be preserved, but updates are very easy.
 
