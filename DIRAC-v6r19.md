@@ -16,6 +16,7 @@ destination resources. These statuses are used if the RSS status management is e
 In order to use RSS statuses for Sites and ComputingElements (and StorageElements), the latter must be synchronized with the CS information. This should be done with the following commands::
 
    > dirac-rss-sync --element=Site --defaultStatus=Banned --init
+
    > dirac-rss-sync --element=Resource --defaultStatus=Active --init  
 
 This will initialize the Sites in the RSS databases with the Banned default status unless the site is
@@ -24,6 +25,7 @@ allowed in the old SiteMask logic (which could be found in the WMS JobDB). The C
 The Site status can be altered as before by manual commands::
 
    > dirac-admin-allow-site LCG.CERN.cern "Comment"
+
    > dirac-admin-ban-site LCG.CERN.cern "Comment"
 
 
@@ -33,7 +35,9 @@ DBs
 The **Components** are not anymore managed by RSS (in fact, they have never properly been). You may remove the corresponding tables in ResourceStatusDB::
 
 >    drop table if exists `ComponentStatus`;
+
 >    drop table if exists `ComponentLog`;
+
 >    drop table if exists `ComponentHistory`;
 
 Modules ResourceStatusDB.py and ResourceManagementDB.py (that are used to interact with ResourceStatusDB and ResourceManagementDB mySQL DBs) have been re-written using sqlAlchemy. Backward compatibility with extensions could not be preserved, but updates are very easy.
