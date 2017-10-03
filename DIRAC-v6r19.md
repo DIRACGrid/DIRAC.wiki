@@ -49,19 +49,12 @@ Policies
 The below policy needs to be added in the CS under `Operations > [Defaults or Setup] > ResourceStatus > Policies`::
 
 >   PropagationPolicy
-
 >   {
-
 >     matchParams
-
 >     {
-
 >       element = Site
-
 >     }
-
 >     policyType = PropagationPolicy
-
 >   }
 
 This is needed in order to propagate Site status to all the dependent resources in case of the Site status change. 
