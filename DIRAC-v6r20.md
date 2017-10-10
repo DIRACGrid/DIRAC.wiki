@@ -1,6 +1,15 @@
 [In preparation]
 
 
+**DataManagementSystem**
+========================
+
+New FTS3 system
+===============
+
+A new system (Agent & Service) meant to replace the old one and ann new feature is available. However, both systems cannot co-exist. Please refer to the documentation on how to do the switch over http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/DataManagement/fts3.html
+
+
 **WorkloadManagementSystem**
 ============================
 
