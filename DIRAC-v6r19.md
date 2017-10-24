@@ -1,4 +1,11 @@
-[In preparation]
+**Configuration**
+
+In case your local $DIRACROOT/etc/dirac.cfg file does not yet contain it, please add the following option:
+
+`DIRAC/Extensions = myExtensions`
+
+The same applies to ~/.dirac.cfg file sometime used for local client installations.
+
 
 **Framework**
 =============
