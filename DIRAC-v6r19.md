@@ -1,4 +1,5 @@
 **Configuration**
+=================
 
 In case your local $DIRACROOT/etc/dirac.cfg file does not yet contain it, please add the following option:
 
