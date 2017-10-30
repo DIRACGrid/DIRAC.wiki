@@ -191,6 +191,19 @@ Abandon of the ProtocolName option:
 ----------------------------
 Note that the *ProtocolName* option in the configuration is not supported anymore. It is now replaced by the *PluginName* option.
 
+Protocol section used as default PluginName:
+--------------------------------------------
+
+What used to be called `AccessProtocol.1` and so forth can now be named after a Plugin (e.g. GFAL2_SRM2) and the PluginName option becomes optional. The PluginName option still takes precedence
+
+StorageElementBases section:
+----------------------------
+
+The StorageElement definitions that are used as bases for other StorageElements with the `Base-SE` features have now a dedicated section: `StorageElementBases` (see http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/DataManagement/index.html#id2)
+
+As of v6r22, no Base-SE will be looked up anymore in the `StorageElement` definition
+
+
 
 MessageQueueing resources
 =========================
