@@ -39,6 +39,8 @@
 
   Note: The output of this command must be successful before continuing with other exercises.
 
+  After the command has been successful, the data should appear on your computer at: 
+
 5.3 Obtaining information about the data
 -----------------------------------------------
 
