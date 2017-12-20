@@ -1,11 +1,20 @@
-[In preparation]
+**[In preparation]**
+***
+
+
+**ResourceStatusSystem**
+========================
+
+The CacheFeederAgent should be restarted first, and this will populate correctly the DBs. (should I stop the others first?
+
+The SpaceTokenOccupancy policy does not exist anymore: the new policy FreeDiskSpacePolicy replace it, and it's valid for all the StorageElement types (srm, xroot, dips, ...) provided that StorageElement(seName).getOccupancy() returns correct results.
 
 
 **DataManagementSystem**
 ========================
 
 New FTS3 system
-===============
+---------------
 
 A new system (Agent & Service) meant to replace the old one and ann new feature is available. However, both systems cannot co-exist. Please refer to the documentation on how to do the switch over http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/DataManagement/fts3.html
 
@@ -38,7 +47,8 @@ The PilotRequirements table from PilotAgentsDB can be removed:
 Resources
 =========
 
+Computing Elements
+------------------
+
 The Singularity Computing Element has been added within 
 https://github.com/DIRACGrid/DIRAC/pull/3476
-
-
