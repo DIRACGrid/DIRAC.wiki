@@ -46,6 +46,7 @@ The PilotRequirements table from PilotAgentsDB can be removed:
 
 
 `TaskQueueDB`:
+--------------
 
 You can apply the following (VERIFY!!!!)
 
