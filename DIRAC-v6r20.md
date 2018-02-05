@@ -36,13 +36,18 @@ new PilotsLogging service (via sysadmin-cli):
 `install service  WorkloadManagement PilotsLogging`
 
 
-Other changes:
+PilotAgentsDB:
 --------------
 
 The PilotRequirements table from PilotAgentsDB can be removed:
 
 `USE PilotAgentsDB;`
 `DROP TABLE IF EXISTS PilotRequirements;`
+
+
+`TaskQueueDB`:
+
+You can apply the following (VERIFY!!!!)
 
 ```
 ALTER TABLE `TaskQueueDB`.`tq_Jobs` CHANGE COLUMN `JobId` `JobId` int(11) UNSIGNED NOT NULL;
