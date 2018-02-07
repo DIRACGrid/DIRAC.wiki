@@ -3,17 +3,20 @@
 
 **Accounting**
 ========================
+```sql
 ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY ProcessingType VARCHAR(256);
 alter table `ac_key_LHCb-Production_Job_ProcessingType` modify value VARCHAR(256);
 
 alter table `ac_in_LHCb-Production_DataOperation` modify ExecutionSite varchar(256);
 alter table `ac_key_LHCb-Production_DataOperation_ExecutionSite` modify value varchar(256);
-
+```
 **Framework**
 ========================
 InstalledComponents
 -------------------
+```sql
 alter table HostLogging modify DiskOccupancy varchar(256);
+```
 
 **ResourceStatusSystem**
 ========================
