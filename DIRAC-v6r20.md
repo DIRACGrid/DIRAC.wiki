@@ -64,7 +64,7 @@ The PilotRequirements table from PilotAgentsDB can be removed:
 `TaskQueueDB`:
 --------------
 
-You can apply the following (VERIFY!!!!)
+You can apply the following (VERIFY!!!!) after having installed the release.
 
 ```
 ALTER TABLE `TaskQueueDB`.`tq_Jobs` CHANGE COLUMN `JobId` `JobId` int(11) UNSIGNED NOT NULL;
