@@ -29,6 +29,17 @@ The SpaceTokenOccupancy policy does not exist anymore: the new policy FreeDiskSp
 **DataManagementSystem**
 ========================
 
+DB changes
+----------
+
+To accommodate the stricter MySQL 5.7:
+
+```
+ ALTER TABLE FTSFile MODIFY Error VARCHAR(2048);
+ ALTER TABLE FTSJob MODIFY Error VARCHAR(2048);
+```
+
+
 New FTS3 system
 ---------------
 
@@ -101,6 +112,22 @@ ALTER TABLE `TaskQueueDB`.`tq_TQToJobTypes` ADD FOREIGN KEY (`TQId`) REFERENCES 
 ALTER TABLE `TaskQueueDB`.`tq_TQToTags` ADD PRIMARY KEY (`TQId`, `Value`);
 ALTER TABLE `TaskQueueDB`.`tq_TQToTags` ADD FOREIGN KEY (`TQId`) REFERENCES `TaskQueueDB`.`tq_TaskQueues` (`TQId`);
 ```
+
+**RequestManagementSystem**
+===========================
+
+DB changes
+----------
+
+To accommodate the stricter MySQL 5.7:
+
+```
+ ALTER TABLE Request MODIFY Error VARCHAR(2048);
+ ALTER TABLE Operation MODIFY Error VARCHAR(2048);
+ ALTER TABLE File MODIFY Error VARCHAR(2048);
+```
+
+
 
 Resources
 =========
