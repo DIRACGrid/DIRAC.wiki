@@ -143,10 +143,11 @@ DB changes
 
 To accommodate the stricter MySQL 5.7:
 
-```
- ALTER TABLE Request MODIFY Error VARCHAR(2048);
- ALTER TABLE Operation MODIFY Error VARCHAR(2048);
- ALTER TABLE File MODIFY Error VARCHAR(2048);
+```sql
+use ReqDB
+ALTER TABLE Request MODIFY Error VARCHAR(2048);
+ALTER TABLE Operation MODIFY Error VARCHAR(2048);
+ALTER TABLE File MODIFY Error VARCHAR(2048);
 ```
 
 
