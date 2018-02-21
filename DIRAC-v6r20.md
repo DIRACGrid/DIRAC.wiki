@@ -3,12 +3,15 @@
 
 **Accounting**
 ========================
-```sql
-ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY ProcessingType VARCHAR(256);
-alter table `ac_key_LHCb-Production_Job_ProcessingType` modify value VARCHAR(256);
 
-alter table `ac_in_LHCb-Production_DataOperation` modify ExecutionSite varchar(256);
-alter table `ac_key_LHCb-Production_DataOperation_ExecutionSite` modify value varchar(256);
+Some tables in AccountingDB should be modified. The real name of the table depends from your setup, so what follows are just examples (where the setup is "LHCb-Production").
+
+```sql
+ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY ProcessingType VARCHAR(256) NOT NULL;
+ALTER TABLE `ac_key_LHCb-Production_Job_ProcessingType` MODIFY value VARCHAR(256) NOT NULL;
+
+ALTER TABLE `ac_in_LHCb-Production_DataOperation` MODIFY ExecutionSite VARCHAR(256) NOT NULL;
+ALTER TABLE `ac_key_LHCb-Production_DataOperation_ExecutionSite` MODIFY value VARCHAR(256) NOT NULL;
 ```
 **Framework**
 ========================
