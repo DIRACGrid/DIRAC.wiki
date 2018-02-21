@@ -88,7 +88,7 @@ PilotAgentsDB:
 
 The PilotRequirements table from PilotAgentsDB can be removed:
 
-``sql
+```sql
 USE PilotAgentsDB;
 DROP TABLE IF EXISTS PilotRequirements;
 ```
