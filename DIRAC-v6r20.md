@@ -4,7 +4,13 @@
 **Accounting**
 ========================
 
-Some tables in AccountingDB should be modified. The real name of the table depends from your setup, so what follows are just examples (where the setup is "LHCb-Production").
+Some tables in AccountingDB should be modified, so start with. 
+
+```sql
+USE AccountingDB
+```
+
+The real name of the table depends from your setup, so what follows are just examples (where the setup is "LHCb-Production").
 
 ```sql
 ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY ProcessingType VARCHAR(256) NOT NULL;
@@ -13,12 +19,16 @@ ALTER TABLE `ac_key_LHCb-Production_Job_ProcessingType` MODIFY value VARCHAR(256
 ALTER TABLE `ac_in_LHCb-Production_DataOperation` MODIFY ExecutionSite VARCHAR(256) NOT NULL;
 ALTER TABLE `ac_key_LHCb-Production_DataOperation_ExecutionSite` MODIFY value VARCHAR(256) NOT NULL;
 ```
+
+
 **Framework**
 ========================
 InstalledComponents
 -------------------
+
 ```sql
-alter table HostLogging modify DiskOccupancy varchar(256);
+use InstalledComponentsDB;
+ALTER TABLE HostLogging MODIFY DiskOccupancy varchar(256);
 ```
 
 **ResourceStatusSystem**
@@ -32,22 +42,28 @@ The SpaceTokenOccupancy policy does not exist anymore: the new policy FreeDiskSp
 **DataManagementSystem**
 ========================
 
-DB changes
-----------
-
-To accommodate the stricter MySQL 5.7:
-
-```
- ALTER TABLE FTSFile MODIFY Error VARCHAR(2048);
- ALTER TABLE FTSJob MODIFY Error VARCHAR(2048);
- ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
-```
-
 
 New FTS3 system
 ---------------
 
-A new system (Agent & Service) meant to replace the old one and ann new feature is available. However, both systems cannot co-exist. Please refer to the documentation on how to do the switch over http://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/DataManagement/fts3.html
+A new system (Agent & Service) meant to replace the old one and add new feature is available. However, both systems (FTS3 and the "old" FTS ones) cannot co-exist. Please refer to the documentation on how to do the switch over http://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/DataManagement/fts3.html
+
+
+
+DB changes to (old) FTSDB
+-------------------------
+
+If you don't want to switch to the new FTS3 system, the FTSDB should be changed accordingly to what follows, especially if you want to accommodate the stricter MySQL 5.7 requirements:
+
+```sql
+USE FTSDB;
+
+ALTER TABLE FTSFile MODIFY Error VARCHAR(2048);
+ALTER TABLE FTSJob MODIFY Error VARCHAR(2048);
+ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
+```
+
+
 
 **WorkloadManagementSystem**
 ============================
