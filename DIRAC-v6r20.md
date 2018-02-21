@@ -68,10 +68,10 @@ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 **WorkloadManagementSystem**
 ============================
 
-Pilots Logging service:
+Pilots Logging service: <verify if we want to put it here... it is anyway not complete from the pilot POV>
 =======================
 
-The v6r20 release introduces a new OPTIONAL feature: the pilots logging service. The pilots logging service is very well documented in the official DIRAC documentation, so please refer to that. Operationally, if you want to enable it, you will need an MQ system like RabbitMQ, and to do the following steps:
+The v6r20 release introduces a new OPTIONAL feature: the pilots logging service. The pilots logging service is very well documented in the official DIRAC [documentation](http://dirac.readthedocs.io/en/integration/DeveloperGuide/PilotsLogging/index.html), so please refer to that. Operationally, if you want to enable it, you will need an MQ system (like RabbitMQ, but not necessarily), and to do the following steps:
 
 Define the new DB PilotsLoggingDB:
 ----------------------------------
@@ -84,20 +84,22 @@ new PilotsLogging service (via sysadmin-cli):
 
 
 PilotAgentsDB:
---------------
+=======================
 
 The PilotRequirements table from PilotAgentsDB can be removed:
 
-`USE PilotAgentsDB;`
-`DROP TABLE IF EXISTS PilotRequirements;`
+``sql
+USE PilotAgentsDB;
+DROP TABLE IF EXISTS PilotRequirements;
+```
 
 
 `TaskQueueDB`:
---------------
+=======================
 
 You can apply the following (VERIFY!!!!) after having installed the release.
 
-```
+```sql
 ALTER TABLE `TaskQueueDB`.`tq_Jobs` CHANGE COLUMN `JobId` `JobId` int(11) UNSIGNED NOT NULL;
 ALTER TABLE `TaskQueueDB`.`tq_Jobs` CHANGE COLUMN `TQId` `TQId` int(11) UNSIGNED NOT NULL;
 ALTER TABLE `TaskQueueDB`.`tq_TaskQueues` CHANGE COLUMN `TQId` `TQId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
