@@ -37,6 +37,7 @@ To accommodate the stricter MySQL 5.7:
 ```
  ALTER TABLE FTSFile MODIFY Error VARCHAR(2048);
  ALTER TABLE FTSJob MODIFY Error VARCHAR(2048);
+ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 ```
 
 
