@@ -100,6 +100,8 @@ DROP TABLE IF EXISTS PilotRequirements;
 You can apply the following (VERIFY!!!!) after having installed the release.
 
 ```sql
+use TaskQueueDB;
+
 ALTER TABLE `TaskQueueDB`.`tq_Jobs` CHANGE COLUMN `JobId` `JobId` int(11) UNSIGNED NOT NULL;
 ALTER TABLE `TaskQueueDB`.`tq_Jobs` CHANGE COLUMN `TQId` `TQId` int(11) UNSIGNED NOT NULL;
 ALTER TABLE `TaskQueueDB`.`tq_TaskQueues` CHANGE COLUMN `TQId` `TQId` int(11) UNSIGNED NOT NULL AUTO_INCREMENT;
@@ -144,7 +146,7 @@ DB changes
 To accommodate the stricter MySQL 5.7:
 
 ```sql
-use ReqDB
+use ReqDB;
 ALTER TABLE Request MODIFY Error VARCHAR(2048);
 ALTER TABLE Operation MODIFY Error VARCHAR(2048);
 ALTER TABLE File MODIFY Error VARCHAR(2048);
