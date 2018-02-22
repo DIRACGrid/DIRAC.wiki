@@ -38,6 +38,35 @@ The CacheFeederAgent should be restarted first, and this will populate correctly
 
 The SpaceTokenOccupancy policy does not exist anymore: the new policy FreeDiskSpacePolicy replace it, and it's valid for all the StorageElement types (srm, xroot, dips, ...) provided that StorageElement(seName).getOccupancy() returns correct results.
 
+This means that you can remove from the CS all mentions to SpaceTokenOccupancy policies, e.g. if you have in CS a section like `/Operations/Defaults/ResourceStatus/Policies/SpaceTokenOccupancy` it can be removed.
+
+The new policy should instead be added:
+```
+Operations
+{
+  Defaults # or a setup
+  {
+    ResourceStatus
+    {
+      Policies
+      {
+        FreeDiskSpaceTB
+        {
+          matchParams
+          {
+            elementType=StorageElement
+            statusType=WriteAccess
+            element=Resource
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+
+
 
 **DataManagementSystem**
 ========================
