@@ -97,7 +97,9 @@ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 **WorkloadManagementSystem**
 ============================
 
-PilotMonitorAgent has been removed. Please de-install it using the SystemAdministration.
+* PilotMonitorAgent has been removed. Please de-install it using the SystemAdministration.
+* Support for transactional Bulk Job Submission: enable it via the Configuration flag in
+ `Operations/.../JobScheduling/BulkSubmissionTransaction (False by default)`
 
 
 Pilots Logging service: <verify if we want to put it here... it is anyway not complete from the pilot POV>
