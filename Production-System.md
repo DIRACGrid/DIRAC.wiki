@@ -27,6 +27,12 @@ The current transformation definition should be enhanced with new attributes:
 ** Check intersections between MetaQueries, e.g.: OutMQ,i and InMQ,j
 ** Allows to establish if 2 transformations are 'linked'
 
+## 3. Implementation
+
+In order to give a more precise idea of the PS desired functionalities, we have done a preliminary implementation of the PS and the of the TS enhancement, based on v6r19:
+
+https://github.com/arrabito/DIRAC/tree/ProdSys_v6r19
+
 ## 3. Use cases 
 
 We give an example of how to define a simple production made of 2 transformations (MC Simulation -> DataProcessing), using the TS and the PS clients. Note that in the transformation definitions below, for simplicity we have only showed the 'NEW' attributes.
