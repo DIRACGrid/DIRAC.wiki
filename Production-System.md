@@ -1,10 +1,10 @@
 - Authors: L.Arrabito, J. Bregeon, AT
 
-Following the discussion at the 2017 DUW, we propose the development of a new System, called 'Production System' (PS).  The goal is to develop a system with similar objectives of the LHCb production system, but keeping it as general and as simple as possible to be adopted by any community. The idea is to build a system on the top of the Transformation System, to further automatise the management of large 'productions', where a production is a set of transformations 'linked' together by input/output data. This new PS, would also require a few more attributes in the transformations definition.
+Following the discussion at the 2017 DUW, we propose the development of a new System, called 'Production System' (PS).  The goal is to develop a system with similar objectives of the LHCb production system, but keeping it as general and as simple as possible to be adopted by any community. The idea is to build a system on the top of the Transformation System, to further automatise the management of large 'productions', where a production is a set of transformations 'linked' together by input/output data. This new system, would also require a few changes in the TS, enhancing the trasformation definition.
 
 ## 1. Transformation System enhancement
 
-The current transformation definition should be enhanced with new attributes:
+The current transformation definition should be enhanced with a few new attributes:
 * InMQ optional (Input Metaquery). NEW attribute of type: MetaQuery. It would replace the current 'fileMask'. It's optional since a transformation could have no input data, as for MC simulation.
 * OutMQ optional (Output Metaquery). NEW attribute of type: MetaQuery. The jobs created by the transformation will produce some data with some associated metadata. This attribute represents a set of metadata with their expected ranges of values. 
 * OutputMetaData optional. NEW attribute of type: dict. The jobs created by the transformation will produce some data with some associated metadata. This attribute represents the set of metadata key-value pairs (the ones that are known in advance). 
