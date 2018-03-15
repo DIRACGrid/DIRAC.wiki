@@ -51,10 +51,10 @@ Here below a short description of the currently implemented components.
 
 **Some limitations of the current  implementation**
 * The production validation done by the ProdValidator Utility is extremely simplistic. 
-  * It just checks if InMQ is a subset of OutMQ of 2 supposed linked transfotmations or vice-versa. This logic should be improved
+  * It just checks if InMQ is a subset of OutMQ of 2 supposed linked transformations or vice-versa. This logic should be improved
   * Only '=' and 'in' operators are accepted for the moment in the In/OutMQ of the transformations belonging to a production 
-  * For the production validation, we don’t use for the moment the OutMetaData attribute of the transformations, but only the OutMQ (and the InMQ)
-* The progress of a production is not yet defined
+  * For the production validation, we don’t use for the moment the OutMetaData transformation attribute, but only the OutMQ (and the InMQ)
+* The progress of a production is not yet defined, neither monitored
 
 ## 3. Tests and use cases 
 The integration test below :
