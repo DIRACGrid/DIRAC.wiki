@@ -1,6 +1,6 @@
 - Authors: L.Arrabito, J. Bregeon, AT
 
-Following the discussion at the 2017 DUW, we propose the development of a new System, called 'Production System' (PS).  The goal is to develop a system with similar objectives of the LHCb production system, but keeping it as general and as simple as possible to be adopted by several communities. The idea is to build a system on the top of the Transformation System, to further automatise the management of large 'productions', where a production is a set of transformations 'linked' together by input/output data. In order to define a Production, we also propose some enhancement in the transformation definition.
+Following the discussion at the 2017 DUW, we propose the development of a new System, called 'Production System' (PS).  The goal is to develop a system with similar objectives of the LHCb production system, but keeping it as general and as simple as possible to be adopted by any community. The idea is to build a system on the top of the Transformation System, to further automatise the management of large 'productions', where a production is a set of transformations 'linked' together by input/output data. In order to define a Production, we also propose some enhancement in the transformation definition.
 
 ## 1. Transformation System enhancement
 
