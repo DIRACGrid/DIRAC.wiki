@@ -64,6 +64,7 @@ Here below we give an example of how the user would interact with the PS to defi
 2. Create an ‘empty’ production with a given name, using the Production Client.
 3. Add the first transformation (t1) to the production, without specifying any parent transformation.
 4. Add the second transformation (t2) to the production, specifying that it has a parent transformation (t1). At this point the ProdValidator checks that the 2 transformations are ‘linked’. If not, the production is not valid and an error is returned.
+
 Later on the user can start/stop/delete a production and inspect the transformations is composed of (with their parent relations). The monitoring of the progress of a production should also be included.
 
 
