@@ -55,6 +55,7 @@ Here below a short description of the currently implemented components.
   * Only '=' and 'in' operators are accepted for the moment in the In/OutMQ of the transformations belonging to a production 
   * For the production validation, we don’t use for the moment the OutMetaData transformation attribute, but only the OutMQ (and the InMQ)
 * The progress of a production is not yet defined, neither monitored
+* The web interface is not done yet, but only a simple CLI interface. The idea is that web interface would be relatevely similar to the TS web interface 
 
 ## 3. Tests and use cases 
 The integration test below :
