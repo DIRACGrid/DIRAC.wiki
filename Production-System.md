@@ -25,7 +25,7 @@ Note that the metadata mentioned above are regular metadata (as in DFC), it's ju
 
 ### 2.1 Architecture
 
-In order to give a more precise idea of the PS desired functionalities and of the proposed architecture, we have done a very preliminary implementation of the PS and the of the TS enhancement, based on v6r19, availaible here:
+In order to give a more precise idea of the PS desired functionalities and of the proposed architecture, we have done a very preliminary implementation of the PS and the of the TS enhancement, based on v6r19, available here:
 
 https://github.com/arrabito/DIRAC/tree/ProdSys_v6r19
 
