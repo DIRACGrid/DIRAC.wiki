@@ -26,6 +26,7 @@ Note that the metadata mentioned above are regular metadata (as in DFC), it's ju
 ### 2.1 Architecture
 
 In order to give a more precise idea of the PS desired functionalities and of the proposed architecture, we have done a very preliminary implementation of the PS and the of the TS enhancement, based on v6r19:
+
 https://github.com/arrabito/DIRAC/tree/ProdSys_v6r19
 
 Here below a short description of the currently implemented components.
@@ -55,6 +56,7 @@ Here below a short description of the currently implemented components.
 
 ## 3. Tests and use cases 
 The integration test below :
+
 https://github.com/arrabito/DIRAC/blob/ProdSys_v6r19/tests/Integration/ProductionSystem/Test_Client_TS_Prod.py
 illustrates how the user would use the ProductionClient (toghether with the TransformationClient) to create a new production. In this test, we also show the role of the Production Validator, which checks if the production definition is valid.
 Note that a transformation can have several parent transformations. In this case the ProdValidator checks that all the ‘links’ are valid. On the other hand, several transformations can have the same parent transformation. 
