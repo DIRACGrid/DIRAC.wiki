@@ -14,8 +14,8 @@ Note that the metadata mentioned above are regular metadata (as in DFC), it's ju
 ## 2. Production System
 
 * Production definition
-** A set of 'linked' transformations: {T0, T1, T2, ...}
-*** 2 transformations Ti, Tj are 'linked' if some of the output data of Ti is an input of Tj, and this is handled by the production system via the input and ouput meta query of each transformation (there must be an intersection between OutMQ,j and InMQ,i or between OutMQ,i and InMQ,j). 
+* * A set of 'linked' transformations: {T0, T1, T2, ...}
+* * 2 transformations Ti, Tj are 'linked' if some of the output data of Ti is an input of Tj, and this is handled by the production system via the input and ouput meta query of each transformation (there must be an intersection between OutMQ,j and InMQ,i or between OutMQ,i and InMQ,j). 
 ** Main production attributes : ProductionID, ProductionName, Status
 * Production Execution : start/monitor/stop 
 * Production Validator
