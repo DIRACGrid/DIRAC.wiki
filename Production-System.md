@@ -34,14 +34,17 @@ Here below a short description of the currently implemented components.
 **ProductionDB**
 - 1 table containing production definitions (Productions table)
 - 1 table containing the associations between transformations and productions (ProductionTransformations table)
+
 **ProductionManager Service**
 - Exposes methods to create/delete/monitor productions (manipulating the Productions table)
 - Exposes methods to associate transformations to productions (manipulating the ProductionTransformations table)
+
 **Production Client**
 - Exposes all the methods to manage productions 
 - A transformation can be added to a production with or without a ‘parent’ transformation
 - A transformation added to a production with a parent transformation is a transformation whose InMQ interesects with the OutMQ of the parent transformation
 - For the transformations belonging to a production, we call 2 transformations ‘linked’, if one is the parent of the other or vice-versa
+
 **Utilities**
 - ProdTransManager : uses the TS and the PS clients. It manages the transformations associated to the productions
 - ProdValidator : uses the TS client and the FileCatalog. It validates the production definitions.
@@ -52,7 +55,6 @@ Here below a short description of the currently implemented components.
   * Only '=' and 'in' operators are accepted for the moment in the In/OutMQ of the transformations belonging to a production 
   * For the production validation, we don’t use for the moment the OutMetaData attribute of the transformations, but only the OutMQ (and the InMQ)
 * The progress of a production is not yet defined
-
 
 ## 3. Tests and use cases 
 The integration test below :
