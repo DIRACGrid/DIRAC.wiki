@@ -15,13 +15,13 @@ Note that the metadata mentioned above are regular metadata (as in DFC), it's ju
 
 * Production definition
   * A set of 'linked' transformations: {T0, T1, T2, ...}
-  * 2 transformations Ti, Tj are 'linked' if some of the output data of Ti is an input of Tj, and this is handled by the production system via the input and ouput meta query of each transformation (there must be an intersection between OutMQ,j and InMQ,i or between OutMQ,i and InMQ,j). 
-** Main production attributes : ProductionID, ProductionName, Status
-* Production Execution : start/monitor/stop 
+  * 2 transformations Ti, Tj are 'linked' if some of the output data of Ti are input of Tj or vice-versa. This is handled by the PS via the input and ouput meta query of each transformation (there must be a logical intersection between OutMQ,j and InMQ,i or between OutMQ,i and InMQ,j). 
+  * Main production attributes : ProductionID, ProductionName, Status
+* Production Execution : start/stop/monitor 
 * Production Validator
-** Invoked during Production definition or modificaton (i.e. when adding a new transformation to the production)
-** Checks intersections between MetaQueries of 2 supposed ‘linked’ transformations, e.g.: OutMQ,i and InMQ,j
-** Allows to establish if 2 transformations are 'linked'
+  * Invoked during the Production definition or modificaton (i.e. when adding a new transformation to the production)
+  * Checks intersections between MetaQueries of 2 supposed ‘linked’ transformations, e.g.: OutMQ,i and InMQ,j
+  * Allows to establish if 2 transformations are 'linked'
 
 ### 2.1 Architecture
 
