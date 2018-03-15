@@ -5,13 +5,11 @@ Following the discussion at the 2017 DUW, we propose the development of a new Sy
 ## 1. Transformation System enhancement
 
 The current transformation definition should be enhanced with a few new attributes:
-* InMQ optional (Input Metaquery). NEW attribute of type: MetaQuery. It would replace the current 'fileMask'. It's optional since a transformation could have no input data, as for MC simulation.
-* OutMQ optional (Output Metaquery). NEW attribute of type: MetaQuery. The jobs created by the transformation will produce some data with some associated metadata. This attribute represents a set of metadata with their expected ranges of values. 
-* OutputMetaData optional. NEW attribute of type: dict. The jobs created by the transformation will produce some data with some associated metadata. This attribute represents the set of metadata key-value pairs (the ones that are known in advance). 
-- Note that these are regular metadata (as in DFC), it's just that one has the opportunity to define these at the transformation level 
-- Note that there is a kind of redundancy with "OutMQ". It should be discussed whether it’s necessary to keep these 2 distinct attributes or only the OutMQ.
+* InputMetaquery (InMQ): new attribute of type: MetaQuery. It would replace the current 'fileMask'. It's optional since a transformation could have no input data, as for MC simulation.
+* OutputMetaquery (OutMQ): new attribute of type: MetaQuery. The jobs created by the transformation will produce some data with some associated metadata. This attribute represents these associated metadata with their expected ranges of values. 
+* OutputMetaData: new attribute of type: dict. The jobs created by the transformation will produce some data with some associated metadata. This attribute represents the associated metadata key-value pairs (the ones that are known in advance). 
 
-In order to keep backward compatibility we could start by adding the new attributes as optional.
+Note that the metadata mentioned above are regular metadata (as in DFC), it's just that one has the opportunity to define these at the transformation level. Also, there is some redundancy bteween OutputMetaquery and OutputMetaData. It should be discussed whether it’s necessary to keep these 2 distinct attributes or only the OutMQ. In order to keep backward compatibility we could start by adding these new attributes as optional.
 
 ## 2. Production System
 
