@@ -61,7 +61,7 @@ The integration test below :
 
 https://github.com/arrabito/DIRAC/blob/ProdSys_v6r19/tests/Integration/ProductionSystem/Test_Client_TS_Prod.py
 
-illustrates how the user would use the ProductionClient (toghether with the TransformationClient) to create a new production. In this test, we also show the role of the Production Validator, which checks if the production definition is valid.
+illustrates how the user would use the ProductionClient (toghether with the TransformationClient) to define a new production. This test also shows the role of the Production Validator, which checks if the production definition is valid.
 Note that a transformation can have several parent transformations. In this case the ProdValidator checks that all the ‘links’ are valid. On the other hand, several transformations can have the same parent transformation. 
 
 Here below we give an example of how the user would interact with the PS to define a simple production made of 2 transformations (t1 : MC Simulation -> t2 : DataProcessing), using the TS and the PS clients. In this example, the user should :
