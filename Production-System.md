@@ -18,6 +18,7 @@ Note that the metadata mentioned above are regular metadata (as in DFC), it's ju
   * 2 transformations Ti, Tj are 'linked' if some of the output data of Ti are input of Tj or vice-versa. This is handled by the PS via the input and ouput meta query of each transformation (there must be a logical intersection between OutMQ,j and InMQ,i or between OutMQ,i and InMQ,j)
   * For 2 'linked' transformations belonging to a production, we call 'parent transformation' the transformation whose OutMQ intersects the InMQ of the other transformation
   * A transformation can be added to a production with or without a 'parent transformation'
+  * A transformation can have several parent transformations and several transformations can have the same parent transformation
   * Main production attributes : ProductionID, ProductionName, Status
 * Production Execution : start/stop/monitor 
 * Production Validator
@@ -62,7 +63,6 @@ The integration test below :
 https://github.com/arrabito/DIRAC/blob/ProdSys_v6r19/tests/Integration/ProductionSystem/Test_Client_TS_Prod.py
 
 illustrates how the user would use the ProductionClient (toghether with the TransformationClient) to define a new production. This test also shows the role of the Production Validator, which checks if the production definition is valid.
-Note that a transformation can have several parent transformations. In this case the ProdValidator checks that all the ‘links’ are valid. On the other hand, several transformations can have the same parent transformation. 
 
 Here below we give an example of how the user would interact with the PS to define a simple production made of 2 transformations (t1 : MC Simulation -> t2 : DataProcessing), using the TS and the PS clients. In this example, the user should :
 1. Create 2 transformations using the TS client, also defining the corresponding In/OutQueries.
