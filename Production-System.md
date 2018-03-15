@@ -47,7 +47,7 @@ Here below a short description of the currently implemented components.
 
 **Utilities**
 - ProdTransManager : uses the TS and the PS clients. It manages the transformations associated to the productions
-- ProdValidator : uses the TS client and the FileCatalog. It validates the production definitions.
+- ProdValidator : uses the TS client and the FileCatalog. It validates the production definition
 
 **Some limitations of the current  implementation**
 * The production validation done by the ProdValidator Utility is extremely simplistic. 
