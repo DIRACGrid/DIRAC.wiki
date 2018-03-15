@@ -16,6 +16,8 @@ Note that the metadata mentioned above are regular metadata (as in DFC), it's ju
 * Production definition
   * A set of 'linked' transformations: {T0, T1, T2, ...}
   * 2 transformations Ti, Tj are 'linked' if some of the output data of Ti are input of Tj or vice-versa. This is handled by the PS via the input and ouput meta query of each transformation (there must be a logical intersection between OutMQ,j and InMQ,i or between OutMQ,i and InMQ,j)
+  * For 2 'linked' transformations belonging to a production, we call 'parent transformation' the transformation whose OutMQ intersects the InMQ of the other transformation
+  * A transformation can be added to a production with or without a 'parent transformation'
   * Main production attributes : ProductionID, ProductionName, Status
 * Production Execution : start/stop/monitor 
 * Production Validator
@@ -41,9 +43,6 @@ Here below a short description of the currently implemented components.
 
 **Production Client**
 - Exposes all the methods to manage productions 
-- A transformation can be added to a production with or without a ‘parent’ transformation
-- A transformation added to a production with a parent transformation is a transformation whose InMQ interesects with the OutMQ of the parent transformation
-- For the transformations belonging to a production, we call 2 transformations ‘linked’, if one is the parent of the other or vice-versa
 
 **Utilities**
 - ProdTransManager : uses the TS and the PS clients. It manages the transformations associated to the productions
