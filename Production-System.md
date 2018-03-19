@@ -49,6 +49,8 @@ Here below a short description of the currently implemented components.
 - ProdTransManager : uses the TS and the PS clients. It manages the transformations associated to the productions
 - ProdValidator : uses the TS client and the FileCatalog. It validates the production definition
 
+![Schematic view of the Production System.](https://github.com/arrabito/DIRAC/blob/ProdSys_v6r19/ProductionSystem/Doc/Production_System_Schema.png)
+
 **Some limitations of the current  implementation**
 * The production validation done by the ProdValidator Utility is extremely simplistic. 
   * It just checks if InMQ is a subset of OutMQ of 2 supposed linked transformations or vice-versa. This logic should be improved
@@ -56,8 +58,6 @@ Here below a short description of the currently implemented components.
   * For the production validation, we don’t use for the moment the OutMetaData transformation attribute, but only the OutMQ (and the InMQ)
 * The progress of a production is not yet defined, neither monitored
 * The web interface is not done yet, but only a simple CLI interface. The idea is that web interface would be relatevely similar to the TS web interface 
-
-![Schematic view of the Production System.](https://github.com/arrabito/DIRAC/blob/ProdSys_v6r19/ProductionSystem/Doc/Production_System_Schema.png)
 
 ## 3. Tests and use cases 
 The integration test below :
