@@ -72,4 +72,3 @@ Here below we give an example of how the user would interact with the PS to defi
 
 Later on the user can start/stop/delete a production and inspect the transformations is composed of (with their parent relations). The monitoring of the progress of a production should also be included.
 
-
