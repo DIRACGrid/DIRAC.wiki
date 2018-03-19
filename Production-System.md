@@ -57,6 +57,8 @@ Here below a short description of the currently implemented components.
 * The progress of a production is not yet defined, neither monitored
 * The web interface is not done yet, but only a simple CLI interface. The idea is that web interface would be relatevely similar to the TS web interface 
 
+![Schematic view of the Production System.](https://github.com/arrabito/DIRAC/blob/ProdSys_v6r19/ProductionSystem/Doc/Production_System_Schema.png)
+
 ## 3. Tests and use cases 
 The integration test below :
 
