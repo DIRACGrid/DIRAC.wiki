@@ -1,4 +1,4 @@
-# (in test) v14r0 (x86_64-centos7-gcc62-opt, x86_64-slc6-gcc49-opt)
+# (in test) v14r1 (x86_64-centos7-gcc62-opt, x86_64-slc6-gcc49-opt)
 
 arc : 15.03.14  
 canl : 2.2.8   
@@ -22,7 +22,7 @@ mjf : 0.0.2-2
 srm-ifce : 1.24.3   
 voms : 2.0.14  
 WMS : 3.6.2  (not centos7)  
-xrootd : 4.5.0  
+xrootd : 4.8.0  
 
 # v13r0 (x86_64-centos7-gcc62-opt, x86_64-slc6-gcc48-opt, x86_64-slc6-gcc49-opt, x86_64-slc6-gcc62-opt)
 
