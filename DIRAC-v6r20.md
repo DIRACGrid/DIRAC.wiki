@@ -100,23 +100,16 @@ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 * PilotMonitorAgent has been removed. Please de-install it using the SystemAdministration.
 
 
-Pilots Logging service: <verify if we want to put it here... it is anyway not complete from the pilot POV>
-=======================
+**SiteDirector**
+================
 
-The v6r20 release introduces a new OPTIONAL feature: the pilots logging service. The pilots logging service is very well documented in the official DIRAC [documentation](http://dirac.readthedocs.io/en/integration/DeveloperGuide/PilotsLogging/index.html), so please refer to that. Operationally, if you want to enable it, you will need an MQ system (like RabbitMQ, but not necessarily), and to do the following steps:
+The SiteDirector agent, a key agent for many DIRAC installation, has been largely updated. It also includes a new flag, the "pilots3" flag for anyone wanting to submit pilots3.
 
-Define the new DB PilotsLoggingDB:
-----------------------------------
-The new DB PilotsLoggingDB should be defined, then the tables in the databases should be created by the PilotsLogging service 
-
-Add new service:
-----------------
-new PilotsLogging service (via sysadmin-cli):
-`install service  WorkloadManagement PilotsLogging`
+[to expand]
 
 
 PilotAgentsDB:
-=======================
+==============
 
 The PilotRequirements table from PilotAgentsDB can be removed:
 
@@ -168,6 +161,25 @@ ALTER TABLE `TaskQueueDB`.`tq_TQToJobTypes` ADD FOREIGN KEY (`TQId`) REFERENCES 
 ALTER TABLE `TaskQueueDB`.`tq_TQToTags` ADD PRIMARY KEY (`TQId`, `Value`);
 ALTER TABLE `TaskQueueDB`.`tq_TQToTags` ADD FOREIGN KEY (`TQId`) REFERENCES `TaskQueueDB`.`tq_TaskQueues` (`TQId`);
 ```
+
+
+Pilots Logging service:
+=======================
+
+The v6r20 release introduces a new OPTIONAL feature: the pilots logging service, which is PARTIALLY available only to users of so-called "Pilots 3".
+The pilots logging service is very well documented in the official DIRAC [documentation](http://dirac.readthedocs.io/en/integration/DeveloperGuide/PilotsLogging/index.html), so please refer to that. Operationally, if you want to enable it, you will need an MQ system (like RabbitMQ, but not necessarily), and to do the following steps:
+
+Define the new DB PilotsLoggingDB:
+----------------------------------
+The new DB PilotsLoggingDB should be defined, then the tables in the databases should be created by the PilotsLogging service 
+
+Add new service:
+----------------
+new PilotsLogging service (via sysadmin-cli):
+`install service  WorkloadManagement PilotsLogging`
+
+
+
 
 **RequestManagementSystem**
 ===========================
