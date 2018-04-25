@@ -98,7 +98,7 @@ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 ============================
 
 * PilotMonitorAgent has been removed. Please de-install it using the SystemAdministration.
-
+* TaskQueueDirector agent has been removed. Please de-install it using the SystemAdministration.
 
 **SiteDirector**
 ================
