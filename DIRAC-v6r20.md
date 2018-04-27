@@ -103,9 +103,10 @@ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 **SiteDirector**
 ================
 
-The SiteDirector agent, a key agent for many DIRAC installation, has been largely updated. It also includes a new flag, the "pilots3" flag for anyone wanting to submit pilots3.
+The SiteDirector agent, a key agent for many DIRAC installation, has been largely updated. It also includes a new flag, the "pilots3" flag for anyone wanting to submit pilots3 via SiteDirectors (pilots 2 stay the default). Please find more info about pilots3 in the official documentation.
 
-[to expand]
+**NB**: VOs with an extension of the SiteDirector should double-check that their extension is still compatible with the changes in the base DIRAC agent.
+
 
 
 PilotAgentsDB:
