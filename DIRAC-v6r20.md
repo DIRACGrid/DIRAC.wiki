@@ -1,8 +1,11 @@
-**[In preparation]**
-***
+**Configuration**
+=================
+
+The host where the Master CS is running need to have the git binaries installed.
+
 
 **Accounting**
-========================
+==============
 
 Some tables in AccountingDB should be modified, so start with. 
 
@@ -66,8 +69,6 @@ Operations
 ```
 
 
-
-
 **DataManagementSystem**
 ========================
 
@@ -100,13 +101,12 @@ ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 * PilotMonitorAgent has been removed. Please de-install it using the SystemAdministration.
 * TaskQueueDirector agent has been removed. Please de-install it using the SystemAdministration.
 
-**SiteDirector**
-================
-
-The SiteDirector agent, a key agent for many DIRAC installation, has been largely updated. It also includes a new flag, the "pilots3" flag for anyone wanting to submit pilots3 via SiteDirectors (pilots 2 stay the default). Please find more info about pilots3 in the official documentation.
+SiteDirector
+============
 
 **NB**: VOs with an extension of the SiteDirector should double-check that their extension is still compatible with the changes in the base DIRAC agent.
 
+The SiteDirector agent, a key agent for many DIRAC installation, has been largely updated. It also includes a new flag, the "pilots3" flag for anyone wanting to submit pilots3 via SiteDirectors (pilots 2 stay the default). Please find more info about pilots3 in the official documentation in http://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/WorkloadManagement/Pilots/Pilots3.html.
 
 
 PilotAgentsDB:
@@ -120,10 +120,10 @@ DROP TABLE IF EXISTS PilotRequirements;
 ```
 
 
-`TaskQueueDB`:
-=======================
+TaskQueueDB:
+============
 
-You can apply the following (VERIFY!!!!) after having installed the release.
+You can apply the following after having installed the release.
 
 ```sql
 use TaskQueueDB;
@@ -199,11 +199,13 @@ ALTER TABLE File MODIFY Error VARCHAR(2048);
 
 
 
-Resources
-=========
+**Resources**
+=============
 
 Computing Elements
 ------------------
 
 The Singularity Computing Element has been added within 
 https://github.com/DIRACGrid/DIRAC/pull/3476
+
+There's no specific changes that needs to be done server-wise.
