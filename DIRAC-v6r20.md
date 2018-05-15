@@ -1,3 +1,9 @@
+**Core**
+========
+
+This only applies if you have extended DIRAC: in PR https://github.com/DIRACGrid/DIRAC/pull/3675 the DIRAC/Core/Utilities/__init__.py module has been stripped off all its imports. Re-check your code if you were needing them.
+
+
 **Configuration**
 =================
 
