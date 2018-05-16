@@ -11,7 +11,7 @@
 
 The workflow is based on the mandelbrot application to create images. The final result of the workflow execution is the production of a complete image of (7680, 4320) pixels. The workflow is composed of the following steps:
 
-1. The first transformation creates several jobs, each running the mandelbrot.py application to create part of the final image. Each job will run the application with the following parameters::
+  1. The first transformation creates several jobs, each running the mandelbrot.py application to create part of the final image. Each job will run the application with the following parameters::
 
     ./mandelbrot.py -P 0.0005 -M 1000 -L $l -N 200
 
