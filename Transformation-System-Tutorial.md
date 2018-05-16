@@ -45,29 +45,30 @@ Before creating the transformations you can submit a simple mandelbrot job and i
   
    python submit_wms.py 200
 
-This is the kind of job that will be created by the first transformation. Now you can start creating the transformations to execute the workflow:
+This is the kind of job that will be created by the first transformation. Now you can start creating the transformations to execute the workflow. Note that you can create all transformations togheter without waiting for the previous ones to be completed. Before creating the 4 transformations, you should slightly customize the submission scripts, in order to set the correct outputPath for your data. Edit the submit_ts_step%d.py script for steps: 1,2,3 and set::
 
-**1. First transformation (step1)**::
+    outputPath = '/vo.france-grilles.fr/user/l/**larrabito/**mandelbrot/images/raw'
 
-Edit submit_ts_step1.py and look at the different sections (Job description, Transformation description). Then, update the following variables according to your dirac user nickname::
+according to your dirac nickname. In order to distinguish the data produced by the different students during the tutorial when using meta-data queries, we have also introduced a special "owner" meta-data that you should also update in the submit_ts_step%i.py (i=1,2,3)::
 
-  outputPath = '/vo.france-grilles.fr/user/l/**larrabito/**mandelbrot/images/raw'
-  metadata = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":"**larrabito**"} )
+    metadata = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":"**larrabito**"} )
 
-Submit the transformation::
+  **1. First transformation (step1)**::
 
-  python submit_ts_step1.py 
+  * Edit submit_ts_step1.py and look at the different sections (Job description, Transformation description).
+  * Submit the transformation::
 
-You will be prompted a name for the Transformation. For pratctical reasons during the hands-on session, prepend your 'initials' to the name of the transformation, e.g.::
+      python submit_ts_step1.py 
 
-  la_mandelbrot_prod
+  * You will be prompted a name for the Transformation. For pratctical reasons during the hands-on session, prepend your 'initials' to the name of the transformation, e.g.::
 
-Go to the TransformationMonitor on the web portal:
+      la_mandelbrot_prod
 
-  https://cctbdirac01.in2p3.fr/DIRAC/
+  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of other students). Click on the transformation and go to Action/Extend on the context menu. Here we you can choose of how many jobs your transformation will be composed of. Ib order to create the whole image, we need 21 jobs. So extend the transformation of 21. Onserve the status changes of the different columuns in the TransformationMonitor.
 
-You should see your transformation (and also those of other students). Click on the transformation and go to Action/Extend on the context menu. Here we you can choose of how many jobs your transformation will be composed of. Ib order to create the whole image, we need 21 jobs. So extend the transformation of 21. Onserve the status changes of the different columuns in the TransformationMonitor.
+  **2. Second transformation (step2)**::
 
+  You don't n
   
   
 
