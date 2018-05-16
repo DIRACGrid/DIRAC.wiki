@@ -30,7 +30,7 @@ Tutorial-specific information
 
 The pages below contain information specific to each tutorial:
 
-* `DIRAC User Workshop at CC-IN2P3 (Lyon, France), May 2018 <https://github.com/DIRACGrid/DIRAC/wiki/TutorialIHEP2013-11>`_
+* `DIRAC User Workshop at CC-IN2P3 (Lyon, France), May 2018 <https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial>`_
 
 * `DIRAC end-user tutorial at IHEP (Beijing, China), November 2013 <https://github.com/DIRACGrid/DIRAC/wiki/TutorialIHEP2013-11>`_
 
