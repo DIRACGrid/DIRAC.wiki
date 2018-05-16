@@ -23,15 +23,56 @@ Each job produce a merged_data_*.txt file.
 
 ## 2. Practical informations
 
-For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, install the DIRAC client following these instructions::
+For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, install the DIRAC client following the instructions in the following sections. The link to the web portal for Job and Transformation monitoring is:
+https://cctbdirac01.in2p3.fr/DIRAC/
+
+### 2.1 Client installation
 
     wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
-    python dirac-install.py -V FranceGrid -v
+    python dirac-install.py -r v6r19p20 -v
+    source bashrc (or source cshrc)
     dirac-proxy-init -x
-    dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server -e COMDIRAC -H yes -D no
-  
-Edit
+    dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
+    dirac-proxy-init 
 
-## 3. Create transformations
+### 2.2 Create the transformations
+
+Retrieve scripts for the transformation creation from::
+
+    git clone https://github.com/arrabito/DIRAC_TS_Tutorial
+
+Before creating the transformations you can submit a simple mandelbrot job and inspect the result::
+  
+   python submit_wms.py 200
+
+This is the kind of job that will be created by the first transformation. Now you can start creating the transformations to execute the workflow:
+
+**1. First transformation (step1)**::
+
+Edit submit_ts_step1.py and look at the different sections (Job description, Transformation description). Then, update the following variables according to your dirac user nickname::
+
+  outputPath = '/vo.france-grilles.fr/user/l/**larrabito/**mandelbrot/images/raw'
+  metadata = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":"**larrabito**"} )
+
+Submit the transformation::
+
+  python submit_ts_step1.py 
+
+You will be prompted a name for the Transformation. For pratctical reasons during the hands-on session, prepend your 'initials' to the name of the transformation, e.g.::
+
+  la_mandelbrot_prod
+
+Go to the TransformationMonitor on the web portal:
+
+  https://cctbdirac01.in2p3.fr/DIRAC/
+
+You should see your transformation (and also those of other students). Click on the transformation and go to Action/Extend on the context menu. Here we you can choose of how many jobs your transformation will be composed of. Ib order to create the whole image, we need 21 jobs. So extend the transformation of 21. Onserve the status changes of the different columuns in the TransformationMonitor.
+
+  
+  
+
+
+
+
 
    
