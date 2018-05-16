@@ -25,10 +25,10 @@ Each job produce a merged_data_*.txt file.
 
 For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, install the DIRAC client following these instructions::
 
-  wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
-  python dirac-install.py -V FranceGrid -v
-  dirac-proxy-init -x
-  dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server -e COMDIRAC -H yes -D no
+    wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
+    python dirac-install.py -V FranceGrid -v
+    dirac-proxy-init -x
+    dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server -e COMDIRAC -H yes -D no
   
 Edit
 
