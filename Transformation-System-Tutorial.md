@@ -1,6 +1,14 @@
 
 ## 1. Workflow description
 
+   You can user the commands below in any Unix machine to get your user credentials in the format and location expected by DIRAC::
+
+    mkdir -p $HOME/.globus
+    chmod 700 $HOME/.globus
+    openssl pkcs12 -in  $HOME/MyCertificate -clcerts -nokeys -out $HOME/.globus/usercert.pem
+    openssl pkcs12 -in  $HOME/MyCertificate -nocerts -out $HOME/.globus/userkey.pem
+    chmod 600 $HOME/.globus/usercert.pem $HOME/.globus/userkey.pem
+
 The workflow is based on the mandelbrot application to create images. The final result of the workflow execution is the production of a complete image of (7680, 4320) pixels. The workflow is composed of the following steps:
 
 1. The first transformation creates several jobs, each running the mandelbrot.py application to create part of the final image. Each job will run the application with the following parameters::
