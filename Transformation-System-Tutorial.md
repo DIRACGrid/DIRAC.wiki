@@ -50,7 +50,7 @@ Before creating the actual transformations you can submit a simple mandelbrot jo
   
     python submit_wms.py 1
 
-This is a similar job of those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that you can create the first 3 transformations all toghether, without waiting for the previous one to be completed. Only the last one, which removes all intermediate produced data, must be launched of course after the third transformation is completed. 
+This job is similar to those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that you can create the first 3 transformations all toghether, without waiting for the previous one to be completed. Only the last one, which removes all intermediate produced data, must be launched of course after the third transformation is completed. 
 *Note* that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._:
 
     ########################################
