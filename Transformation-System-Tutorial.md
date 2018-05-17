@@ -114,7 +114,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
 #### 2.2.5 Remove intermediate files
 
-  * Edit _submit_ts_step4.py_ and observe the `Type` and the `Body` of the transformation. In this case, no jobs are submitted to the WMS, but rather removal requests are submitted to the Request Management System.
+  * Edit `submit_ts_step4.py` and observe the `Type` and the `Body` of the transformation. In this case, no jobs are submitted to the WMS, but rather removal requests are submitted to the Request Management System.
 
   * Submit the transformation:
 
