@@ -62,13 +62,34 @@ according to your dirac nickname. In order to distinguish the data produced by t
 
   * You will be prompted a name for the Transformation. For pratctical reasons during the hands-on session, prepend your 'initials' to the name of the transformation, e.g.::
 
-        la_mandelbrot_prod
+        la_step1
 
   * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of other students). Click on the transformation and go to Action/Extend on the context menu. Here we you can choose of how many jobs your transformation will be composed of. Ib order to create the whole image, we need 21 jobs. So extend the transformation of 21. Onserve the status changes of the different columuns in the TransformationMonitor.
 
-  **2. Second transformation (step2)**::
+  **2. Second transformation (merging step)**::
 
-  You don't n
+  * Edit submit_ts_step2.py and observe how input data are attached to the transformation:
+
+     inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+     t.setFileMask(inputMetaquery) # catalog query is defined here
+
+  * Submit the transformation::
+
+        python submit_ts_step2.py 
+
+  **3. Third transformation (build final image step)**::
+
+  * Edit submit_ts_step3.py and observe how input data are attached to the transformation:
+
+       inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":"larrabito"} )
+       t.setFileMask(inputMetaquery) # catalog query is defined here
+
+     and which metadata are attached to the output data:
+
+       outputMetadata = json.dumps( {"application":"mandelbrot","image_type":"merged","owner":"larrabito"} )
+  * Submit the transformation::
+
+        python submit_ts_step3.py 
   
   
 
