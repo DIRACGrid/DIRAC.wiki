@@ -82,15 +82,7 @@ according to your dirac nickname. In order to distinguish the data produced by t
 
         python submit_ts_step2.py 
 
-  **4. Remove the intermediate files**::
-
-  * Edit submit_ts_step4.py and observe the Type and the Body of the transformation. In this case no jobs are submitted but rather removal requests to the Request Management System.
-
-  * Submit the transformation::
-
-        python submit_ts_step4.py 
-  
-    **3. Third transformation (build final image step)**::
+  **3. Third transformation (build final image step)**::
 
   * Edit submit_ts_step3.py and observe how input data are attached to the transformation:
 
@@ -103,6 +95,36 @@ according to your dirac nickname. In order to distinguish the data produced by t
   * Submit the transformation::
 
         python submit_ts_step3.py 
+
+  * Monitor the 3 transformations progress from the TransformationMonitor and browse the FileCatalog to look at the produced files
+
+     FC:/> ls /vo.france-grilles.fr/user/l/larrabito/mandelbrot/images/
+
+  * When the step 3 transformation is completed you can retrieve the final image:
+
+       dirac-dms-get-file /vo.france-grilles.fr/user/[initial]/[owner]/mandelbrot/images/final/merged_image.bmp
+
+  * Browse the FileCatalog
+
+  **4. Remove the intermediate files**::
+
+  * Edit submit_ts_step4.py and observe the Type and the Body of the transformation. In this case no jobs are submitted but rather removal requests to the Request Management System.
+
+  * Submit the transformation::
+
+        python submit_ts_step4.py 
+
+  **5. Retrieve the final image
+
+   * Retrieve the final image: 
+
+ 
+
+
+  
+
+
+
 
 
 
