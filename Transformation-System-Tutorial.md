@@ -5,7 +5,8 @@ The workflow to be executed in this tutorial is based on the _mandelbrot_ applic
 
 https://github.com/bregeon/mandel4ts
 
-The workflow is composed of several steps and the final result is a bitmap image of size (7680, 4320) pixels. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps:
+The workflow is composed of several steps and the final result is a bitmap image of size (7680, 4320) pixels. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps.
+
   **1.** The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4320 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
 
     ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
