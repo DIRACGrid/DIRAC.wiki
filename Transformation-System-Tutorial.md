@@ -1,6 +1,8 @@
-This tutorial illustrates how the Transformation System can be used to  the main concepts to use the Transforma 
+This tutorial illustrates how the Transformation System can be used to execute a workflow composed of several steps, in a fully data-driven manner. The workflow used for this tutorial (see section 1.) is relatively simple, but more complex workflows can be handled, applying the same main concepts. This tutorial is a practical user-oriented guide, while for a more detailed description of the Transformation System architecture, service installation and other usage examples, we suggest to read the following documentaion:
 
 http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
+
+In section 2., you wil find all practical instructions to follow the tutorial.
 
 ## 1. Workflow description
 
@@ -30,7 +32,7 @@ Each job produces a `merged_data_*.txt` file.
 
 ## 2. Practical informations
 
-For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, follow the instructions below. The link to the web portal for Job and Transformation monitoring is:
+For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, make sure that you are correctly registered (contact the admins before to the tutorial session). Then, follow the instructions below. The link to the web portal for Job and Transformation monitoring is:
 
 https://cctbdirac01.in2p3.fr/DIRAC/
 
@@ -77,7 +79,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
         la_trans_step1
 
-  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in Submitted Status_, you can also click on _Show Jobs_ to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
+  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
 
 #### 2.2.2 Image slices merging
 
