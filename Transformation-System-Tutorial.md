@@ -2,7 +2,7 @@ This tutorial illustrates how the Transformation System can be used to execute a
 
 http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
 
-In section 2., you wil find all practical instructions to follow the tutorial.
+In section 2., you wil find all practical instructions needed for the tutorial.
 
 ## 1. Workflow description
 
