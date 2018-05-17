@@ -1,13 +1,16 @@
 
 ## 1. Workflow description
 
-The workflow is based on the mandelbrot application to create bitmap images. The final result of the workflow execution is the production of a complete image of (7680, 4320) pixels. The workflow is composed of the following steps:
+The workflow to be executed in this tutorial is based on the mandelbrot application to create bitmap images:
 
-  1. The first transformation creates several jobs, each running the mandelbrot.py application to create part of the final image. Each job will run the application with the following parameters::
+https://github.com/bregeon/mandel4ts
 
-    ./mandelbrot.py -P 0.0005 -M 1000 -L $l -N 200
+The workflow is composed of several steps and the final result is a bitmap image of size (7680, 4320) pixels. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps:
+  1. The first transformation (image production) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4320 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter -L, which varies from 1 to 21 ( 00i = 1,2,,..,21):
 
-where $l is the first line of the image. Each job will produce 200 lines of the complete image, starting from the line specified by the $l parameter. In order to produce the complete image (4320 lines), it's necessary to launch 21 jobs. Each job produce a data_$l.txt file. 
+    ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
+
+Each job produce a data_00i*200.txt file which is saved on the Catalog.  
 
   2. The second transformation merges the results of the first transformation grouping files by 7 and producing 3 merged files::
 
@@ -114,9 +117,6 @@ according to your dirac nickname. In order to distinguish the data produced by t
 
         python submit_ts_step4.py 
 
-  **5. Retrieve the final image
-
-   * Retrieve the final image: 
 
  
 
