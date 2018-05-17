@@ -14,19 +14,20 @@ Each job produces a data_00i*200.txt file which is saved on the Catalog.
 
   2. The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
 
-      ./merge_data.py 
+    ./merge_data.py 
 
 Each job produces a merged_data_*.txt file.
 
   3. The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
 
-      ./build_merged_img.py
+    ./build_merged_img.py
 
   4. Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
 
 ## 2. Practical informations
 
 For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, follow the instructions below. The link to the web portal for Job and Transformation monitoring is:
+
 https://cctbdirac01.in2p3.fr/DIRAC/
 
 ### 2.1 Client installation
@@ -38,28 +39,25 @@ https://cctbdirac01.in2p3.fr/DIRAC/
     dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
     dirac-proxy-init 
 
-### 2.2 Create the transformations
+### 2.2 Transformations creation and monitoring
 
-Retrieve scripts for the transformation creation from::
+Retrieve the scripts to create the different transformations from:
 
     git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
-Before creating the transformations you can submit a simple mandelbrot job and inspect the result:
+Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result:
   
-   python submit_wms.py 1
+    python submit_wms.py 1
 
-This is a similar job of those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that you can create the first 3 transformations togheter without waiting for the previous ones to be completed. Only the last one, which remove all intermediate produced data, must be launched of course after the third transformation is completed. *Note* that before creating the 4 transformations, you should slightly customize the submission scripts with your 'dirac user name', e.g.:
+This is a similar job of those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that you can create the first 3 transformations all toghether, without waiting for the previous one to be completed. Only the last one, which removes all intermediate produced data, must be launched of course after the third transformation is completed. 
+*Note* that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._:
 
     ########################################
     # Modify here with your dirac username 
     owner = 'larrabito'
     ########################################
 
-since this is used for your output path and also for the owner metadata.
-
-according to your dirac nickname. In order to distinguish the data produced by the different students during the tutorial when using meta-data queries, we have also introduced a special "owner" meta-data that you should also update in the submit_ts_step%i.py (i=1,2,3)::
-
-      metadata = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":"**larrabito**"} )
+This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the Catalog queries associated to the transformations.
 
   **1. First transformation (step1)**::
 
