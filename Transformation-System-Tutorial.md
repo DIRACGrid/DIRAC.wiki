@@ -17,7 +17,7 @@ Each job produces a `data_00i*200.txt` file which is saved on the File Catalog.
 
     ./merge_data.py 
 
-Each job produces a merged_data_*.txt file.
+Each job produces a `merged_data_*.txt` file.
 
   **3.** The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
 
