@@ -37,7 +37,7 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 ### 2.1 Client installation
 
     wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
-    python dirac-install.py -r v6r19p20 -v
+    python dirac-install.py -r v6r19p20 -v --no-lcg-bundle
     source bashrc (or source cshrc)
     dirac-proxy-init -x
     dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
