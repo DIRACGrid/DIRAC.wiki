@@ -41,13 +41,18 @@ Retrieve scripts for the transformation creation from::
 
     git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
-Before creating the transformations you can submit a simple mandelbrot job and inspect the result::
+Before creating the transformations you can submit a simple mandelbrot job and inspect the result:
   
-   python submit_wms.py 200
+   python submit_wms.py 1
 
-This is the kind of job that will be created by the first transformation. Now you can start creating the transformations to execute the workflow. Note that you can create all transformations togheter without waiting for the previous ones to be completed. Before creating the 4 transformations, you should slightly customize the submission scripts, in order to set the correct outputPath for your data. Edit the submit_ts_step%d.py script for steps: 1,2,3 and set::
+This is a similar job of those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that you can create the first 3 transformations togheter without waiting for the previous ones to be completed. Only the last one, which remove all intermediate produced data, must be launched of course after the third transformation is completed. *Note* that before creating the 4 transformations, you should slightly customize the submission scripts with your 'dirac user name', e.g.:
 
-      outputPath = '/vo.france-grilles.fr/user/l/**larrabito/**mandelbrot/images/raw'
+    ########################################
+    # Modify here with your dirac username 
+    owner = 'larrabito'
+    ########################################
+
+since this is used for your output path and also for the owner metadata.
 
 according to your dirac nickname. In order to distinguish the data produced by the different students during the tutorial when using meta-data queries, we have also introduced a special "owner" meta-data that you should also update in the submit_ts_step%i.py (i=1,2,3)::
 
@@ -77,7 +82,15 @@ according to your dirac nickname. In order to distinguish the data produced by t
 
         python submit_ts_step2.py 
 
-  **3. Third transformation (build final image step)**::
+  **4. Remove the intermediate files**::
+
+  * Edit submit_ts_step4.py and observe the Type and the Body of the transformation. In this case no jobs are submitted but rather removal requests to the Request Management System.
+
+  * Submit the transformation::
+
+        python submit_ts_step4.py 
+  
+    **3. Third transformation (build final image step)**::
 
   * Edit submit_ts_step3.py and observe how input data are attached to the transformation:
 
@@ -90,8 +103,6 @@ according to your dirac nickname. In order to distinguish the data produced by t
   * Submit the transformation::
 
         python submit_ts_step3.py 
-  
-  
 
 
 
