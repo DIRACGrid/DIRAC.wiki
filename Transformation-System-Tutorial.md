@@ -6,23 +6,23 @@ The workflow to be executed in this tutorial is based on the _mandelbrot_ applic
 https://github.com/bregeon/mandel4ts
 
 The workflow is composed of several steps and the final result is a bitmap image of size (7680, 4320) pixels. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps:
-  1. The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4320 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter -L, which varies from 1 to 21:
+  **1.** The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4320 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter -L, which varies from 1 to 21:
 
     ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
 Each job produces a data_00i*200.txt file which is saved on the Catalog.  
 
-  2. The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
+  **2.** The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
 
     ./merge_data.py 
 
 Each job produces a merged_data_*.txt file.
 
-  3. The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
+  **3.** The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
 
     ./build_merged_img.py
 
-  4. Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
+  **4.** Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
 
 ## 2. Practical informations
 
@@ -59,27 +59,27 @@ This is a similar job of those that will be created by the first transformation.
 
 This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the Catalog queries associated to the transformations.
 
-  **1. First transformation (step1)**::
+  **1. Image slices production**::
 
-  * Edit submit_ts_step1.py and look at the different sections (Job description, Transformation description).
-  * Submit the transformation::
+  * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission).
+  * Submit the transformation:
 
         python submit_ts_step1.py 
 
-  * You will be prompted a name for the Transformation. For pratctical reasons during the hands-on session, prepend your 'initials' to the name of the transformation, e.g.::
+  * You will be prompted a name for the transformation. For practical reasons during the tutorial session, prepend your 'initials' to the name of the transformation, _e.g._:
 
-        la_step1
+        la_trans_step1
 
-  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of other students). Click on the transformation and go to Action/Extend on the context menu. Here we you can choose of how many jobs your transformation will be composed of. Ib order to create the whole image, we need 21 jobs. So extend the transformation of 21. Onserve the status changes of the different columuns in the TransformationMonitor.
+  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation.
 
-  **2. Second transformation (merging step)**::
+  **2. Image slices merging**::
 
-  * Edit submit_ts_step2.py and observe how input data are attached to the transformation:
+  * Edit `submit_ts_step2.py` and observe how input data are attached to the transformation:
 
      inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
-     t.setFileMask(inputMetaquery) # catalog query is defined here
+     t.setFileMask(inputMetaquery)
 
-  * Submit the transformation::
+  * Submit the transformation:
 
         python submit_ts_step2.py 
 
