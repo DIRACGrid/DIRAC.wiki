@@ -10,7 +10,7 @@ The workflow is composed of several steps and the final result is a bitmap image
 
     ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
-Each job produces a data_00i*200.txt file which is saved on the Catalog.  
+Each job produces a data_00i*200.txt file which is saved on the File Catalog.  
 
   **2.** The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
 
@@ -57,11 +57,14 @@ This is a similar job of those that will be created by the first transformation.
     owner = 'larrabito'
     ########################################
 
-This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the Catalog queries associated to the transformations.
+This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformations.
 
-  **1. Image slices production**::
+  **1. Image slices production**
 
-  * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission).
+  * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission). Observe the metadata characterising the output data:
+
+        outputMetadata = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+
   * Submit the transformation:
 
         python submit_ts_step1.py 
@@ -70,50 +73,53 @@ This is simply necessary to distiniguish the data produced by the different part
 
         la_trans_step1
 
-  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation.
+  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in Submitted Status_, you can also click on _Show Jobs_ to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
 
-  **2. Image slices merging**::
+  **2. Image slices merging**
 
   * Edit `submit_ts_step2.py` and observe how input data are attached to the transformation:
 
-     inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
-     t.setFileMask(inputMetaquery)
+        inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+        t.setFileMask(inputMetaquery)
+
+     and which metadata are attached to the output data.
 
   * Submit the transformation:
 
         python submit_ts_step2.py 
 
-  **3. Third transformation (build final image step)**::
+  **3. Image building**
 
-  * Edit submit_ts_step3.py and observe how input data are attached to the transformation:
+  * Edit `submit_ts_step3.py` and observe how input data are attached to the transformation:
 
-       inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":"larrabito"} )
-       t.setFileMask(inputMetaquery) # catalog query is defined here
+        inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+        t.setFileMask(inputMetaquery) 
 
-     and which metadata are attached to the output data:
+     and which metadata are attached to the output data.
 
-       outputMetadata = json.dumps( {"application":"mandelbrot","image_type":"merged","owner":"larrabito"} )
-  * Submit the transformation::
+  * Submit the transformation:
 
         python submit_ts_step3.py 
 
-  * Monitor the 3 transformations progress from the TransformationMonitor and browse the FileCatalog to look at the produced files
+  **4. Monitoring**
 
-     FC:/> ls /vo.france-grilles.fr/user/l/larrabito/mandelbrot/images/
+  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You can also browse the File Catalog to look at your produced files:
 
-  * When the step 3 transformation is completed you can retrieve the final image:
+        FC:/> ls /vo.france-grilles.fr/user/l/larrabito/mandelbrot/images/
 
-       dirac-dms-get-file /vo.france-grilles.fr/user/[initial]/[owner]/mandelbrot/images/final/merged_image.bmp
+  * When the _Image building_ transformation (step 3) is completed you can retrieve the final image:
 
-  * Browse the FileCatalog
+        dirac-dms-get-file /vo.france-grilles.fr/user/[initial]/[owner]/mandelbrot/images/final/merged_image.bmp
 
-  **4. Remove the intermediate files**::
+  **5. Remove the intermediate files**
 
-  * Edit submit_ts_step4.py and observe the Type and the Body of the transformation. In this case no jobs are submitted but rather removal requests to the Request Management System.
+  * Edit _submit_ts_step4.py_ and observe the `Type` and the `Body` of the transformation. In this case, no jobs are submitted to the WMS, but rather removal requests are submitted to the Request Management System.
 
-  * Submit the transformation::
+  * Submit the transformation:
 
         python submit_ts_step4.py 
+
+  * When this transformation is completed (all tasks 'Done'), check the File Catalog again.
 
 
  
