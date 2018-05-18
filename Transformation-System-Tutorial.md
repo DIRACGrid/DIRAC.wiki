@@ -14,7 +14,7 @@ The workflow is composed of several steps and the final result is a nice black a
 
   **1.** The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4200 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
 
-`./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200`
+        ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
 where:
 * P is the "precision"
@@ -26,13 +26,13 @@ Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Cat
 
   **2.** The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
 
-`./merge_data.py `
+        ./merge_data.py
 
 Each job produces a `merged_data_*.txt` file.
 
   **3.** The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
 
-`./build_merged_img.py`
+        ./build_merged_img.py
 
   **4.** Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
 
@@ -46,18 +46,18 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 
 * Retrieve the tutorial material from:
 
-`git clone https://github.com/arrabito/DIRAC_TS_Tutorial`
+        git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
 * Convert the .p12 user certificate that you have received using the `dirac-cert-convert.sh` script
 
 * Install the dirac client:
 
-`    wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py`
-    `python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC`
-    `source bashrc (or source cshrc)`
-    `dirac-proxy-init -x`
-    `dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server `
-    `dirac-proxy-init `
+    wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
+    python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC
+    source bashrc (or source cshrc)
+    dirac-proxy-init -x
+    dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server
+    dirac-proxy-init
 
 * In order to use COMDIRAC, you should customize the `dcommands.conf` file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC))
 
@@ -65,7 +65,7 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 
 Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result:
   
-`python submit_wms.py 1`
+    python submit_wms.py 1
 
 This job is similar to those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that thanks to the **data-driven** mechanism, you can create the first 3 transformations all toghether, without waiting for the previous one to be completed. Only the last one, which removes all intermediate produced data, must be launched of course after the third transformation is completed (all tasks 'Done'). 
 **Note** that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._:
@@ -81,11 +81,11 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission). Observe the metadata characterising the output data:
 
-`outputMetadata = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )`
+        outputMetadata = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )
 
   * Submit the transformation:
 
-`python submit_ts_step1.py `
+        python submit_ts_step1.py
 
   * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
 
@@ -93,27 +93,27 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Edit `submit_ts_step2.py` and observe how input data are attached to the transformation:
 
-`        inputMetaquery = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )`
-        `t.setFileMask(inputMetaquery)`
+        inputMetaquery = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )
+        t.setFileMask(inputMetaquery)
 
      and which metadata are attached to the output data.
 
   * Submit the transformation:
 
-`        python submit_ts_step2.py `
+        python submit_ts_step2.py 
 
 #### 2.2.3 Image building
 
   * Edit `submit_ts_step3.py` and observe how input data are attached to the transformation:
 
-`        inputMetaquery = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":1400, "owner":owner} )`
-        `t.setFileMask(inputMetaquery) `
+        inputMetaquery = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":1400, "owner":owner} )
+        t.setFileMask(inputMetaquery) 
 
      and which metadata are attached to the output data.
 
   * Submit the transformation:
 
-`        python submit_ts_step3.py `
+        python submit_ts_step3.py 
 
 #### 2.2.4 Monitoring and result retrieval
 
@@ -121,20 +121,20 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Browse the File Catalog to look at your produced files (using COMDIRAC or directly the File Catalog client):
 
-`        dls mandelbrot/images/`
+        dls mandelbrot/images/
 
   * Observe the metadata associated to your produced files:
 
-`        dmeta ls mandelbrot/images/raw`
-        `!image_width : 7680`
-        `!image_height : 200`
-        `!application : mandelbrot`
-        `!owner : user02`
-        `!image_format : ascii`
+        dmeta ls mandelbrot/images/raw
+        !image_width : 7680
+        !image_height : 200
+        !application : mandelbrot
+        !owner : user02
+        !image_format : ascii
 
   * When the _Image building_ transformation (step 3) is completed you can retrieve the final image:
 
-`        dget mandelbrot/images/final/merged_image.bmp`
+        dget mandelbrot/images/final/merged_image.bmp
 
 #### 2.2.5 Remove intermediate files
 
@@ -142,7 +142,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Submit the transformation:
 
-`        python submit_ts_step4.py `
+        python submit_ts_step4.py 
 
   * When this transformation is completed (all tasks 'Done'), check the File Catalog again.
 
