@@ -42,7 +42,7 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 
     git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
-* Convert the .p12 user certificate that you have received using the `dirac-cert-convert.sh` script. 
+* Convert the .p12 user certificate that you have received using the `dirac-cert-convert.sh` script
 
 * Install the dirac client:
 
@@ -53,7 +53,7 @@ https://cctbdirac01.in2p3.fr/DIRAC/
     dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
     dirac-proxy-init 
 
-* In order to use COMDIRAC, you should customize the `dcommands.conf` file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC)).
+* In order to use COMDIRAC, you should customize the `dcommands.conf` file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC))
 
 ### 2.2 Transformations creation and monitoring
 
@@ -120,9 +120,11 @@ This is simply necessary to distiniguish the data produced by the different part
   * Observe the metadata associated to your produced files:
 
         dmeta ls mandelbrot/images/raw
-        image_type=raw
-        application=mandelbrot
-        owner=user02 
+        !image_width : 7680
+       !image_height : 200
+        !application : mandelbrot
+              !owner : user02
+       !image_format : ascii
 
   * When the _Image building_ transformation (step 3) is completed you can retrieve the final image:
 
