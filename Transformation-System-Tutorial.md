@@ -51,6 +51,8 @@ Convert the .p12 user certificate that you have received using the `dirac-cert-c
     dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
     dirac-proxy-init 
 
+In order to use COMDIRAC, you should customize the dcommands.conf file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC).
+
 ### 2.2 Transformations creation and monitoring
 
 Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result:
@@ -107,9 +109,11 @@ This is simply necessary to distiniguish the data produced by the different part
 
 #### 2.2.4 Monitoring
 
-  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You can also browse the File Catalog to look at your produced files:
+  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You can also browse the File Catalog to look at your produced files using COMDIRAC or directly the File Catalog client:
 
-        FC:/> ls /vo.france-grilles.fr/user/l/larrabito/mandelbrot/images/
+        dls mandelbrot/images/
+        or:
+        FC:/> ls /vo.france-grilles.fr/user/u/user02/mandelbrot/images/
 
   * When the _Image building_ transformation (step 3) is completed you can retrieve the final image:
 
