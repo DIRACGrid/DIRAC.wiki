@@ -75,7 +75,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission). Observe the metadata characterising the output data:
 
-        outputMetadata = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+        outputMetadata = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )
 
   * Submit the transformation:
 
@@ -87,7 +87,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Edit `submit_ts_step2.py` and observe how input data are attached to the transformation:
 
-        inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+        inputMetaquery = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )
         t.setFileMask(inputMetaquery)
 
      and which metadata are attached to the output data.
@@ -100,7 +100,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Edit `submit_ts_step3.py` and observe how input data are attached to the transformation:
 
-        inputMetaquery = json.dumps( {"application":"mandelbrot","image_type":"raw","owner":owner} )
+        inputMetaquery = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":1400, "owner":owner} )
         t.setFileMask(inputMetaquery) 
 
      and which metadata are attached to the output data.
