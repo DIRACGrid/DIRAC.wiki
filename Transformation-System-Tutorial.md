@@ -38,7 +38,11 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 
 ### 2.1 Client installation
 
-Convert the .p12 user certificate that you have received using the attached script. Then install the dirac client:
+Retrieve the tutorial material from:
+
+    git clone https://github.com/arrabito/DIRAC_TS_Tutorial
+
+Convert the .p12 user certificate that you have received using the `dirac-cert-convert.sh` script. Then install the dirac client:
 
     wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
     python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC
@@ -49,10 +53,6 @@ Convert the .p12 user certificate that you have received using the attached scri
 
 ### 2.2 Transformations creation and monitoring
 
-Retrieve the scripts to create the different transformations from:
-
-    git clone https://github.com/arrabito/DIRAC_TS_Tutorial
-
 Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result:
   
     python submit_wms.py 1
@@ -61,8 +61,8 @@ This job is similar to those that will be created by the first transformation. N
 **Note** that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._:
 
     ########################################
-    # Modify here with your dirac username 
-    owner = 'larrabito'
+    # Modify here with your username 
+    owner = 'user02'
     ########################################
 
 This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformations.
