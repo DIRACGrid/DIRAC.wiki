@@ -121,10 +121,10 @@ This is simply necessary to distiniguish the data produced by the different part
 
         dmeta ls mandelbrot/images/raw
         !image_width : 7680
-       !image_height : 200
+        !image_height : 200
         !application : mandelbrot
-              !owner : user02
-       !image_format : ascii
+        !owner : user02
+        !image_format : ascii
 
   * When the _Image building_ transformation (step 3) is completed you can retrieve the final image:
 
