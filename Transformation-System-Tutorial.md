@@ -54,12 +54,12 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 
 * Install the dirac client:
 
-    wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
-    python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC
-    source bashrc (or source cshrc)
-    dirac-proxy-init -x
-    dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server
-    dirac-proxy-init
+        wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
+        python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC
+        source bashrc (or source cshrc)
+        dirac-proxy-init -x
+        dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server
+        dirac-proxy-init
 
 * In order to use COMDIRAC, you should customize the `dcommands.conf` file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC))
 
