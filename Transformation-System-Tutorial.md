@@ -28,11 +28,13 @@ Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Cat
 
         ./merge_data.py
 
-Each job produces a `merged_data_*.txt` file.
+Input files are automatically downloaded at the beginning of each job, and the application merges all files available in the current directory. Each job produces a `merged_data_*.txt` file.
 
   **3.** The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
 
         ./build_merged_img.py
+
+Input files are automatically downloaded at the beginning of each job, and the application builds an image from all files available in the current directory. The output image is in bitmap format.
 
   **4.** Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
 
