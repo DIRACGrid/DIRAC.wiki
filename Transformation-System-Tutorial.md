@@ -77,10 +77,6 @@ This is simply necessary to distiniguish the data produced by the different part
 
         python submit_ts_step1.py 
 
-  * You will be prompted a name for the transformation. For practical reasons during the tutorial session, prepend your 'initials' to the name of the transformation, _e.g._:
-
-        la_trans_step1
-
   * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no jobs are associated yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
 
 #### 2.2.2 Image slices merging
