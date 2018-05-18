@@ -7,9 +7,8 @@ In section 2., you wil find all practical instructions needed for the tutorial.
 ## 1. Workflow description
 
 The workflow to be executed in this tutorial is based on the _mandelbrot_ application to create bitmap images of a Mandelbrot set:
-
-https://github.com/bregeon/mandel4ts
-https://en.wikipedia.org/wiki/Mandelbrot_set
+* https://github.com/bregeon/mandel4ts 
+* https://en.wikipedia.org/wiki/Mandelbrot_set
 
 The workflow is composed of several steps and the final result is a nice black and white bitmap image of size (7680, 4200) pixels representing a Mandelbrot set. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps.
 
