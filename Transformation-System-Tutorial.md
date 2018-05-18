@@ -111,15 +111,22 @@ This is simply necessary to distiniguish the data produced by the different part
 
 #### 2.2.4 Monitoring
 
-  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You can also browse the File Catalog to look at your produced files using COMDIRAC or directly the File Catalog client:
+  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). 
+
+  * Browse the File Catalog to look at your produced files (using COMDIRAC or directly the File Catalog client):
 
         dls mandelbrot/images/
-        or:
-        FC:/> ls /vo.france-grilles.fr/user/u/user02/mandelbrot/images/
+
+  * Observe the metadata associated to your produced files:
+
+        dmeta ls mandelbrot/images/raw
+        image_type=raw
+        application=mandelbrot
+        owner=user02 
 
   * When the _Image building_ transformation (step 3) is completed you can retrieve the final image:
 
-        dirac-dms-get-file /vo.france-grilles.fr/user/[initial]/[owner]/mandelbrot/images/final/merged_image.bmp
+        dget mandelbrot/images/final/merged_image.bmp
 
 #### 2.2.5 Remove intermediate files
 
