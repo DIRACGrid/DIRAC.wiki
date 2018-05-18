@@ -109,7 +109,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
         python submit_ts_step3.py 
 
-#### 2.2.4 Monitoring
+#### 2.2.4 Monitoring and result retrieval
 
   * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). 
 
