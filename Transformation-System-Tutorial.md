@@ -16,7 +16,7 @@ The workflow is composed of several steps and the final result is a nice black a
 
     ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
-Each job produces a `data_00i*200.txt` file which is saved on the File Catalog.  
+Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Catalog.  
 
   **2.** The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
 
