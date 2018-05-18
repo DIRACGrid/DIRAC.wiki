@@ -38,11 +38,13 @@ https://cctbdirac01.in2p3.fr/DIRAC/
 
 ### 2.1 Client installation
 
-Retrieve the tutorial material from:
+* Retrieve the tutorial material from:
 
     git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
-Convert the .p12 user certificate that you have received using the `dirac-cert-convert.sh` script. Then install the dirac client:
+* Convert the .p12 user certificate that you have received using the `dirac-cert-convert.sh` script. 
+
+* Install the dirac client:
 
     wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
     python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC
@@ -51,7 +53,7 @@ Convert the .p12 user certificate that you have received using the `dirac-cert-c
     dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
     dirac-proxy-init 
 
-In order to use COMDIRAC, you should customize the dcommands.conf file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC).
+* In order to use COMDIRAC, you should customize the `dcommands.conf` file and copy it in your `$HOME/.dirac` directory (see [COMDIRAC](https://github.com/DIRACGrid/COMDIRAC)).
 
 ### 2.2 Transformations creation and monitoring
 
