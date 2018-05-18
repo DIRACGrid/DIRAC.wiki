@@ -10,9 +10,9 @@ The workflow to be executed in this tutorial is based on the _mandelbrot_ applic
 
 https://github.com/bregeon/mandel4ts
 
-The workflow is composed of several steps and the final result is a bitmap image of size (7680, 4320) pixels. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps.
+The workflow is composed of several steps and the final result is a bitmap image of size (7680, 4200) pixels. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps.
 
-  **1.** The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4320 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
+  **1.** The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4200 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
 
     ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
@@ -32,14 +32,16 @@ Each job produces a `merged_data_*.txt` file.
 
 ## 2. Practical informations
 
-For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, make sure that you are correctly registered (contact the admins before to the tutorial session). Then, follow the instructions below. The link to the web portal for Job and Transformation monitoring is:
+For this tutorial we will use a Testbed DIRAC instance. In order to access to this instance, you should install on your client and on your browser the user certificate that you have received at the beginning of the tutorial. Then, follow the instructions below. The link to the web portal for Job and Transformation monitoring is:
 
 https://cctbdirac01.in2p3.fr/DIRAC/
 
 ### 2.1 Client installation
 
+Convert the .p12 user certificate that you have received using the attached script. Then install the dirac client:
+
     wget --no-check-certificate https://github.com/DIRACGrid/DIRAC/raw/master/Core/scripts/dirac-install.py
-    python dirac-install.py -r v6r19p20 -v --no-lcg-bundle
+    python dirac-install.py -r v6r19p20 -v --no-lcg-bundle -e COMDIRAC
     source bashrc (or source cshrc)
     dirac-proxy-init -x
     dirac-configure -S Dirac-Test -C dips://cctbdirac01.in2p3.fr:9135/Configuration/Server 
