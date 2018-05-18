@@ -119,7 +119,7 @@ This is simply necessary to distiniguish the data produced by the different part
 
 #### 2.2.4 Monitoring and result retrieval
 
-  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). 
+  * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You may need to increase the number of transformation shown per page (25 by default) and/or reorder the table by id, so that newer transformation with higher ids are shown at the top.
 
   * Browse the File Catalog to look at your produced files (using COMDIRAC or directly the File Catalog client):
 
