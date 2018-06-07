@@ -1,3 +1,29 @@
+# (in test) v14r2 (x86_64-centos7-gcc62-opt, x86_64-slc6-gcc49-opt)
+
+arc : 15.03.14  
+canl : 2.2.8   
+cream : 1.16.2  
+davix : 0.6.7  
+dcap : 2.47.12  
+dm-util : 1.16.0-2  
+DPM : 1.9.2  
+epel : 20180129  
+FTS : 2.2.9 (not for centos7)  
+FTS3 : 3.7.8  
+gfal : 1.16.0-1  (not for centos7)  
+gfal2 : 2.15.4  
+gridftp-ifce : 2.3.1-1  
+gridsite : 2.3.4  
+htcondor : 8.6.9  
+is-ifce : 1.15.0-0  
+lcg-dm-common : 1.9.2  
+LFC : 1.8.11  
+mjf : 0.0.2-2  
+srm-ifce : 1.24.3   
+voms : 2.0.14  
+WMS : 3.6.2  (not centos7)  
+xrootd : 4.8.3  
+
 # (in test) v14r1 (x86_64-centos7-gcc62-opt, x86_64-slc6-gcc49-opt)
 
 arc : 15.03.14  
