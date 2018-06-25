@@ -19,6 +19,12 @@ Jobs parameters on ElasticSearch backend
 **TransformationSystem**
 ========================
 
+RequestTaskAgent
+----------------
+
+The RequestTaskAgent no longer sets the *shifterProxy* by default. If you need it you should set it explicitly in the Agent's configuration.
+
+
 MultiVO Support for WorkflowTaskAgent and RequestTaskAgent
 ----------------------------------------------------------
 
