@@ -1,3 +1,4 @@
+Note: I left some material that mainly shows the difference between single and multi-VO DIRAC in this config file, so it is evident how you target one specific VO (skatelescope.eu). 
 ```
 DIRAC
 {
