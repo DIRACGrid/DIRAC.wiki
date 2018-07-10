@@ -13,6 +13,9 @@ Install the service (still in the dirac-admin-sysadmin-cli):
 ```
 install service Transformation TransformationManager
 ```
+### Configuration
+
+
 And now all the agents:
 ```
 install agent Transformation TransformationAgent
