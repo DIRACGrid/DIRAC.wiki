@@ -32,7 +32,8 @@ If you want to run the example you need to index the metadata fields first. For 
 ```
 dirac-dms-filecatalog-cli
 FC: > meta index -d owner string
-FC: >
-FC: >
-FC: >
+FC: > meta index -d application string
+FC: > meta index -d image_format string 
+FC: > meta index -d image_width int
+FC: > meta index -d image_height int
 ``` 
