@@ -13,8 +13,6 @@ Install the service (still in the dirac-admin-sysadmin-cli):
 ```
 install service Transformation TransformationManager
 ```
-### Configuration
-
 
 And now all the agents:
 ```
@@ -25,3 +23,6 @@ install agent Transformation MCExtensionAgent
 install agent Transformation TransformationCleaningAgent
 install agent Transformation InputDataAgent
 ```
+
+### Configuration
+Here is an extract from the DIRAC config that made it work in the end.
