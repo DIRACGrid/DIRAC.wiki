@@ -1,0 +1,1 @@
+This page explains how to setup a transformation system on your DIRAC server that allows users to run the tutorial.
