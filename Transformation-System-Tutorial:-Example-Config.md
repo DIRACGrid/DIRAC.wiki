@@ -167,7 +167,6 @@ Registry
       Properties += Operator
     }
    }
-  }
   VO
   {
     gridpp
