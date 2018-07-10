@@ -25,4 +25,14 @@ install agent Transformation InputDataAgent
 ```
 
 ### Configuration
-Here is an extract from the DIRAC config that made it work in the end.
+[Here](https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial:-Example-Config) is an extract from the DIRAC config that made it work in the end.
+
+### Preparing the database
+If you want to run the example you need to index the metadata fields first. For the tutorial it is important that you index the directories and not the files:
+```
+dirac-dms-filecatalog-cli
+FC: > meta index -d owner string
+FC: >
+FC: >
+FC: >
+``` 
