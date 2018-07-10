@@ -2,7 +2,7 @@ This tutorial illustrates how the Transformation System can be used to execute a
 
 http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
 
-In section 2., you wil find all practical instructions needed for the tutorial.
+In section 2., you will find all practical instructions needed for the tutorial.
 
 ## 1. Workflow description
 
@@ -148,6 +148,8 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * When this transformation is completed (all tasks 'Done'), check the File Catalog again.
 
+## 3. Setting up your own server to run this tutorial on
+ This is shown on [this](https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial:-Setting-up-the-server) page.
 
  
 
