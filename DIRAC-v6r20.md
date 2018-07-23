@@ -74,6 +74,8 @@ Operations
 }
 ```
 
+You should also remove mentions of "SpaceTokenOccupancy" related actions from the `/Operations/Defaults/ResourceStatus/PolicyActions/` section.
+
 
 **DataManagementSystem**
 ========================
