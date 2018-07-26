@@ -248,3 +248,11 @@ More information can be found in
  * PR: https://github.com/DIRACGrid/DIRAC/pull/3723/
  * Issue: https://github.com/DIRACGrid/DIRAC/issues/3695
  * the documentation https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/Transformation/index.html#multi-vo-configuration  (once the PR was merged)
+
+**TransformationSystem** (v6r20p6)
+==================================
+
+TransformationCleaningAgent
+---------------------------
+The default value for the shifterProxy (DataManager) as removed. By default the agent now uses the author of the transformation for cleanup to enable easy multi VO support.
+
