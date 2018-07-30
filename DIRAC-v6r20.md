@@ -249,7 +249,7 @@ More information can be found in
  * Issue: https://github.com/DIRACGrid/DIRAC/issues/3695
  * the documentation https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/Transformation/index.html#multi-vo-configuration  (once the PR was merged)
 
-**TransformationSystem** (v6r20p6)
+**TransformationSystem** (v6r20p7)
 ==================================
 
 TransformationCleaningAgent
