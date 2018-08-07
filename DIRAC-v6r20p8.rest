@@ -4,7 +4,7 @@ DataManagement System
 FTS3DB database
 ===============
 
-New index is required in the FTS3DB database. Add it with the following command:::
+New index is required in the FTS3DB database. Add it with the following command::
 
   USE FTS3DB;
   ALTER TABLE Operations ADD INDEX('rmsOpID');
