@@ -3,8 +3,11 @@
 
 PR https://github.com/DIRACGrid/DIRAC/pull/3701 merges the ObjectLoaders and TypeLoaders used in AccountingSystem and MonitoringSystem into a single one. Pay attention in case you use them.
 
+```sql
+alter table `ac_key_LHCb-Production_Job_FinalMinorStatus` MODIFY value VARCHAR(256) NOT NULL;
 
-
+alter table `ac_in_LHCb-Production_Job` MODIFY FinalMinorStatus VARCHAR(256) NOT NULL;
+```
 
 **WorkloadManagementSystem**
 ============================
@@ -34,4 +37,3 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
 ```
 **ProductionSystem**
 ====================
-
