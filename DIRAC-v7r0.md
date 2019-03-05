@@ -37,3 +37,15 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
 ```
 **ProductionSystem**
 ====================
+
+**DataManagementSystem**
+=======================
+
+## Removed old FTS system
+
+The old FTS system has been completely removed, and thus the configuration option `Systems/RequestManagementSystem/Agents/RequestExecutingAgent/OperationHandlers/ReplicateAndRegister/UseNewFTS3` is useless
+
+## Removed SRM2Storage and XROOTStorage plugins
+
+These plugins are superseeded for a long time by `GFAL2_SRM2Storage` and `GFAL2_XROOTStorage`
+
