@@ -13,6 +13,12 @@ In order to fix a duplicate transfer issue, the DB needs to be updated. Follow t
 Accounting
 ----------
 
-Extend column size ... (PR https://github.com/DIRACGrid/DIRAC/pull/3933)
+https://github.com/DIRACGrid/DIRAC/pull/3933)
 
+```sql
 
+USE AccountingDB
+
+ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY FinalMinorStatus VARCHAR(256) NOT NULL;
+ALTER TABLE `ac_key_LHCb-Production_Job_ FinalMinorStatus` MODIFY value VARCHAR(256) NOT NULL;
+```
