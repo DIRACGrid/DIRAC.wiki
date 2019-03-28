@@ -1,3 +1,8 @@
+**Core**
+========
+
+it is now possible to use M2Crypto instead of PyGSI by setting the environment variable `DIRAC_USE_M2CRYPTO=Yes` in the bashrc. This is a technology preview as described here https://dirac.readthedocs.io/en/integration/AdministratorGuide/technologyPreviews.html
+
 **AccountingSystem**
 ====================
 
