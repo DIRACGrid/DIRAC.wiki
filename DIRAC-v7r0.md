@@ -1,3 +1,9 @@
+**DIRACOS**
+===========
+
+As of v7r0, `Externals` and `Lcgbundle` packages are replaced by `DIRACOS`. 
+Note that `runit` is not anymore distributed, and you must install it on your own. RPMs are provided here: http://diracproject.web.cern.ch/diracproject/rpm/
+
 **Core**
 ========
 
