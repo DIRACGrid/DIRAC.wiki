@@ -9,6 +9,6 @@ Starting from v6r21 the format has been changed. The middle part of mqURI became
 
 Examples:
 - Before: ```blablba.cern.ch::Topic::test1```
-= After: ```blablba.cern.ch::Topics::test1```
+- After: ```blablba.cern.ch::Topics::test1```
 - Before: ```blablba.cern.ch::Queue::myQueue1```
 - After: ```blablba.cern.ch::Queues:myQueue1```
