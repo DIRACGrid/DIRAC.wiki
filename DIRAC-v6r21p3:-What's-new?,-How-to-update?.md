@@ -1,3 +1,4 @@
+# Changes of the accepted identifier format  for the Message Queues resources
 The mqURI is an identifier that univocally identifies MQ resources.
 It has the following format mqService::mqDestinationType::mqDestination name e.g."mardirac3.in2p3.fr::Queues::TestQueue" or
   "mardirac3.in2p3.fr::Topics::TestTopic".
