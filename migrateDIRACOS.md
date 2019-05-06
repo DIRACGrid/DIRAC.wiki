@@ -90,3 +90,12 @@ export ARC_PLUGIN_PATH=$DIRACLIB/arc
 
 Check the differences and adapt it to your setup
 
+## installing
+
+DIRACOS is available as of DIRAC v6r21.
+
+You just have to call `dirac-install` as you normally do, adding `--dirac-os`.
+Updating via the web interface is not supported for this migration. 
+
+
+
