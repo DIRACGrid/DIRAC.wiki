@@ -88,7 +88,16 @@ export GLOBUS_FTP_CLIENT_IPV6=TRUE
 export ARC_PLUGIN_PATH=$DIRACLIB/arc
 ```
 
-Check the differences and adapt it to your setup
+Two possibilities to migrate:
+
+1. Check the differences and adapt it to your setup
+2. make sure you do not have ``bashrc`` and ``cshrc`` in the directory where DIRAC installed /opt/dirac:
+```   
+      mv bashrc bashrc_backup
+      rm cshrc (you can delete it because DIRACOS does not support anymore.  
+```
+and let `dirac-install` to generate `bashrc`. If you added something to `bashrc` please adapt.
+ 
 
 ## installing
 
