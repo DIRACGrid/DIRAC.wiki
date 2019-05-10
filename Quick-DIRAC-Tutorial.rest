@@ -483,15 +483,16 @@ You can use the following sequence of commands to accomplish the exercise :::
 This will result in *mandel_movie.gif* file. You can visualize it with a Web browser.
 
 Advanced production jobs with the Transformation System
-=======================================================
+-------------------------------------------------------
 
-This tutorial illustrates how the Transformation System can be used to execute a workflow composed of several steps, in a fully data-driven manner. The workflow used for this tutorial (see section 1.) is relatively simple, but more complex workflows can be handled, applying the same main concepts. This tutorial is a practical user-oriented guide, while for a more detailed description of the Transformation System architecture, service installation and other usage examples, we suggest to read the following documentation:
+This tutorial illustrates how the Transformation System can be used to execute a workflow composed of several steps, in a fully data-driven manner. The workflow used for this tutorial (see section 1.) is relatively simple, but more complex workflows can be handled, applying the same main concepts. This tutorial is a practical user-oriented guide, while for a more detailed description of the Transformation System architecture, service installation and other usage examples, we suggest to read the following documentation::
 
-http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
+  https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
 
 In section 2., you will find all practical instructions needed for the tutorial.
 
-## 1. Workflow description
+1. Workflow description
+=======================
 
 The workflow to be executed in this tutorial is based on the _mandelbrot_ application to create bitmap images of a Mandelbrot set:
 * https://github.com/bregeon/mandel4ts 
@@ -525,22 +526,25 @@ Input files are automatically downloaded at the beginning of each job, and the a
 
   **4.** Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
 
-## 2. Practical informations
+2. Practical informations
+=========================
 
-### 2.1 Tutorial material
+2.1 Tutorial material
+@@@@@@@@@@@@@@@@@@@@@
 
 * Retrieve the tutorial material from:
 
         git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
-### 2.2 Transformations creation and monitoring
+2.2 Transformations creation and monitoring
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result:
+Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result::
   
     python submit_wms.py 1
 
 This job is similar to those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that thanks to the **data-driven** mechanism, you can create the first 3 transformations all together, without waiting for the previous one to be completed. Only the last one, which removes all intermediate produced data, must be launched of course after the third transformation is completed (all tasks 'Done'). 
-**Note** that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._:
+**Note** that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._::
 
     ########################################
     # Modify here with your username 
@@ -549,7 +553,8 @@ This job is similar to those that will be created by the first transformation. N
 
 This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformations.
 
-#### 2.2.1 Image slices production
+2.2.1 Image slices production
+#############################
 
   * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission). Observe the metadata characterising the output data:
 
@@ -561,11 +566,12 @@ This is simply necessary to distiniguish the data produced by the different part
 
   * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no associated jobs yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
 
-#### 2.2.4 Monitoring and result retrieval
+2.2.4 Monitoring and result retrieval
+#####################################
 
   * Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You may need to increase the number of transformation shown per page (25 by default) and/or reorder the table by id, so that newer transformation with higher ids are shown at the top.
 
-  * Browse the File Catalog to look at your produced files (using COMDIRAC or directly the File Catalog client):
+  * Browse the File Catalog to look at your produced files (using COMDIRAC or directly the File Catalog client)::
 
         dls mandelbrot/images/
 
