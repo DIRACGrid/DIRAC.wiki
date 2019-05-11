@@ -91,7 +91,7 @@ The DIRAC client session is started with *dinit* command :::
   rfc          : True
   path         : /Users/atsareg/work/test/DiracTest/localproxy
   username     : user30
-  properties   : NormalUser, PrivateLimitedDelegation, ProductionManagement, JobAdministrator, CSAdministrator
+  properties   : NormalUser, ProductionManagement
 
   Proxies uploaded:
    DN                                                                                            | Group          | Until (GMT)
