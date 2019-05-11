@@ -64,47 +64,38 @@ configuration can be visualized and edited with the *dconfig* command :::
   [global]
   default_profile = training_user
 
-  [training_user]
-  group_name = training_user
-  home_dir = /
+  [dirac_tutorial]
+  group_name = dirac_tutorial
+  home_dir = /vo.france-grilles.fr/user/u/user01
   default_se = DIRAC-USER
 
 Changing some options:::
 
-  $ dconfig training_user.home_dir=/training.egi.eu/user/u/user40  
+  $ dconfig dirac_tutorial.home_dir=/vo.france-grilles.fr/user/u/user02
 
 Starting DIRAC session
 ========================
 
 The DIRAC client session is started with *dinit* command :::
   
-  $ dinit training_user
+  $ dinit dirac_tutorial
+  Generating proxy...
   Enter Certificate password:
-  subject      : /O=GRID-FR/C=FR/O=CNRS/OU=CPPM/CN=Andrei Tsaregorodtsev/CN=proxy
-  issuer       : /O=GRID-FR/C=FR/O=CNRS/OU=CPPM/CN=Andrei Tsaregorodtsev
-  identity     : /O=GRID-FR/C=FR/O=CNRS/OU=CPPM/CN=Andrei Tsaregorodtsev
-  timeleft     : 23:59:59
-  DIRAC group  : training_user
-  rfc          : False
-  path         : /tmp/x509up_u1042
-  username     : atsareg
-  properties   : NormalUser
-
-Users with PUSP pregenerated proxies ( Per User SubProxies ), please do :::
-
-  $ dinit -p
-  subject      : /C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot: EGI Training Service - Diego Orazio Scardaci/CN=user:user40/CN=1819504809/CN=6272127063/CN=8326967355
-  issuer       : /C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot: EGI Training Service - Diego Orazio Scardaci/CN=user:user40/CN=1819504809/CN=6272127063
-  identity     : /C=IT/O=INFN/OU=Robot/L=Catania/CN=Robot: EGI Training Service - Diego Orazio Scardaci/CN=user:user40
-  subproxyUser : user40
-  timeleft     : 20:41:31
-  DIRAC group  : training_user
+  Uploading proxy for dirac_tutorial...
+  Proxy generated:
+  subject      : /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org/CN=6155783731
+  issuer       : /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org
+  identity     : /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org
+  timeleft     : 23:59:57
+  DIRAC group  : dirac_tutorial
   rfc          : True
-  path         : /tmp/x509up_u1040
-  username     : user40
-  properties   : NormalUser
-  VOMS         : True
-  VOMS fqan    : ['/training.egi.eu']
+  path         : /Users/atsareg/work/test/DiracTest/localproxy
+  username     : user30
+  properties   : NormalUser, PrivateLimitedDelegation, ProductionManagement, JobAdministrator, CSAdministrator
+
+  Proxies uploaded:
+   DN                                                                                            | Group          | Until (GMT)
+   /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org | dirac_tutorial | 2020/05/20 19:56
 
 2. First Job
 --------------
