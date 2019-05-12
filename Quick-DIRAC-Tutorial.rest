@@ -439,6 +439,27 @@ Get outputs for all the jobs in a group :::
 
   $ doutput -g Param_Test_1
 
+Jobs with several parameter sequences
+=====================================
+
+If you need more than one parameter in a sequence of jobs, you can specify them as
+several named parameter sequences as in the following example: ::
+
+  [
+  JobName = "Mandel_%n";
+  Executable = "mandelbrot";
+  Arguments = "-X %(X)s -Y %(Y)s -W 600 -H 400 -M 1500 -P 0.0001557 out_%n.bmp";
+  StdOuput = "std.out";
+  StdError = "std.err";
+  Parameters = 10;
+  ParameterStart.X = -0.464898;
+  ParameterStep.X = 0.01;
+  ParameterStart.Y = -0.564798;
+  ParameterStep.Y = 0.01;
+  OutputSandbox = {"std.out","std.err","out_%n.bmp"};
+  InputSandbox = {"mandelbrot"};
+  ]
+
 Exercise
 =========
 
@@ -447,38 +468,113 @@ Exercise
 - Get the job status by their group
 - Get the output of the jobs by their group
 
-Putting this all together
----------------------------
 
-Final exercise
-===============
+8. Using Python API to submit jobs
+----------------------------------
 
-Now we have all the elements for the final exercise. 
+All the DIRAC functionality is available via the Python API. You can create
+your own commands or sophisticated scripts according to your needs. To do that
+you write a python script using Dirac and Job objects as demonstrated with 
+the example below which corresponds to a simple echo.sh job. Several API
+options are described in the comments: ::
 
-- Create a sequence of images zooming into the Mandelbrot Universe using parametric jobs
-- The images will be uploaded to the Storage Element as output data
-- Once all the images are generated, download them local in one go
-- Glue all the images together in a single movie 
+  #!/bin/env python
+  # Magic lines necessary to activate the DIRAC Configuration System
+  # to discover all the required services
+  from DIRAC.Core.Base import Script
+  Script.parseCommandLine( ignoreErrors = True )
+  
+  
+  from DIRAC.Interfaces.API.Job import Job
+  from DIRAC.Interfaces.API.Dirac import Dirac
+  
+  j = Job()
+  dirac = Dirac()
+  
+  j.setName('MyFirstJob')  
+  
+  # Files to be send as part of the InputSandbx
+  #j.setInputSandbox(['echo.sh'])
+  # Files to be returned as OutputSandbox
+  #j.setOutputSandbox(['echo.sh'])
 
-For the exercise you can start with the *mandelbrot_quest.jdl* in your home directory. 
-Choose your own starting point to create a unique movie ! Try to do the exercise without
-reading further first.  
+  # Specify Input and Output Data
+  #j.setInputData(['/my/logical/file/name1', '/my/logical/file/name2'])
+  #j.setOutputData(['output1.data','output2.data'], outputPath='MyFirstAnalysis')
 
-Hints for the exercise
-=======================
+  # The job will belong to this job group
+  j.setJobGroup('MyJobs')
+  
+  # Specify CPU requirements
+  #j.setCPUTime(21600)
+  # Specify the destination site
+  #j.setDestination('LCG.IN2P3.fr')
+  # Specify sites to which the job should not go
+  #j.setBannedSites(['LCG.CNAF.it','LCG.CNAF-t2.it'])
 
-You can use the following sequence of commands to accomplish the exercise :::
+  # Specify the log level of the job execution: INFO (default), DEBUG, VERBOSE
+  j.setLogLevel('DEBUG')
 
-  $ dsub -J mandelbrot_quest.jdl
-  $ dstat -g Mandel_Quest -a
-  ...
-  $ doutput -g Mandel_Quest -n -D mandel_quest --Data
-  $ cd mandel_quest
-  $ convert *.bmp mandel_movie.gif
+  # Executabe and arguments can be given in one call
+  j.setExecutable('echo.sh', arguments = 'Hello world !')
 
-This will result in *mandel_movie.gif* file. You can visualize it with a Web browser.
+  # Specify environment variables needed for the job
+  #j.setExecutionEnv({'MYVARIABLE':'TOTO'})
+  # Some example
+  #j.setExecutable('/bin/echo $MYVARIABLE')
 
-Advanced production jobs with the Transformation System
+  # You can visualize the resulting JDL
+  #jdl = j._toJDL()
+  #print jdl
+
+  result = dirac.submitJob(j)
+  if not result['OK']:
+    print "ERROR:", result['Message']
+  else:
+    print result['Value']
+
+Using the API to submit several jobs in at once can be done as in the following 
+commented example: ::
+
+  #!/bin/env python
+  
+  # Magic lines necessary to activate the DIRAC Configuration System
+  # to discover all the required services
+  from DIRAC.Core.Base import Script
+  Script.parseCommandLine( ignoreErrors = True )
+  
+  from DIRAC.Interfaces.API.Job import Job
+  from DIRAC.Interfaces.API.Dirac import Dirac
+  
+  job = Job()
+  dirac = Dirac() 
+  
+  job.setName('MandelbrotJob')
+  job.setJobGroup('MandelJobs')
+  
+  job.setExecutable('mandelbrot',
+	            arguments = "-X %(X)s -Y %(Y)s -W 600 -H 400 -M 1500 -P 0.0001557 out_job_%n.bmp")
+
+  # Parameter sequences must be of the same length
+  xList = [-0.464898,-0.454898,-0.444898,-0.434898,-0.424898]
+  yList = [-.564798, -.554798, -.544798, -.534798, -.524798]
+  
+  job.setParameterSequence( 'X', xList )
+  job.setParameterSequence( 'Y', yList )
+  job.setOutputSandbox( ['out_job_%n.bmp'] )
+  
+  result = dirac.submitJob( job )
+  if not result['OK']:
+    print "ERROR:", result['Message']
+  else:
+    print result['Value']
+
+Exercise
+========
+
+Try out the above examples modifying them to your imagination
+
+9. Advanced production jobs with the Transformation System
 -------------------------------------------------------
 
 This tutorial illustrates how the Transformation System can be used to execute a workflow composed of several steps, in a fully data-driven manner. The workflow used for this tutorial (see section 1.) is relatively simple, but more complex workflows can be handled, applying the same main concepts. This tutorial is a practical user-oriented guide, while for a more detailed description of the Transformation System architecture, service installation and other usage examples, we suggest to read the following documentation::
