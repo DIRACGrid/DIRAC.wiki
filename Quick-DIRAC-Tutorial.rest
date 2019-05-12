@@ -533,6 +533,10 @@ options are described in the comments: ::
   else:
     print result['Value']
 
+Save the above file as *jobapi.py* and execute it like: ::
+
+  $ python jobapi.py
+
 Using the API to submit several jobs in at once can be done as in the following 
 commented example: ::
 
