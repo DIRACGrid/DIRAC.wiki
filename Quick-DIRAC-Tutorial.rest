@@ -14,9 +14,14 @@ https://github.com/DIRACGrid/COMDIRAC/wiki
 Set the DIRAC client environment
 =================================
 
-All the DIRAC commands are available once the environment is set up :::
+All the DIRAC commands are available once the environment is set up. If you have a
+configured client installation, then do :::
 
   $ source /opt/dirac/bashrc
+
+Or if you have CVMFS installed :::
+
+  $ source /cvmfs/dirac.egi.eu/dirac/bashrc_tutorial
 
 This is usually done in the login script of a user account
 
