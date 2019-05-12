@@ -15,11 +15,11 @@ Set the DIRAC client environment
 =================================
 
 All the DIRAC commands are available once the environment is set up. If you have a
-configured client installation, then do :::
+configured client installation, then do ::
 
   $ source /opt/dirac/bashrc
 
-Or if you have CVMFS installed :::
+Or if you have CVMFS installed ::
 
   $ source /cvmfs/dirac.egi.eu/dirac/bashrc_tutorial
 
