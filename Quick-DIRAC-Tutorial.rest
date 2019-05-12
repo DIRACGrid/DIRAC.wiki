@@ -62,7 +62,7 @@ configuration can be visualized and edited with the *dconfig* command :::
 
   $ dconfig
   [global]
-  default_profile = training_user
+  default_profile = dirac_tutorial
 
   [dirac_tutorial]
   group_name = dirac_tutorial
