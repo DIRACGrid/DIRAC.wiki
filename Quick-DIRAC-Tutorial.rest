@@ -581,11 +581,11 @@ Try out the above examples modifying them to your imagination.
 9. Advanced production jobs with the Transformation System
 ----------------------------------------------------------
 
-The Transformation System (TS) is used to automatize common tasks related to production activities. It allows the automatic creation of large number of jobs and automatic execution of multiple data operations. It can be used to execute a workflow composed of several steps, in a fully data-driven manner. For a more detailed tutorial about the Transformation System, refer to:
+The Transformation System (TS) is used to automatize common tasks related to production activities. It allows the automatic creation of large number of jobs and automatic execution of multiple data operations. It can be used to execute a workflow composed of several steps, in a fully data-driven manner. For a more detailed tutorial about the Transformation System, refer to: ::
 
   https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial
 
-In this section we present how to use the Python API to create the most simple example of transformation (i.e. with no Input Data) and realize the first step of the *mandelbrot* workflow described in the TS tutorial.
+In this section we present how to use the Python API to create the most simple example of transformation (i.e. with no Input Data) and realize the first step of the *mandelbrot* workflow described in the `TS tutorial <https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial>`_.
 
 9.1. Transformation description
 ===============================
