@@ -590,7 +590,7 @@ In this section we present how to use the Python API to create the most simple e
 9.1. Transformation description
 ===============================
 
-The transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4200 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
+The transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4200 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21: ::
 
   ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
@@ -605,7 +605,7 @@ Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Cat
 9.2 Transformation creation and monitoring
 ===========================================
 
-- Before creating the actual transformations edit the `submit_wms.py` script and submit a simple mandelbrot job. Then inspect the result:
+- Before creating the actual transformations edit the `submit_wms.py` script and submit a simple mandelbrot job. Then inspect the result: ::
   
   python submit_wms.py 1
 
