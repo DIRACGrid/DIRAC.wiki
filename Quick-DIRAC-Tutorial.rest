@@ -602,5 +602,16 @@ where:
 
 Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Catalog.  
 
+9.2 Transformation creation and monitoring
+===========================================
+
+- Before creating the actual transformations edit the `submit_wms.py` script and submit a simple mandelbrot job. Then inspect the result:
+  
+  python submit_wms.py 1
+
+This job is similar to those that will be created by the transformation for "image slice production". 
+
+- Edit the `submit_ts_step1.py` script that creates and submits a transformation and observe the different sections (Job description, Transformation definition and submission):
+
 
 
