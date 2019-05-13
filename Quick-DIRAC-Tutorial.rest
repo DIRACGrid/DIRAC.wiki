@@ -579,27 +579,18 @@ Exercise
 Try out the above examples modifying them to your imagination
 
 9. Advanced production jobs with the Transformation System
--------------------------------------------------------
+----------------------------------------------------------
 
-This tutorial illustrates how the Transformation System can be used to execute a workflow composed of several steps, in a fully data-driven manner. The workflow used for this tutorial (see section 1.) is relatively simple, but more complex workflows can be handled, applying the same main concepts. This tutorial is a practical user-oriented guide, while for a more detailed description of the Transformation System architecture, service installation and other usage examples, we suggest to read the following documentation::
-
-  https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
+The Transformation System (TS) is used to automatize common tasks related to production activities. It allows the automatic creation of large number of jobs and automatic execution of multiple data operations. It can be used to execute a workflow composed of several steps, in a fully data-driven manner. For a more detailed tutorial about the Transformation System, refer to:
 
   https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial
 
-In section 2., you will find all practical instructions needed for the tutorial.
+In this section we present how to use the Python API to create the most simple example of transformation (i.e. with no Input Data) and realize the first step of the *mandelbrot* workflow described in the TS tutorial.
 
-9.1. Workflow description
-=========================
+9.1. Transformation description
+===============================
 
-The workflow to be executed in this tutorial is based on the _mandelbrot_ application to create bitmap images of a Mandelbrot set:
-
-- https://github.com/bregeon/mandel4ts
-- https://en.wikipedia.org/wiki/Mandelbrot_set
-
-The workflow is composed of several steps and the final result is a nice black and white bitmap image of size (7680, 4200) pixels representing a Mandelbrot set. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps.
-
-  **1.** The first transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4200 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
+The transformation (**image slices production**) creates several jobs, each one producing an image slice of 200 lines. In order to produce the whole image (4200 lines), 21 jobs are needed. These jobs execute the mandelbrot application with all identical parameters except the line number parameter `-L`, which varies from 1 to 21:
 
         ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
@@ -611,36 +602,21 @@ where:
 
 Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Catalog.  
 
-  **2.** The second transformation (**image slices merging**) merges the results of the first transformation grouping files by 7 and producing 3 merged files:
-
-        ./merge_data.py
-
-Input files are automatically downloaded at the beginning of each job, and the application merges all files available in the current directory. Each job produces a `merged_data_*.txt` file.
-
-  **3.** The third transformation (**image building**) produces the final bitmap image starting from the merged files produced in the previous step:
-
-        ./build_merged_img.py
-
-Input files are automatically downloaded at the beginning of each job, and the application builds an image from all files available in the current directory. The output image is in bitmap format.
-
-  **4.** Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
-
-2.2 Transformations creation and monitoring
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+9.2 Transformations creation and monitoring
+===========================================
 
 Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result::
   
     python submit_wms.py 1
 
-This job is similar to those that will be created by the first transformation. Now you can start creating the transformations to execute the whole workflow. Note that thanks to the **data-driven** mechanism, you can create the first 3 transformations all together, without waiting for the previous one to be completed. Only the last one, which removes all intermediate produced data, must be launched of course after the third transformation is completed (all tasks 'Done'). 
-**Note** that you should slightly customize the submission scripts `submit_ts_step%i.py`, setting the `owner` variable to your 'dirac username', _e.g._::
+This job is similar to those that will be created by the first transformation. Then, before create and submit the transformation, you should slightly customize the submission scripts `submit_ts_step1.py`, setting the `owner` variable to your 'dirac username', _e.g._::
 
     ########################################
     # Modify here with your username 
     owner = 'user02'
     ########################################
 
-This is simply necessary to distiniguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformations.
+This is simply necessary to distinguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformations.
 
 2.2.1 Image slices production
 #############################
