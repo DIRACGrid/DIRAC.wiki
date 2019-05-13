@@ -595,6 +595,7 @@ The transformation (**image slices production**) creates several jobs, each one 
   ./mandelbrot.py -P 0.0005 -M 1000 -L 00i -N 200
 
 where:
+
 - P is the "precision"
 - M is the number of iteration
 - L is the first line of the image
