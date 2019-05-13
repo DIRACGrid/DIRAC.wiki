@@ -614,12 +614,12 @@ This job is similar to those that will be created by the transformation for "ima
 
 - Edit the `submit_ts_step1.py` script that creates and submits a transformation and observe the different sections (Job description, Transformation definition and submission): ::
 
-  #!/bin/env python
-  # Magic lines necessary to activate the DIRAC Configuration System
-  # to discover all the required services
-  from DIRAC.Core.Base import Script
-  Script.parseCommandLine( ignoreErrors = True )
+    #!/bin/env python
+    # Magic lines necessary to activate the DIRAC Configuration System
+    # to discover all the required services
+    from DIRAC.Core.Base import Script
+    Script.parseCommandLine( ignoreErrors = True )
   
   
-  from DIRAC.Interfaces.API.Job import Job
-  from DIRAC.Interfaces.API.Dirac import Dirac
+    from DIRAC.Interfaces.API.Job import Job
+    from DIRAC.Interfaces.API.Dirac import Dirac
