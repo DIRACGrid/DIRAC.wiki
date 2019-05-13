@@ -585,14 +585,17 @@ This tutorial illustrates how the Transformation System can be used to execute a
 
   https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
 
+  https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial
+
 In section 2., you will find all practical instructions needed for the tutorial.
 
-1. Workflow description
-=======================
+9.1. Workflow description
+=========================
 
 The workflow to be executed in this tutorial is based on the _mandelbrot_ application to create bitmap images of a Mandelbrot set:
-* https://github.com/bregeon/mandel4ts 
-* https://en.wikipedia.org/wiki/Mandelbrot_set
+
+- https://github.com/bregeon/mandel4ts
+- https://en.wikipedia.org/wiki/Mandelbrot_set
 
 The workflow is composed of several steps and the final result is a nice black and white bitmap image of size (7680, 4200) pixels representing a Mandelbrot set. Each step of the workflow is realized by a transformation, which consists of several jobs. Here a brief description of the different steps.
 
@@ -621,16 +624,6 @@ Input files are automatically downloaded at the beginning of each job, and the a
 Input files are automatically downloaded at the beginning of each job, and the application builds an image from all files available in the current directory. The output image is in bitmap format.
 
   **4.** Finally the fourth transformation (**removal**) removes the intermediate files produced by the transformations in steps 1. and 2. 
-
-2. Practical informations
-=========================
-
-2.1 Tutorial material
-@@@@@@@@@@@@@@@@@@@@@
-
-* Retrieve the tutorial material from:
-
-        git clone https://github.com/arrabito/DIRAC_TS_Tutorial
 
 2.2 Transformations creation and monitoring
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
