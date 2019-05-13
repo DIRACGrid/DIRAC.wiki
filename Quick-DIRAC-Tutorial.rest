@@ -608,7 +608,7 @@ Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Cat
 
 - Before creating the actual transformations edit the `submit_wms.py` script and submit a simple mandelbrot job. Then inspect the result: ::
   
-  python submit_wms.py 1
+    python submit_wms.py 1
 
 This job is similar to those that will be created by the transformation for "image slice production". 
 
@@ -616,6 +616,8 @@ This job is similar to those that will be created by the transformation for "ima
 
   ### Transformation launching Mandelbrot jobs ##
   ###############################################
+
+
   import json
   import os
   from DIRAC.Core.Base import Script
