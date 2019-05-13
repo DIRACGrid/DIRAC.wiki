@@ -611,7 +611,18 @@ Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Cat
 
 This job is similar to those that will be created by the transformation for "image slice production". 
 
-- Edit the `submit_ts_step1.py` script that creates and submits a transformation and observe the different sections (Job description, Transformation definition and submission):
+- Edit the `submit_ts_step1.py` script that creates and submits a transformation and observe the different sections (Job description, Transformation definition and submission): ::
+
+  """ Transformation launching Mandelbrot jobs
+  """
+  import json
+  import os
+  from DIRAC.Core.Base import Script
+  Script.parseCommandLine()
+  import DIRAC
+  from DIRAC.Interfaces.API.Job import Job
+  from DIRAC.Core.Workflow.Parameter import Parameter
+  from DIRAC.TransformationSystem.Client.Transformation import Transformation
 
 
 
