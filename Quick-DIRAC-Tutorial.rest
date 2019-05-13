@@ -583,7 +583,7 @@ Try out the above examples modifying them to your imagination
 
 The Transformation System (TS) is used to automatize common tasks related to production activities. It allows the automatic creation of large number of jobs and automatic execution of multiple data operations. It can be used to execute a workflow composed of several steps, in a fully data-driven manner. For a more detailed tutorial about the Transformation System, refer to:
 
-  https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial
+ https://github.com/DIRACGrid/DIRAC/wiki/Transformation-System-Tutorial
 
 In this section we present how to use the Python API to create the most simple example of transformation (i.e. with no Input Data) and realize the first step of the *mandelbrot* workflow described in the TS tutorial.
 
@@ -607,29 +607,30 @@ Each job produces a `data_00i*200.txt` ASCII file which is saved on the File Cat
 
 Before creating the actual transformations you can submit a simple mandelbrot job and inspect the result::
   
-    python submit_wms.py 1
+  python submit_wms.py 1
 
-This job is similar to those that will be created by the first transformation. Then, before create and submit the transformation, you should slightly customize the submission scripts `submit_ts_step1.py`, setting the `owner` variable to your 'dirac username', _e.g._::
+This job is similar to those that will be created by the first transformation for "image slice production". 
+Edit the script that uses the Python API to create and submit a transformation and observe the different sections. Then, you should slightly customize the submission scripts `submit_ts_step1.py`, setting the `owner` variable to your 'dirac username', _e.g._::
 
-    ########################################
-    # Modify here with your username 
+  ########################################
+  # Modify here with your username 
     owner = 'user02'
-    ########################################
+  ########################################
 
-This is simply necessary to distinguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformations.
+This is simply necessary to distinguish the data produced by the different participants during the tutorial. For the same reason, we have introduced a special "owner" meta-data to be used in the File Catalog queries associated to the transformation.
 
 2.2.1 Image slices production
-#############################
+=============================
 
-  * Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission). Observe the metadata characterising the output data:
+- Edit `submit_ts_step1.py`, change the `owner` variable and look at the different sections (Job description, Transformation definition and submission). Observe the metadata characterizing the output data:
 
-        outputMetadata = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )
+  outputMetadata = json.dumps( {"application":"mandelbrot","image_format":"ascii", "image_width":7680, "image_height":200, "owner":owner} )
 
-  * Submit the transformation:
+- Submit the transformation:
 
-        python submit_ts_step1.py
+  python submit_ts_step1.py
 
-  * Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no associated jobs yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
+- Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no associated jobs yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
 
 2.2.4 Monitoring and result retrieval
 #####################################
