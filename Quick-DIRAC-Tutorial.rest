@@ -653,3 +653,35 @@ This job is similar to those that will be created by the transformation for "ima
 
       # job step3: upload data and set metadata
       job.setExecutable( './mandel4ts/dirac-add-files.py', arguments = "%s '%s' %s '%s'" % (outputPath, outputPattern, outputSE, outputMetadata ) )
+
+      ########################################
+      # Transformation definition
+      ########################################
+      t = Transformation()
+      t.setTransformationName( owner+'_step1b' )
+      t.setType( "MCSimulation" ) 
+      t.setDescription( "Mandelbrot images production" )
+      t.setLongDescription( "Mandelbrot images production" )
+      # set the job workflow to the transformation
+      t.setBody ( job.workflow.toXML() )
+
+      ########################################
+      # Transformation submission
+      ########################################
+      res = t.addTransformation() 
+      if not res['OK']:
+        print(res['Message'])
+        DIRAC.exit( -1 )
+      t.setStatus( "Active" )
+      t.setAgentType( "Automatic" )  
+      return res
+    #########################################################
+    if __name__ == '__main__':
+      try:
+        res = submitTS()
+        if not res['OK']:
+          DIRAC.gLogger.error ( res['Message'] )
+          DIRAC.exit( -1 )
+      except Exception:
+        DIRAC.gLogger.exception()
+        DIRAC.exit( -1 )
