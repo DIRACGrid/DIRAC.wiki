@@ -685,3 +685,14 @@ This job is similar to those that will be created by the transformation for "ima
       except Exception:
         DIRAC.gLogger.exception()
         DIRAC.exit( -1 )
+
+- Submit the transformation: ::
+
+    python submit_ts_step1.py
+
+- Go to the TransformationMonitor on the web portal: https://cctbdirac01.in2p3.fr/DIRAC/. You should see your transformation (and also those of the other participants). The transformation is created but there are no associated jobs yet. Click on the transformation and go to the `Action/Extend` on the context menu. Here you can choose of how many jobs your transformation will be composed of. So extend the transformation by 21. Observe the status changes of the different columuns of your transformation (refresh clicking on the `Submit` button). When tasks are in `Submitted Status`, you can also click on `Show Jobs` to display the individual jobs. Note, that since jobs are submitted with the Production Shifter identity, you should remove the 'Owner' selection from the JobMonitor to display the jobs.
+
+9.2.2 Monitoring and result retrieval
+=====================================
+
+- Monitor the progress of the 3 transformations from the TransformationMonitor (refresh clicking the `Submit` button). You may need to increase the number of transformation shown per page (25 by default) and/or reorder the table by id, so that newer transformation with higher ids are shown at the top.
