@@ -52,6 +52,33 @@ All the DIRAC commands have *-h* argument to provide help information, for examp
 In case of problems, executing commands with *-d* or even *-ddd* flag will provide
 additional output.     
 
+Setting up user certificate
+===========================
+
+Use DIRAC certificate conversion tool ::
+
+  $ dirac-cert-convert.sh usercert.p12
+  Converting p12 key to pem format
+  Enter Import Password:
+  MAC verified OK
+  Enter PEM pass phrase:
+  Verifying - Enter PEM pass phrase:
+  Converting p12 certificate to pem format
+  Back up /home/dirac/.globus/usercert.pem file
+  Enter Import Password:
+  MAC verified OK
+  Information about your certificate:
+  subject= /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 06/emailAddress=user06@diracgrid.org
+  issuer= /O=DIRAC Consortium/CN=DIRAC EOSC-Hub Certification Authority
+  Done
+
+First proxy
+===========
+
+Generate the certificate proxy ::
+
+  $ dirac-proxy-init -g dirac_tutorial
+
 Get information
 =================
 
@@ -65,6 +92,11 @@ Get information about user credentials ::
 
 Client configuration
 ======================
+
+In the Tutorial we will use COMDIRAC commands that need some additional configuration.
+The minimal configuration can be guessed from the currently available proxy ::
+
+  $ dconfig -g
 
 The DIRAC client configuration is stored in $HOME/.dirac/dcommands.conf file. The
 configuration can be visualized and edited with the *dconfig* command :::
