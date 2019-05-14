@@ -55,7 +55,8 @@ additional output.
 Setting up user certificate
 ===========================
 
-Use DIRAC certificate conversion tool ::
+Use DIRAC certificate conversion tool to convert your certificate in p12 format into
+the PEM format and store it in $HOME/.globus directory ::
 
   $ dirac-cert-convert.sh usercert.p12
   Converting p12 key to pem format
