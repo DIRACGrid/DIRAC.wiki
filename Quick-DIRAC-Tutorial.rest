@@ -170,6 +170,15 @@ Now it is time to get the output with the *doutput* command :::
   $ cat 9022022/std.out
   Hello World
 
+Web Portal Job Monitor
+======================
+
+You can follow the job status in the DIRAC Web Portal Job Monitor Application.
+To use you have to first load your certificate in the p12 form (usercert.p12) 
+into the web browser. Then go to the portal page: ::
+
+  https://cctbdirac01.in2p3.fr/DIRAC
+
 3. Understanding job description
 -----------------------------------
 
