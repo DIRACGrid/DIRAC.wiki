@@ -8,6 +8,9 @@ https://github.com/DIRACGrid/DIRAC/wiki
 
 https://github.com/DIRACGrid/COMDIRAC/wiki
 
+The helper tutorial materials can be loaded from here: ::
+   `https://dirac.egi.eu/demo/tutorial.tgz https://dirac.egi.eu/demo/tutorial.tgz`_
+
 1. Getting started
 -------------------
 
