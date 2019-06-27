@@ -1,7 +1,7 @@
 WebApp 4.0
 ----------
 
-??
+The main feature of the new release is the introduction of the new WebApp version (4.0)
 
 
 Configuration
@@ -10,6 +10,16 @@ Configuration
 The section /Registry/VOMS is never looked up, it can be removed. All your configuration should already be moved (duplicated, probably) inside /Registry/VO.
 
 **VOMS2CSAgent**: mailFrom option is invalid, use MailFrom instead.
+
+
+DataManagement
+--------------
+
+FTS3 is now the default: the `UseNewFTS3` flag by default evaluates to true.
+If you still want to rely on the deprecated old FTS system, please set 
+
+> Systems/RequestManagementSystem/Agents/RequestExecutingAgent/OpHandler/ReplicateAndRegister/UseNewFTS3=False
+
 
 WorkloadManagement
 ------------------
