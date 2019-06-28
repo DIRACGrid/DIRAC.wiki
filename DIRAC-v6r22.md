@@ -30,3 +30,14 @@ There's a new service to deploy: PilotManager. Just install it using
 and
 
 > install service WorkloadManager/PilotManager
+
+
+
+ResourceStatus
+--------------
+
+DB change::
+
+> use ResourceManagementDB
+> ALTER TABLE `DowntimeCache` MODIFY GOCDBServiceType VARCHAR(32);
+> ALTER TABLE `DowntimeCache` MODIFY Link VARCHAR(255)
