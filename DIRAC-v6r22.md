@@ -39,5 +39,7 @@ ResourceStatus
 DB change::
 
 > use ResourceManagementDB
+
 > ALTER TABLE `DowntimeCache` MODIFY GOCDBServiceType VARCHAR(32);
+
 > ALTER TABLE `DowntimeCache` MODIFY Link VARCHAR(255)
