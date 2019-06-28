@@ -36,7 +36,7 @@ and
 ResourceStatus
 --------------
 
-DB change::
+DB change:
 
 > use ResourceManagementDB
 
