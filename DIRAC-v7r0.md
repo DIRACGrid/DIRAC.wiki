@@ -2,7 +2,7 @@
 ===========
 
 As of v7r0, `Externals` and `Lcgbundle` packages are replaced by `DIRACOS`. 
-Note that `runit` is not anymore distributed, and you must install it on your own. RPMs are provided here: http://diracproject.web.cern.ch/diracproject/rpm/
+Note that `runit`, as well as `mySQL`, are not anymore distributed, and you must install them by yourself. RPMs are provided here: http://diracproject.web.cern.ch/diracproject/rpm/
 
 **Core**
 ========
@@ -26,7 +26,7 @@ alter table `ac_in_LHCb-Production_Job` MODIFY FinalMinorStatus VARCHAR(256) NOT
 Jobs parameters on ElasticSearch backend
 -----------------------------------------
 
-* 
+* It's possible (and advised) to store the Jobs parameters on ElasticSearch (up to now, they have been stored in a key/value pair MySQL table, part of JobDB).
 
 
 **TransformationSystem**
@@ -49,12 +49,15 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
 **ProductionSystem**
 ====================
 
+With v7r0, with PR https://github.com/DIRACGrid/DIRAC/pull/3703, a completely new system is put in place: the ProductionSystem, which is used for high-level productions management.
+
+
 **DataManagementSystem**
 =======================
 
 ## Removed old FTS system
 
-The old FTS system has been completely removed, and thus the configuration option `Systems/RequestManagementSystem/Agents/RequestExecutingAgent/OperationHandlers/ReplicateAndRegister/UseNewFTS3` is useless
+The old FTS system has been completely removed.
 
 ## Removed SRM2Storage and XROOTStorage plugins
 
