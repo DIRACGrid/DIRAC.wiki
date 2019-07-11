@@ -47,9 +47,9 @@ CREATE TABLE `JobsStatus` (
 **TransformationSystem**
 ========================
 
-PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInputDataQuery table with a new table TransformationMetaQuery, which stores both Input and Output MetaQueries. In order to guarantee backward compatibility, before deploying the release, it's necessary to rename the TransformationInputDataQuery table and create a view as following:
+PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInputDataQuery table with a new table TransformationMetaQueries, which stores both Input and Output MetaQueries. In order to guarantee backward compatibility, before deploying the release, it's necessary to rename the TransformationInputDataQuery table and create a view as following:
 ```sql
-  ALTER TABLE `TransformationInputDataQuery` RENAME `TransformationMetaQuery`, 
+  ALTER TABLE `TransformationInputDataQuery` RENAME `TransformationMetaQueries`, 
   ADD COLUMN QueryType VARCHAR(8), 
   CHANGE COLUMN `ParameterName` `MetaDataName` VARCHAR(512) NOT NULL, 
   CHANGE COLUMN `ParameterValue` `MetaDataValue` blob NOT NULL,  
@@ -59,7 +59,7 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
   MetaDataName as ParameterName, 
   MetaDataValue as ParameterValue,  
   MetaDataType as ParamaterType
-  from TransformationMetaDataQuery;
+  from TransformationMetaQueries;
 ```
 **ProductionSystem**
 ====================
