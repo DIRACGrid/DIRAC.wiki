@@ -18,7 +18,7 @@ DataManagement
 FTS3 is now the default: the `UseNewFTS3` flag by default evaluates to true.
 If you still want to rely on the deprecated old FTS system, please set 
 
-> Systems/RequestManagementSystem/Agents/RequestExecutingAgent/OpHandler/ReplicateAndRegister/UseNewFTS3=False
+> Systems/RequestManagementSystem/[setup]/Agents/RequestExecutingAgent/OperationsHandler/ReplicateAndRegister/UseNewFTS3=False
 
 
 WorkloadManagement
