@@ -29,7 +29,7 @@ There's a new service to deploy: PilotManager. Just install it using
 
 and
 
-> install service WorkloadManager/PilotManager
+> install service WorkloadManagement PilotManager
 
 
 
