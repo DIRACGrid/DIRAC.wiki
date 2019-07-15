@@ -75,7 +75,7 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
   SELECT TransformationID, 
   MetaDataName as ParameterName, 
   MetaDataValue as ParameterValue,  
-  MetaDataType as ParamaterType
+  MetaDataType as ParameterType
   from TransformationMetaQueries;
 ```
 **ProductionSystem**
