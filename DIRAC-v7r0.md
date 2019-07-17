@@ -86,6 +86,7 @@ With v7r0, with PR https://github.com/DIRACGrid/DIRAC/pull/3703, a completely ne
 To install the Production System from the admin console:
 
 `install db ProductionDB`
+
 `install service Production ProductionManager`
 
 **DataManagementSystem**
