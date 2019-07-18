@@ -83,9 +83,12 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
 
 With v7r0, with PR https://github.com/DIRACGrid/DIRAC/pull/3703, a completely new system is put in place: the ProductionSystem, which is used for high-level productions management.
 
-To install the Production System from the admin console:
+Install the DB with:
 
-`install db ProductionDB`
+`CREATE DATABASE ProductionDB;`
+
+
+To install the Production System service from the admin console:
 
 `install service Production ProductionManager`
 
