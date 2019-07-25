@@ -20,7 +20,7 @@ The "Pilot 3" becomes the default Pilot version. Technically, it means that:
 **Core**
 ========
 
-it is now possible to use M2Crypto instead of PyGSI by setting the environment variable `DIRAC_USE_M2CRYPTO=Yes` in the bashrc. This is a technology preview as described here https://dirac.readthedocs.io/en/integration/AdministratorGuide/technologyPreviews.html
+[TECH PREVIEW] It is now possible to use M2Crypto instead of PyGSI by setting the environment variable `DIRAC_USE_M2CRYPTO=Yes` in the bashrc. This is a technology preview as described here https://dirac.readthedocs.io/en/integration/AdministratorGuide/technologyPreviews.html
 
 **AccountingSystem**
 ====================
@@ -44,7 +44,7 @@ Jobs parameters on ElasticSearch backend
 -----------------------------------------
 
 * The service JobStateSyncHandler doesn't exist anymore
-* It's possible (and advised) to store the Jobs parameters on ElasticSearch (up to now, they have been stored in a key/value pair MySQL table, part of JobDB).
+* [TECH PREVIEW] It's possible (and advised) to store the Jobs parameters on ElasticSearch (up to now, they have been stored in a key/value pair MySQL table, part of JobDB). This is a technology preview as described here https://dirac.readthedocs.io/en/integration/AdministratorGuide/technologyPreviews.html
 
 
 **TransformationSystem**
