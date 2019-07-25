@@ -43,21 +43,7 @@ ALTER TABLE `ac_key_DIRAC-Certification_Job_FinalMinorStatus` MODIFY value VARCH
 Jobs parameters on ElasticSearch backend
 -----------------------------------------
 
-* The jobs status is now kept in a separate MySQL table. Do add this table by issuing the following:
-
-```sql
-USE JobDB;
-
-CREATE TABLE `JobsStatus` (
-  `JobID` INT(11) UNSIGNED NOT NULL,
-  `Status` VARCHAR(32) NOT NULL DEFAULT 'Received',
-  `MinorStatus` VARCHAR(128) NOT NULL DEFAULT 'Unknown',
-  `ApplicationStatus` VARCHAR(255) DEFAULT 'Unknown',
-  PRIMARY KEY (`JobID`),
-  FOREIGN KEY (`JobID`) REFERENCES `JobJDLs`(`JobID`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-```
-
+* The service JobStateSyncHandler doesn't exist anymore
 * It's possible (and advised) to store the Jobs parameters on ElasticSearch (up to now, they have been stored in a key/value pair MySQL table, part of JobDB).
 
 
