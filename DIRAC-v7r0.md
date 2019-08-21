@@ -11,7 +11,7 @@ The "Pilot 3" becomes the default Pilot version. Technically, it means that:
 
 * the Pilot code will now be taken from https://github.com/DIRACGrid/Pilot (the location of "Pilot2 code" is instead https://github.com/DIRACGrid/DIRAC/tree/rel-v6r22/WorkloadManagementSystem/PilotAgent)
 * if you have an extension of the Pilot2 code, you will need to move it to a new repository, normally called "[YourCommunity]Pilot". For an example, please look at https://gitlab.cern.ch/lhcb-dirac/LHCbPilot
-* follow doc at [add link]
+* for more info please refer to https://dirac.readthedocs.io/en/rel-v7r0/AdministratorGuide/Systems/WorkloadManagement/Pilots/index.html
 * if you really want to keep using the Pilot2 code (and maybe its extension) you can keep doing it by setting the SiteDirector flag "Pilot3 = False" [add link]
   * The pilot2 code will be removed in a future DIRAC release, and it's, from now on, legacy unsupported code.
 
