@@ -40,10 +40,11 @@ ALTER TABLE `ac_key_DIRAC-Certification_Job_FinalMinorStatus` MODIFY value VARCH
 **WorkloadManagementSystem**
 ============================
 
+* The service JobStateSyncHandler doesn't exist anymore, please remove it case you have it installed.
+
 Jobs parameters on ElasticSearch backend
 -----------------------------------------
 
-* The service JobStateSyncHandler doesn't exist anymore
 * [TECH PREVIEW] It's possible (and advised) to store the Jobs parameters on ElasticSearch (up to now, they have been stored in a key/value pair MySQL table, part of JobDB). This is a technology preview as described here https://dirac.readthedocs.io/en/integration/AdministratorGuide/technologyPreviews.html
 
 
