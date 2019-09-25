@@ -106,5 +106,12 @@ DIRACOS is available as of DIRAC v6r21.
 You just have to call `dirac-install` as you normally do, adding `--dirac-os`.
 Updating via the web interface is not supported for this migration. 
 
+## MySQL 
+
+There is a change of MySQL client version between the bundle and DIRACOS, the later one being more recent.
+This has two consequences on the MySQL server side:
+* The server certificate has to support recent encryption 
+* The query cache should be disabled, otherwise there is a bug in MySQL resulting in the older or the newer client crashing if they are used in parallel. This can be done by setting `query-cache-size=0` and or `query-cache-type=0` (more details https://cern.service-now.com/service-portal/view-incident.do?n=INC2043147)
+
 
 
