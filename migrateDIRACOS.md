@@ -10,27 +10,26 @@ For more information about DIRACOS itself, see [DIRACOS repo](https://github.com
 
 DIRACOS will not come with `runit` anymore. This means that, if you have not already done it, you must make sure that your runit installation does not depend on DIRAC.
 
-Please see [here](https://dirac.readthedocs.io/en/rel-v6r21/AdministratorGuide/InstallingDIRACService/index.html#installing-runit) for how it should be.
+Please see [here](https://dirac.readthedocs.io/en/latest/AdministratorGuide/InstallingDIRACService/index.html#installing-runit) for how it should be.
 
 ## bashrc
 
 The `bashrc` file is not compatible with the existing one, and need to be adapted. 
 `dirac-install` generates a `bashrc` only at the first installation, but never modifies it, so you likely have its definition in a configuration management tool (puppet, chef, quattor if masochist, ...). 
 
-This is what a fresh `bashrc` looks when installed with Externals/LcgBundle:
+This is what a fresh `bashrc` of v6r22 looks when installed with Externals/LcgBundle:
 
 ```
 # DIRAC bashrc file, used by service and agent run scripts to set environment
 export PYTHONUNBUFFERED=yes
 export PYTHONOPTIMIZE=x
-[ -z "$HOME" ] && export HOME=/home/dirac
+[ -z "$HOME" ] && export HOME=/afs/cern.ch/user/c/chaen
 # CAs path for SSL verification
 export X509_CERT_DIR=/etc/grid-security/certificates
 export SSL_CERT_DIR=/etc/grid-security/certificates
-export REQUESTS_CA_BUNDLE=/etc/grid-security/certificates
-export X509_VOMS_DIR=/opt/dirac/pro/etc/grid-security/vomsdir
+export X509_VOMS_DIR=/tmp/chaen/SLC6/v6r22p11/etc/grid-security/vomsdir
 # Some DIRAC locations
-[ -z "$DIRAC" ] && export DIRAC=/opt/dirac/pro
+[ -z "$DIRAC" ] && export DIRAC=/tmp/chaen/SLC6/v6r22p11
 export DIRACBIN=$DIRAC/Linux_x86_64_glibc-2.12/bin
 export DIRACSCRIPTS=$DIRAC/scripts
 export DIRACLIB=$DIRAC/Linux_x86_64_glibc-2.12/lib
@@ -49,11 +48,16 @@ export OPENSSL_CONF=/tmp
 # Gfal2 configuration and plugins
 export GFAL_CONFIG_DIR=$DIRAC/Linux_x86_64_glibc-2.12/etc/gfal2.d
 export  GFAL_PLUGIN_DIR=$DIRACLIB/gfal2-plugins
+# DIRAC platform
+[ -z "$DIRACPLAT" ] && export DIRACPLAT=`$DIRAC/scripts/dirac-platform`
 # IPv6 support
 export GLOBUS_IO_IPV6=TRUE
 export GLOBUS_FTP_CLIENT_IPV6=TRUE
 # ARC Computing Element
 export ARC_PLUGIN_PATH=$DIRACLIB/arc
+# Fork support for xrootd
+export XRD_RUNFORKHANDLER=1
+
 ```
 
 This is what a fresh `bashrc` looks when installed with DIRACOS:
@@ -61,19 +65,19 @@ This is what a fresh `bashrc` looks when installed with DIRACOS:
 # DIRAC bashrc file, used by service and agent run scripts to set environment
 export PYTHONUNBUFFERED=yes
 export PYTHONOPTIMIZE=x
-[ -z "$DIRACOS" ] && export DIRACOS=/opt/dirac/pro/diracos
-. /opt/dirac/pro/diracos/diracosrc
-[ -z "$HOME" ] && export HOME=/home/dirac
+[ -z "$DIRAC" ] && export DIRAC=/tmp/chaen/SLC6/v6r22p11
+[ -z "$DIRACOS" ] && export DIRACOS=$DIRAC/diracos
+. $DIRACOS/diracosrc
+[ -z "$HOME" ] && export HOME=/afs/cern.ch/user/c/chaen
 # CAs path for SSL verification
 export X509_CERT_DIR=/etc/grid-security/certificates
 export SSL_CERT_DIR=/etc/grid-security/certificates
-export X509_VOMS_DIR=/opt/dirac/pro/etc/grid-security/vomsdir
+export X509_VOMS_DIR=/tmp/chaen/SLC6/v6r22p11/etc/grid-security/vomsdir
 # Some DIRAC locations
-[ -z "$DIRAC" ] && export DIRAC=/opt/dirac/pro
 export DIRACSCRIPTS=$DIRAC/scripts
 export TERMINFO=$DIRACOS/usr/share/terminfo:/usr/share/terminfo:/etc/terminfo
 export RRD_DEFAULT_FONT=$DIRACOS/usr/share/fonts/DejaVuSansMono-Roman.ttf
-# Prepend the PYTHONPATH, the LD_LIBRARY_PATH, and the DYLD_LIBRARY_PATH
+# Prepend the PATH and set the PYTHONPATH
 ( echo $PATH | grep -q $DIRACSCRIPTS ) || export PATH=$DIRACSCRIPTS:$PATH
 ( echo $PYTHONPATH | grep -q $DIRAC ) || export PYTHONPATH=$DIRAC:$PYTHONPATH
 # new OpenSSL version require OPENSSL_CONF to point to some accessible location
@@ -81,11 +85,15 @@ export OPENSSL_CONF=/tmp
 # Gfal2 configuration and plugins
 export GFAL_CONFIG_DIR=$DIRACOS/etc/gfal2.d
 export  GFAL_PLUGIN_DIR=$DIRACOS/usr/lib64/gfal2-plugins/
+# DIRAC platform
+[ -z "$DIRACPLAT" ] && export DIRACPLAT=`$DIRAC/scripts/dirac-platform`
 # IPv6 support
 export GLOBUS_IO_IPV6=TRUE
 export GLOBUS_FTP_CLIENT_IPV6=TRUE
 # ARC Computing Element
-export ARC_PLUGIN_PATH=$DIRACLIB/arc
+export ARC_PLUGIN_PATH=$DIRACOS/usr/lib64/arc
+# Fork support for xrootd
+export XRD_RUNFORKHANDLER=1
 ```
 
 Two possibilities to migrate:
@@ -105,6 +113,7 @@ DIRACOS is available as of DIRAC v6r21.
 
 You just have to call `dirac-install` as you normally do, adding `--dirac-os`.
 Updating via the web interface is not supported for this migration. 
+As of v7r0, you do not need this option anymore
 
 ## MySQL 
 
