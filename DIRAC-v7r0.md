@@ -34,10 +34,10 @@ ALTER the AccountingDB tables that use "MinorStatus", so that it is a `VARCHAR(2
 
 ```sql
 
-
-
 ALTER TABLE `ac_key_DIRAC-Certification_Job_FinalMinorStatus` MODIFY value VARCHAR(256) NOT NULL;
 ```
+
+Also consider increasing the size of "Site" and "User" fields to 64: https://github.com/DIRACGrid/DIRAC/pull/4290
 
 **WorkloadManagementSystem**
 ============================
