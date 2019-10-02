@@ -43,6 +43,7 @@ Also consider increasing the size of "Site" and "User" fields to 64: https://git
 ============================
 
 * The service JobStateSyncHandler doesn't exist anymore, please remove it case you have it installed.
+* New service PilotManager is introduced to manipulate pilot related information. It should be added to installations migrating to v7r0.
 
 Jobs parameters on ElasticSearch backend
 -----------------------------------------
