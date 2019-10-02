@@ -122,5 +122,11 @@ This has two consequences on the MySQL server side:
 * The server certificate has to support recent encryption 
 * The query cache should be disabled, otherwise there is a bug in MySQL resulting in the older or the newer client crashing if they are used in parallel. This can be done by setting `query-cache-size=0` and or `query-cache-type=0` (more details https://cern.service-now.com/service-portal/view-incident.do?n=INC2043147)
 
+## GridEnv
 
+In some cases the LCG software is preinstalled on the hosts running DIRAC services. This software is no more needed with the DIRACOS and can interfere destructively. In particular, GridEnv configuration option used in several places defined the location of the script to set up the preinstalled LCG software environment. When using DIRACOS, these options must be removed. These options can be defined in your installation on the System level, for example:
+```
+    Systems/WorkloadManagement/Production/GridEnv=/usr/libexec/grid-env
+```
+It can be also defined as an option of the SiteDirector agent.  
 
