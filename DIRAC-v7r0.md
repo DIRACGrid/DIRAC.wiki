@@ -69,6 +69,8 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
   from TransformationMetaQueries;
 ```
 
+### Transformation: Configuration Option Change
+
 * The option Productions/ProductionFilesMaxResetCounter was renamed to Transformations/FilesMaxResetCounter
 
 **ProductionSystem**
