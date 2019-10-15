@@ -68,6 +68,9 @@ PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInput
   MetaDataType as ParameterType
   from TransformationMetaQueries;
 ```
+
+* The option Productions/ProductionFilesMaxResetCounter was renamed to Transformations/FilesMaxResetCounter
+
 **ProductionSystem**
 ====================
 
