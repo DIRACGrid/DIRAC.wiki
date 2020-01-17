@@ -118,9 +118,10 @@ As of v7r0, you do not need this option anymore
 ## MySQL 
 
 There is a change of MySQL client version between the bundle and DIRACOS, the later one being more recent.
-This has two consequences on the MySQL server side:
+This has several consequences on the MySQL server side:
 * The server certificate has to support recent encryption 
 * The query cache should be disabled, otherwise there is a bug in MySQL resulting in the older or the newer client crashing if they are used in parallel. This can be done by setting `query-cache-size=0` and or `query-cache-type=0` (more details https://cern.service-now.com/service-portal/view-incident.do?n=INC2043147)
+* MySQL server 5.6 only: because of different Cipher list between server and client, the encryption has to be disabled. Comment out all the `ssl-*` options of your server configuration
 
 ## GridEnv
 
