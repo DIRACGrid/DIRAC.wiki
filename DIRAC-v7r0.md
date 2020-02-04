@@ -75,7 +75,8 @@ And create a view as following:
 
 ### Transformation: Configuration Option Change
 
-* The option Productions/ProductionFilesMaxResetCounter was renamed to Transformations/FilesMaxResetCounter
+* In case you used in the past the option found in the /Operations section of your Configuration called "Productions/ProductionFilesMaxResetCounter": it was renamed to "Transformations/FilesMaxResetCounter". 
+
 
 **ProductionSystem**
 ====================
