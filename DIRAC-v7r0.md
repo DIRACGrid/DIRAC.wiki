@@ -54,13 +54,17 @@ Jobs parameters on ElasticSearch backend
 **TransformationSystem**
 ========================
 
-PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInputDataQuery table with a new table TransformationMetaQueries, which stores both Input and Output MetaQueries. In order to guarantee backward compatibility, before deploying the release, it's necessary to rename the TransformationInputDataQuery table and create a view as following:
+PR https://github.com/DIRACGrid/DIRAC/pull/3703 replaces the TransformationInputDataQuery table with a new table TransformationMetaQueries, which stores both Input and Output MetaQueries. In order to guarantee backward compatibility, before deploying the release, it's necessary to rename the TransformationInputDataQuery table:
 ```sql
   ALTER TABLE `TransformationInputDataQuery` RENAME `TransformationMetaQueries`, 
   ADD COLUMN QueryType VARCHAR(8), 
   CHANGE COLUMN `ParameterName` `MetaDataName` VARCHAR(512) NOT NULL, 
   CHANGE COLUMN `ParameterValue` `MetaDataValue` blob NOT NULL,  
   CHANGE COLUMN `ParameterType` `MetaDataType` VARCHAR(8) NOT NULL;
+```
+
+And create a view as following:
+```sql
   CREATE OR REPLACE VIEW `TransformationInputDataQuery` AS 
   SELECT TransformationID, 
   MetaDataName as ParameterName, 
