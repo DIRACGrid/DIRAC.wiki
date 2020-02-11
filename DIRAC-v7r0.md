@@ -105,8 +105,8 @@ The old FTS system has been completely removed.
 
 These plugins are superseeded for a long time by `GFAL2_SRM2Storage` and `GFAL2_XROOTStorage`
 
-** MonitoringSystem**
-=======================
+**MonitoringSystem**
+=====================
 
 Introduction of a configuration parameter `IndexPrefix` in the configuration system under:
 ```
