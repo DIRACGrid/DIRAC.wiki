@@ -105,3 +105,11 @@ The old FTS system has been completely removed.
 
 These plugins are superseeded for a long time by `GFAL2_SRM2Storage` and `GFAL2_XROOTStorage`
 
+** MonitoringSystem**
+=======================
+
+Introduction of a configuration parameter `IndexPrefix` in the configuration system under:
+```
+Systems/Monitoring/<Setup>/Databases/MonitoringDB/IndexPrefix
+```
+If this parameter is present in the CS, all the indices that are created on the Elasticsearch instance are prefixed with this string. If this parameter is not set, the setup name is used to prefix indices (default before this change).
