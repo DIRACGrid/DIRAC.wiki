@@ -1,6 +1,6 @@
 # MySQL versions supported
 
-MySQL version 8 is now supported (as well as 5.6 and 5.7)
+[TECH PREVIEW] MySQL version 8 is now in pre-supported mode: the tests that we have done didn't show any issue, but are not conclusive.
 
 # Dynamic instantiation of the FileCatalog plugins
 
