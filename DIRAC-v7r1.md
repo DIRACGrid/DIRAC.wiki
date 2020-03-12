@@ -2,6 +2,10 @@
 
 [TECH PREVIEW] MySQL version 8 is now in pre-supported mode: the tests that we have done didn't show any issue, but are not conclusive.
 
+# Framework
+
+[TECH PREVIEW] ThreadPool - replaced by ThreadPoolExecutor(native python). To activate ...[]
+
 # Dynamic instantiation of the FileCatalog plugins
 
 FileCatalog is now instantiating plugins using ObjectLoader mechanism, which allows to provide plugins in extensions. One side effect is that SecurityPolicy plugins are dropped and the only one exisiting VOMSPolicy became VOMSSecurityManager. For those installations that used PolicyBasedSecurityManager, the configuration should be changed in order to use  VOMSSecurityManager instead.
@@ -21,3 +25,4 @@ recent proxy is available. If a user deletes the proxy from the ProxyManager, th
 # Changes in APIs for Resources Helpers (ConfigurationSystem)
 
 PR https://github.com/DIRACGrid/DIRAC/pull/4491 makes order in the CS helpers for the /Resources CS section. The helpers DIRAC.Core.Utilities.SiteCEMapping and DIRAC.Core.Utilities.SitesDIRACGOCDBMapping are now deprecated in favor of DIRAC.ConfigurationSystem.Client.Helpers.Resources. While backward compatibility will be maintained, you are invited to adjust your DIRAC extension accordingly.
+
