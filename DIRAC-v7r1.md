@@ -6,4 +6,12 @@
 
 FileCatalog is now instantiating plugins using ObjectLoader mechanism, which allows to provide plugins in extensions. One side effect is that SecurityPolicy plugins are dropped and the only one exisiting VOMSPolicy became VOMSSecurityManager. For those installations that used PolicyBasedSecurityManager, the configuration should be changed in order to use  VOMSSecurityManager instead.
 
+# Changes in the X.509 certificate proxies management
 
+The DIRAC ProxyManager services keeps uploaded long-living proxies in order to provide them for asynchronous
+operations performed on the user's behalf. Proxies with different user's groups are uploaded independently. In this release only one proxy is uploaded per user without embedded DIRAC group extension. As a consequence, 
+there will be no DIRAC group value in the output of dirac-proxy-init|upload commands and in the Web Portal
+Proxy Manager application. 
+
+The already uploaded proxies with the DIRAC group extension embedded are still valid and will be used if no more
+recent proxy is available.  
