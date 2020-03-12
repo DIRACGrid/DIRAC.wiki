@@ -9,9 +9,10 @@ FileCatalog is now instantiating plugins using ObjectLoader mechanism, which all
 # Changes in the X.509 certificate proxies management
 
 The DIRAC ProxyManager services keeps uploaded long-living proxies in order to provide them for asynchronous
-operations performed on the user's behalf. Proxies with different user's groups are uploaded independently. In this release only one proxy is uploaded per user without embedded DIRAC group extension. As a consequence, 
-there will be no DIRAC group value in the output of dirac-proxy-init|upload commands and in the Web Portal
-Proxy Manager application. 
+operations performed on the user's behalf. Proxies with different user's groups were uploaded independently. 
+Starting from this release only one proxy is uploaded per user without embedded DIRAC group extension. As a
+consequence, there will be no DIRAC group value in the output of dirac-proxy-init|upload commands and in the 
+Web Portal Proxy Manager application. 
 
 The already uploaded proxies with the DIRAC group extension embedded are still valid and will be used if no more
-recent proxy is available.  
+recent proxy is available. If a user deletes the proxy from the ProxyManager, ... 
