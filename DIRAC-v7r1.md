@@ -10,10 +10,10 @@ FileCatalog is now instantiating plugins using ObjectLoader mechanism, which all
 
 The DIRAC ProxyManager services keeps uploaded long-living proxies in order to provide them for asynchronous
 operations performed on the user's behalf. Proxies with different user's groups were uploaded independently. 
-Starting from this release only one proxy is uploaded per user without embedded DIRAC group extension. As a
+Starting from this release only one proxy is uploaded per user without an embedded DIRAC group extension. As a
 consequence, there will be no DIRAC group value in the output of dirac-proxy-init|upload commands and in the 
 Web Portal Proxy Manager application. When a user proxy with a particular group will be requested by some DIRAC service, the proxy will be dressed with the DIRAC group extension on the fly and then delegated to the target
 component.  
 
 The already uploaded proxies with the DIRAC group extension embedded are still valid and will be used if no more
-recent proxy is available. If a user deletes the proxy from the ProxyManager, then proxies for all the user groups will be no more available from the ProxyManager. This differs from the current behavior where the user can delete only the proxy with a particular user group nd keep other proxies uploaded. 
+recent proxy is available. If a user deletes the proxy from the ProxyManager, then proxies for all the user groups will be no more available. This differs from the current behavior where the user can delete only the proxy with a particular user group and keep other proxies uploaded. 
