@@ -4,7 +4,7 @@
 
 # Dynamic instantiation of the FileCatalog plugins
 
-FileCatalog is now instantiating plugins using ObjectLoader mechanism, which allows to provide plugins in extensions. One side effect is that SecurityPolicy plugins are dropped and the only one exisiting VOMSPolicy became VOMSSecurityManager. For those installations that used PolicyBasedSecurityManager, the configuration should be changed in order to use  VOMSSecurityManager instead.
+FileCatalog is now instantiating plugins using ObjectLoader mechanism, which allows to provide plugins in extensions. One side effect is that SecurityPolicy plugins are dropped and the only one existing VOMSPolicy becomes VOMSSecurityManager. For those installations that used PolicyBasedSecurityManager, the configuration should be changed in order to use VOMSSecurityManager instead.
 
 # Changes in the X.509 certificate proxies management
 
@@ -16,3 +16,7 @@ Web Portal Proxy Manager application.
 
 The already uploaded proxies with the DIRAC group extension embedded are still valid and will be used if no more
 recent proxy is available. If a user deletes the proxy from the ProxyManager, ... 
+
+# Changes in APIs for Resources Helpers (ConfigurationSystem)
+
+PR https://github.com/DIRACGrid/DIRAC/pull/4491 makes order in the CS helpers for the /Resources CS section. The helpers `DIRAC.Core.Utilities.SiteCEMapping` and `DIRAC.Core.Utilities.SitesDIRACGOCDBMapping` are now deprecated in favor of `DIRAC.ConfigurationSystem.Client.Helpers.Resources`. While backward compatibility will be maintained, you are invited to adjust your DIRAC extension accordingly.
