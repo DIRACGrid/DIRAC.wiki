@@ -7,7 +7,7 @@ USE TransformationDB;
 ALTER TABLE Transformations MODIFY TransformationGroup VARCHAR(255) NOT NULL default 'General';
 ```
 ---
-## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
+## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r21
 
 Accounting
 ----------
