@@ -1,3 +1,4 @@
+---
 ## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
 
 DB changes to (old) FTSDB
@@ -12,7 +13,8 @@ ALTER TABLE FTSJob MODIFY Error VARCHAR(2048);
 ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 ```
 
-# from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r19
+---
+## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r19
 
 #### old FTS system:
 
