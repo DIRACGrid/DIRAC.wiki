@@ -27,6 +27,8 @@ Release information:
 
    `DIRACOS: how to migrate? <https://github.com/DIRACGrid/DIRAC/wiki/migrateDIRACOS>`_ 
 
+   `MySQL 5.7: how to migrate? <https://github.com/DIRACGrid/DIRAC/wiki/mySQL57>`_ 
+
    `DIRAC v7r0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0>`_ 
 
    `DIRAC v6r22p15: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r22p15>`_ 
