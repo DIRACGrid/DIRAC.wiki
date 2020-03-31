@@ -1,3 +1,27 @@
+--- 
+## from https://github.com/DIRACGrid/DIRAC/pull/4503 (v6r22)
+
+```sql
+USE TransformationDB;
+
+ALTER TABLE Transformations MODIFY TransformationGroup VARCHAR(255) NOT NULL default 'General';
+```
+---
+## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
+
+Accounting
+----------
+
+https://github.com/DIRACGrid/DIRAC/pull/3933)
+
+```sql
+
+USE AccountingDB
+
+ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY FinalMinorStatus VARCHAR(256) NOT NULL;
+ALTER TABLE `ac_key_LHCb-Production_Job_ FinalMinorStatus` MODIFY value VARCHAR(256) NOT NULL;
+```
+
 ---
 ## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
 
