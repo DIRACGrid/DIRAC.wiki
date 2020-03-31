@@ -1,4 +1,4 @@
-# from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
+## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
 
 DB changes to (old) FTSDB
 -------------------------
