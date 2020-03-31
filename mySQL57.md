@@ -13,6 +13,28 @@ ALTER TABLE FTSJob MODIFY Error VARCHAR(2048);
 ALTER TABLE FTSJob MODIFY FailedSize BIGINT;
 ```
 
+DFC LHCb Manager
+----------------
+
+Two stored procedures need to be recreated BEFORE updating to MySQL 5.7: ps_delete_files and ps_delete_replicas_from_file_ids. For this, from the  `DIRAC/DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql`, for each of the two procedures, copy the whole PL/SQL code chunk, and copy paste it in MySQL
+
+```
+DROP PROCEDURE IF EXISTS [...]
+[...]
+END //
+DELIMITER ;
+```
+**RequestManagementSystem**
+---------------------------
+
+To accommodate the stricter MySQL 5.7:
+
+```sql
+use ReqDB;
+ALTER TABLE Request MODIFY Error VARCHAR(2048);
+ALTER TABLE Operation MODIFY Error VARCHAR(2048);
+ALTER TABLE File MODIFY Error VARCHAR(2048);
+```
 ---
 ## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r19
 
