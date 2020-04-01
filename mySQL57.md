@@ -1,3 +1,5 @@
+**NB: for MariaDB compatibity wrt to MySQL please refer to https://mariadb.com/kb/en/mariadb-vs-mysql-compatibility/#drop-in-compatibility-of-specific-mariadb-versions**
+
 --- 
 ## from https://github.com/DIRACGrid/DIRAC/pull/4503 (v6r22)
 
