@@ -26,6 +26,22 @@ ALTER TABLE `ac_in_LHCb-Production_Job` MODIFY FinalMinorStatus VARCHAR(256) NOT
 ALTER TABLE `ac_key_LHCb-Production_Job_ FinalMinorStatus` MODIFY value VARCHAR(256) NOT NULL;
 ```
 
+https://github.com/DIRACGrid/DIRAC/pull/4290 (v7r0)
+Extend User and Site from 32 to 64 characters in AccountingDB.
+
+```sql                                                                                                                              ALTER TABLE ac_in_GridPP_DataOperation MODIFY User VARCHAR(64) NOT NULL;                                                                                                                                        
+ALTER TABLE ac_key_GridPP_DataOperation_User MODIFY value VARCHAR(64) NOT NULL;  
+                                                                                                                                                                                                                
+ALTER TABLE ac_in_GridPP_Job MODIFY User VARCHAR(64) NOT NULL;                                                                                                                                                  
+ALTER TABLE ac_in_GridPP_Job MODIFY Site VARCHAR(64) NOT NULL;                                                                                                                                                  
+ALTER TABLE ac_key_GridPP_Job_User MODIFY value VARCHAR(64) NOT NULL;                                                                                                                                           
+ALTER TABLE ac_key_GridPP_Job_Site MODIFY value VARCHAR(64) NOT NULL;                                                                                                                                           
+                                                                                                                                                                                                                
+ALTER TABLE ac_in_GridPP_Pilot MODIFY Site VARCHAR(64) NOT NULL;                                                                                                                                                
+ALTER TABLE ac_in_GridPP_Pilot MODIFY User VARCHAR(64) NOT NULL;                                                                                                                                                
+ALTER TABLE ac_key_GridPP_Pilot_Site MODIFY value VARCHAR(64) NOT NULL;                                                                                                                                         
+ALTER TABLE ac_key_GridPP_Pilot_User MODIFY value VARCHAR(64) NOT NULL;  
+```
 ---
 ## from https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v6r20
 
