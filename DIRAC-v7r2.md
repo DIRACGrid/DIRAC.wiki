@@ -7,3 +7,14 @@ MySQL version 8 ... [expand]
 In order to support multi VO and make the InputData module work with certificate needs to be moved to Operatins section::
 
 /DIRAC/VOPolicy/InputDataModule -> /DIRAC/Operations/InputDataPolicy
+
+# Removal of PyGSI
+
+The home made wrapper of openssl (`pyGSI`) has been removed in favour of the standard `M2Crypto` library.
+It was first made available in v7r0 and was the default in v7r1.
+
+M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So you may need to adapt your environment a bit. Here are a few hints:
+
+* SAN in your certificates: if you are contacting a machine using its aliases, make sure that all the aliases are in the SubjectAlternativeName (SAN) field of the certificates
+* FQDN in the configuration: SAN normally contains only FQDN, so make sure you use the FQDN in the CS as well (e.g. `mymachine.cern.ch` and not `mymachine`)
+* ComponentInstaller screwed: like any change you do on your hosts, the ComponentInstaller will duplicate the entry. So if you change the CS to put FQDN, the machine will appear twice. 
