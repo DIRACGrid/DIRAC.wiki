@@ -4,7 +4,8 @@
 As of v7r0, `Externals` and `Lcgbundle` packages are replaced by `DIRACOS`. 
 Note that `runit`, as well as `mySQL`, are not anymore distributed, and you must install them by yourself. RPMs are provided here: http://diracproject.web.cern.ch/diracproject/rpm/
 
-Please follow migration instructions [here](https://github.com/DIRACGrid/DIRAC/wiki/migrateDIRACOS)
+Please follow migration instructions [here](https://github.com/DIRACGrid/DIRAC/wiki/migrateDIRACOS).
+Note that you can migrate to using DIRACOS while using DIRAC v6r22, and only later migrate to DIRAC v7r0.
 
 **Pilot 3**
 ===========
