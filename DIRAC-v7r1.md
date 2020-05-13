@@ -4,7 +4,7 @@
 
 # Framework
 
-[TECH PREVIEW] ThreadPool - replaced by ThreadPoolExecutor(native python). To activate ...[]
+[TECH PREVIEW] ThreadPool - replaced by ThreadPoolExecutor(native python). To activate please set the `DIRAC_USE_NEWTHREADPOOL=yes` environment variable in bashrc.
 
 # Dynamic instantiation of the FileCatalog plugins
 
