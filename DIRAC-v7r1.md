@@ -20,7 +20,9 @@ Web Portal Proxy Manager application. When a user proxy with a particular group 
 component.  
 
 The already uploaded proxies with the DIRAC group extension embedded are still valid and will be used if no more
-recent proxy is available. If a user deletes the proxy from the ProxyManager, then proxies for all the user groups will be no more available. This differs from the current behavior where the user can delete only the proxy with a particular user group and keep other proxies uploaded. 
+recent proxy is available. If a user deletes the proxy from the ProxyManager, then proxies for all the user groups will be no more available. This differs from the current behavior where the user can delete only the proxy with a particular user group and keep other proxies uploaded.
+
+To protect against the possibility of downloading a proxy certificate with a specific group, the group option `DownloadableProxy` is implemented. If no value is set, then a proxy with this group is allowed to load by default.
 
 # Changes in APIs for Resources Helpers (ConfigurationSystem)
 
