@@ -43,7 +43,7 @@ If needed, it can be temporarily disabled by setting the environment variable `D
 
 # Production System
 
-If already installed the following change should be applied to the ProductionDB:
+If already installed the following changes should be applied to the ProductionDB:
 
 ```sql
 
