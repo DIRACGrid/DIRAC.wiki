@@ -40,3 +40,15 @@ M2Crypto (or any standard tool that respects TLS..) will be stricter than PyGSI.
 * ComponentInstaller screwed: like any change you do on your hosts, the ComponentInstaller will duplicate the entry. So if you change the CS to put FQDN, the machine will appear twice. 
 
 If needed, it can be temporarily disabled by setting the environment variable `DIRAC_USE_M2CRYPTO` to `No`.
+
+# Production System
+
+If already installed the following change should be applied to the ProductionDB:
+
+```sql
+
+alter table ProductionSteps modify InputQuery longblob; 
+alter table ProductionSteps modify OutputQuery longblob; 
+```
+
+
