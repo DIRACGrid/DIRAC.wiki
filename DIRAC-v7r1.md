@@ -51,4 +51,10 @@ alter table ProductionSteps modify InputQuery longblob;
 alter table ProductionSteps modify OutputQuery longblob; 
 ```
 
+# Configuration files require `--cfg`
 
+Previously, any files ending with `.cfg` was interpreted as a DIRAC configuration file by DIRAC scripts. Now, this requires the explicit `--cfg` option.
+In order to update all the `run` files for services and agents, you can run the following
+```
+find -L /opt/dirac/startup/ -name run -exec sed -i.bak -E '/--cfg/! s| ((/[a-zA-Z_0-9]+)+\.cfg)| --cfg \1|g' {} \;
+```
