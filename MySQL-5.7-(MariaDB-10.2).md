@@ -29,7 +29,11 @@ ALTER TABLE `ac_key_LHCb-Production_Job_ FinalMinorStatus` MODIFY value VARCHAR(
 https://github.com/DIRACGrid/DIRAC/pull/4290 (v7r0)
 Extend User and Site from 32 to 64 characters in AccountingDB.
 
-```sql                                                                                                                              ALTER TABLE ac_in_GridPP_DataOperation MODIFY User VARCHAR(64) NOT NULL;                                                                                                                                        
+```sql
+
+USE AccountingDB;
+
+ALTER TABLE ac_in_GridPP_DataOperation MODIFY User VARCHAR(64) NOT NULL;                                                                                                                                        
 ALTER TABLE ac_key_GridPP_DataOperation_User MODIFY value VARCHAR(64) NOT NULL;  
                                                                                                                                                                                                                 
 ALTER TABLE ac_in_GridPP_Job MODIFY User VARCHAR(64) NOT NULL;                                                                                                                                                  
