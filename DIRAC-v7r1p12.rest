@@ -1,3 +1,12 @@
 Resource Status System database schema modification
 ===================================================
 
+In this patch the RSS databases are updated in order to add VO specific
+behavior. This requires modification of the databases' schema. This can be achieved
+with the following SQL commands:::
+
+   USE ResourceManagementDB;
+   ALTER TABLE PilotCache ADD VO VARCHAR(64) COLLATE utf8_unicode_ci NOT NULL DEFAULT 'all';
+   ALTER TABLE PilotCache DROP PRIMARY KEY, ADD PRIMARY KEY (`Site`,`CE`,`VO`);
+   ALTER TABLE PolicyResult ADD VO VARCHAR(64) COLLATE utf8_unicode_ci NOT NULL DEFAULT 'all';
+   ALTER TABLE PolicyResult DROP PRIMARY KEY, ADD PRIMARY KEY (`Element`,`Name`,`StatusType`,`PolicyName`,`VO`);  
