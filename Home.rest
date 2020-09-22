@@ -23,7 +23,7 @@ Release information:
  
    `DIRAC v7r2: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2>`_    
 
-   `DIRAC v7r1p34: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r1p34>`_    
+   `DIRAC v7r1p12: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r1p12>`_    
    
    `DIRAC v7r1: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r1>`_    
 
