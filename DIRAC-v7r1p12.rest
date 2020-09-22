@@ -2,7 +2,7 @@ Resource Status System database schema modification
 ===================================================
 
 In this patch the RSS databases are updated in order to add VO specific
-behavior. This requires modification of the databases' schema. This can be achieved
+behavior. It requires modification of the databases' schema. This can be achieved
 with the following SQL commands:::
 
    USE ResourceManagementDB;
