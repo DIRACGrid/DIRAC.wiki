@@ -1,1 +1,0 @@
-*Resource Status System database schema modification* 
