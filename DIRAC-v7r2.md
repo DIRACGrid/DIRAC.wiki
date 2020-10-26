@@ -21,9 +21,15 @@ M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So y
 
 # Monitoring
 
+- `Component` monitoring type should now be reliable
+- NEW: `RMSMonitoring`
 In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonitoring` flag to _yes/true_ inside
 `/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.
 
 # Elastic Job Parameters on ElasticSearch
 
 Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0#jobs-parameters-on-elasticsearch-backend), you can now safely use ElasticSearch for Job Parameters: see [doc](https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/WorkloadManagement/architecture.html?highlight=JobParameters#databases)
+
+# New JobDB option `CompressJDLs` 
+
+From [#4367](https://github.com/DIRACGrid/DIRAC/pull/4367)
