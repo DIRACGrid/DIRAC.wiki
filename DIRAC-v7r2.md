@@ -23,3 +23,7 @@ M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So y
 
 In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonitoring` flag to _yes/true_ inside
 `/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.
+
+# Elastic Job Parameters on ElasticSearch
+
+Following a previous "tech preview", you can now safely use ElasticSearch for Job Parameters: https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0#jobs-parameters-on-elasticsearch-backend
