@@ -1,6 +1,6 @@
-# MySQL versions supported
+# ElasticSearch versions supported
 
-MySQL version 8 ... [expand]
+ElasticSearch version 7.x is now supported. The support for version 5 could not be assured.
 
 # Move VOPolicy/InputDataModule to Operations
 
@@ -18,3 +18,8 @@ M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So y
 * SAN in your certificates: if you are contacting a machine using its aliases, make sure that all the aliases are in the SubjectAlternativeName (SAN) field of the certificates
 * FQDN in the configuration: SAN normally contains only FQDN, so make sure you use the FQDN in the CS as well (e.g. `mymachine.cern.ch` and not `mymachine`)
 * ComponentInstaller screwed: like any change you do on your hosts, the ComponentInstaller will duplicate the entry. So if you change the CS to put FQDN, the machine will appear twice. 
+
+# Monitoring
+
+In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonitoring` flag to _yes/true_ inside
+`/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.
