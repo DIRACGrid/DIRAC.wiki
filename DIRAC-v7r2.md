@@ -26,4 +26,4 @@ In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonito
 
 # Elastic Job Parameters on ElasticSearch
 
-Following a previous "tech preview", you can now safely use ElasticSearch for Job Parameters: https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0#jobs-parameters-on-elasticsearch-backend, see [doc](https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/WorkloadManagement/architecture.html?highlight=JobParameters#databases)
+Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0#jobs-parameters-on-elasticsearch-backend), you can now safely use ElasticSearch for Job Parameters: see [doc](https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/WorkloadManagement/architecture.html?highlight=JobParameters#databases)
