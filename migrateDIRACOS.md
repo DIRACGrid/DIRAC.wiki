@@ -10,7 +10,7 @@ For more information about DIRACOS itself, see [DIRACOS repo](https://github.com
 
 DIRACOS will not come with `runit` anymore. This means that, if you have not already done it, you must make sure that your runit installation does not depend on DIRAC.
 
-Please see [here](https://dirac.readthedocs.io/en/latest/AdministratorGuide/InstallingDIRACService/index.html#installing-runit) for how it should be.
+Please see [here](https://dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/InstallingDiracServer.html#installing-runit) for how it should be.
 
 ## bashrc
 
