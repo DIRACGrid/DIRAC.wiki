@@ -33,3 +33,4 @@ Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC
 # New JobDB option `CompressJDLs` 
 
 From [#4367](https://github.com/DIRACGrid/DIRAC/pull/4367)
+To activate, add `CompressJDLs=True` option in `/Systems/WorkloadManagement/<setup>/DB/JobDB`
