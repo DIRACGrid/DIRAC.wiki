@@ -34,3 +34,7 @@ Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC
 
 From [#4367](https://github.com/DIRACGrid/DIRAC/pull/4367)
 To activate, add `CompressJDLs=True` option in `/Systems/WorkloadManagement/<setup>/DB/JobDB`
+
+# Web configuration
+
+The file `etc/web.cfg` is not read anymore: **before** upgrading/installing, make sure that its content is added top the CS.
