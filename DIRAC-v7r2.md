@@ -38,5 +38,5 @@ To activate, add `CompressJDLs=True` option in `/Systems/WorkloadManagement/<set
 # Web configuration
 
 The file `etc/web.cfg` is not read anymore: **before** upgrading/installing, make sure that its content is added top the CS.
-Nginx now acts as a simple server file to serve the static files (previously the tornado and the corresponding handler were responsible for this). Therefore, in addition to nginx itself, you need to install the web dev plug-in, what is described in the WebAppDIRAC installation instructions. Note that this nginx configuration can also be installed separately from the web portal and used as an additional file server.
+Nginx now([#4829](https://github.com/DIRACGrid/DIRAC/pull/4829) and [#423](https://github.com/DIRACGrid/WebAppDIRAC/pull/423)) acts as a simple server file to serve the static files (previously the `tornado` and the corresponding handler were responsible for this). Therefore, in addition to nginx itself, you need to install the web dev plug-in, what is described in the `WebAppDIRAC` installation instructions. Note that this nginx configuration can also be installed separately from the web portal and used as an additional file server.
 
