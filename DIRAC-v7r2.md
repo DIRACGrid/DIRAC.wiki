@@ -1,6 +1,6 @@
 # ElasticSearch versions supported
 
-ElasticSearch version 7.x is now supported. The support for version 5 could not be assured.
+ElasticSearch version 7.x is now supported. The support for version 5 or earlier could not be assured.
 
 # Move VOPolicy/InputDataModule to Operations
 
@@ -10,7 +10,7 @@ In order to support multi VO and make the InputData module work with certificate
 
 # Removal of PyGSI
 
-The home made wrapper of openssl (`pyGSI`) has been removed in favour of the standard `M2Crypto` library.
+The home made wrapper of openssl (`pyGSI`) has been finally fully removed in favor of the more standard `M2Crypto` library.
 It was first made available in v7r0 and was the default in v7r1.
 
 M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So you may need to adapt your environment a bit. Here are a few hints:
@@ -30,7 +30,13 @@ In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonito
 
 Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0#jobs-parameters-on-elasticsearch-backend), you can now safely use ElasticSearch for Job Parameters: see [doc](https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/WorkloadManagement/architecture.html?highlight=JobParameters#databases)
 
-# New JobDB option `CompressJDLs` 
+# WorkloadManagement
+
+## New agent
+
+The PR [4874](https://github.com/DIRACGrid/DIRAC/pull/4874) introduced a new agent and a script for helping synchronizing the pilot files, offering a way to solve issue [4697](https://github.com/DIRACGrid/DIRAC/issues/4697).
+
+## New JobDB option `CompressJDLs` 
 
 From [#4367](https://github.com/DIRACGrid/DIRAC/pull/4367)
 To activate, add `CompressJDLs=True` option in `/Systems/WorkloadManagement/<setup>/DB/JobDB`
