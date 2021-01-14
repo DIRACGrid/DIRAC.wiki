@@ -46,3 +46,8 @@ To activate, add `CompressJDLs=True` option in `/Systems/WorkloadManagement/<set
 The file `etc/web.cfg` is not read anymore: **before** upgrading/installing, make sure that its content is added top the CS.
 Nginx now([#4829](https://github.com/DIRACGrid/DIRAC/pull/4829) and [#423](https://github.com/DIRACGrid/WebAppDIRAC/pull/423)) acts as a simple server file to serve the static files (previously the `tornado` and the corresponding handler were responsible for this). Therefore, in addition to nginx itself, you need to install the web dev plug-in, what is described in the [`WebAppDIRAC` installation instructions](https://dirac.readthedocs.io/en/integration/AdministratorGuide/ServerInstallations/InstallingWebAppDIRAC.html). Note that this nginx configuration can also be installed separately from the web portal and used as an additional file server.
 
+# Rename of scripts
+
+The python script implementing the commands in DIRAC have been renamed to contain `_` instead of `-`. The actual user facing commands are unaffected (i.e. `dirac-proxy-init` is now implemented in `dirac_proxy_init.py`). This requires the runit scripts to be modified to run `dirac_service.py` instead of `dirac-service.py`. TODO ADD EXAMPLE
+
+This is optional in v7r2 but will be required before moving to v7r3.
