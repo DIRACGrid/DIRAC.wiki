@@ -22,7 +22,7 @@ M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So y
 # Monitoring
 
 - `Component` monitoring type should now be reliable
-- NEW: `RMSMonitoring`
+- **NEW**: `RMSMonitoring`
 In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonitoring` flag to _yes/true_ inside
 `/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.
 
@@ -32,9 +32,12 @@ Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC
 
 # WorkloadManagement
 
-## New agent
+## Changes in pilot files synchronization
 
-The PR [4874](https://github.com/DIRACGrid/DIRAC/pull/4874) introduced a new agent and a script for helping synchronizing the pilot files, offering a way to solve issue [4697](https://github.com/DIRACGrid/DIRAC/issues/4697).
+The PR [4874](https://github.com/DIRACGrid/DIRAC/pull/4874) did two things:
+- removed the ConfigurationServer hook for updating the pilot files.
+- introduced a new agent and a script for helping synchronizing the pilot files, offering a way to solve issue [4697](https://github.com/DIRACGrid/DIRAC/issues/4697). The agent is called `PilotSyncAgent` and can be installed as all other agents using the `dirac-admin-sysadmin-cli`. Please refer to the agent documentation for a complete info on how to use it. 
+- A script is also provided with the same functionalities of the agent.
 
 ## New JobDB option `CompressJDLs` 
 
