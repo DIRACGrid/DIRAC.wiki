@@ -25,7 +25,7 @@ To protect against the possibility of downloading a proxy certificate with a spe
 
 # Changes in APIs for Resources Helpers (ConfigurationSystem)
 
-PR https://github.com/DIRACGrid/DIRAC/pull/4491 makes order in the CS helpers for the /Resources CS section. The helpers DIRAC.Core.Utilities.SiteCEMapping and DIRAC.Core.Utilities.SitesDIRACGOCDBMapping are now deprecated in favor of DIRAC.ConfigurationSystem.Client.Helpers.Resources. While backward compatibility will be maintained, you are invited to adjust your DIRAC extension accordingly.
+PR https://github.com/DIRACGrid/DIRAC/pull/4491 makes order in the CS helpers for the */Resources* CS section. The helpers `DIRAC.Core.Utilities.SiteCEMapping` and `DIRAC.Core.Utilities.SitesDIRACGOCDBMapping` are now deprecated in favor of `DIRAC.ConfigurationSystem.Client.Helpers.Resources`. While backward compatibility will be maintained, you are invited to adjust your DIRAC extension accordingly.
 
 # Replacement of PyGSI with M2Crypto
 
