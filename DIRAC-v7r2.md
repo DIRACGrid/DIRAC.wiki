@@ -19,6 +19,15 @@ M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So y
 * FQDN in the configuration: SAN normally contains only FQDN, so make sure you use the FQDN in the CS as well (e.g. `mymachine.cern.ch` and not `mymachine`)
 * ComponentInstaller screwed: like any change you do on your hosts, the ComponentInstaller will duplicate the entry. So if you change the CS to put FQDN, the machine will appear twice. 
 
+# Framework
+
+Within PR https://github.com/DIRACGrid/DIRAC/pull/4956 we renamed a few columns of MySQL tables, to avoid conflicts with reserved keywords in MySQL 8. Specifically:
+
+```
+InstalledComponentsDB.Component.System -> InstalledComponentsDB.Component.DIRACSystem
+InstalledComponentsDB.Component.Module -> InstalledComponentsDB.Component.DIRACModule
+```
+
 # Monitoring
 
 - `Component` monitoring type should now be reliable
