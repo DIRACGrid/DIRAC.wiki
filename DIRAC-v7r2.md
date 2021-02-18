@@ -62,6 +62,10 @@ use ResourceManagementDB;
 ALTER TABLE `DowntimeCache` MODIFY `DowntimeID` VARCHAR(127);
 ```
 
+## StatesMonitoringAgent -> StatesAccountingAgent
+
+PR https://github.com/DIRACGrid/DIRAC/pull/4905 adds a new flag to the StatesAccountingAgent, called `Backend`, which can take the value of `Accounting` (which is the default), or `Monitoring` or `Accounting,Monitoring`. If `Monitoring` is in the backends list, then the StatesAccountingAgent replaces the StatesMonitoringAgent by committing to (also) the ElasticSearch backend of the *Monitoring* system.
+
 # Web configuration
 
 The file `etc/web.cfg` is not read anymore: **before** upgrading/installing, make sure that its content is added top the CS.
