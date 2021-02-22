@@ -10,6 +10,16 @@
 
 `FileCatalog` is now instantiating plugins using `ObjectLoader` mechanism, which allows to provide plugins in extensions. One side effect is that `SecurityPolicy` plugins are dropped and the only one existing `VOMSPolicy` became `VOMSSecurityManager`. For those installations that used `PolicyBasedSecurityManager`, the configuration should be changed in order to use  `VOMSSecurityManager` instead. The option `SecurityPolicy` can then be dropped 
 
+# New Status for FTS3 Files
+
+In order to acomodate for CTA storage, the `Files` table of the `FTS3DB` needs an update
+
+```
+alter table Files CHANGE status status enum('New','Submitted','Ready','Active','Finished','Canceled','Staging','Failed','Defunct','Started', 'Not_used') DEFAULT 'New'; 
+```
+
+For more details, see https://github.com/DIRACGrid/DIRAC/pull/4891
+
 # Changes in the X.509 certificate proxies management
 
 The DIRAC ProxyManager services keeps uploaded long-living proxies in order to provide them for asynchronous
