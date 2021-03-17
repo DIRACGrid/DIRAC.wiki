@@ -1,3 +1,7 @@
+## python3 clients
+
+python3 clients are now fully supported ... []
+
 ## StatesMonitoringAgent -> StatesAccountingAgent
 
 The agent `StatesMonitoringAgent` has been removed.
