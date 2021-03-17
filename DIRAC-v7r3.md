@@ -4,7 +4,7 @@ python3 clients are now fully supported ... []
 
 ## StatesMonitoringAgent -> StatesAccountingAgent
 
-The agent `StatesMonitoringAgent` has been removed.
+The agent `WorkloadManagement/StatesMonitoringAgent` has been removed.
 
 ## Removed SystemLogging
 
