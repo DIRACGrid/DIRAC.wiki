@@ -76,6 +76,9 @@ Starting with this version, a description of the organization of the simple serv
 
 # Rename of scripts
 
-The python script implementing the commands in DIRAC have been renamed to contain `_` instead of `-`. The actual user facing commands are unaffected (i.e. `dirac-proxy-init` is now implemented in `dirac_proxy_init.py`). This requires the runit scripts to be modified to run `dirac_service.py` instead of `dirac-service.py`. TODO ADD EXAMPLE
+The python script implementing the commands in DIRAC have been renamed to contain `_` instead of `-`. The actual user facing commands are unaffected (i.e. `dirac-proxy-init` is now implemented in `dirac_proxy_init.py`). This requires the runit scripts to be modified to run `dirac_service.py` instead of `dirac-service.py`. 
 
+```
+find -L /opt/dirac/startup/ -name run -exec sed -i.bak -E 's|dirac-([a-z]+).py|dirac_\1.py|g' {} \;
+```
 This is optional in v7r2 but will be required before moving to v7r3.
