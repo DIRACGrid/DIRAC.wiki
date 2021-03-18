@@ -16,4 +16,6 @@ Following PR https://github.com/DIRACGrid/DIRAC/pull/4303, the following service
 - agent `Framework/SystemLoggingDBCleaner`
 - agent `Framework/TopErrorMessageReporter`
 
+And the SystemLogging DB can be removed: `DROP DATABASE SystemLoggingDB`
+
 Users are encouraged to use the ES stack for logs aggregation like described in dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html
