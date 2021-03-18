@@ -96,6 +96,7 @@ In order to update all the `run` files for services and agents, you can run the 
 find -L /opt/dirac/startup/ -name run -exec sed -i.bak -E '/--cfg/! s| ((/[a-zA-Z_0-9]+)+\.cfg)| --cfg \1|g' {} \;
 ```
 
+
 # CERNLDAPSyncPlugin
 
 The VOMS2CSAgent can now use plugins to validate and append to the CS when adding new users. Currently the only available plugin is one for validating users against CERN's LDAP servers. This can be enabled by adding `SyncPluginName = CERNLDAP` to the `VOMS2CSAgent` plugin and existing users can have this information added by running [this script](https://gist.github.com/chrisburr/4f983e74952ec2324dbe2c46463f15d5).
