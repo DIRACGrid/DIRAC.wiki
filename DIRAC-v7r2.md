@@ -1,3 +1,14 @@
+# Python3 based clients
+
+With this version, there is a **experimental** support for Python 3 based, using [DIRACOS2](https://github.com/DIRACGrid/DIRACOS2) and python `pip`. The installation instructions can be found in DIRAC main README file.
+
+# Code structure, and moving towards python3
+
+If you have a DIRAC extension, and want to run python3 clients of your DIRAC extension, there are a few things to be done on your side:
+- The structure with src/PROJECTNAME/code... should be adopted 
+- A `setup.py` and/or `setup.cfg` file(s) should be written. See examples in LHCbDIRAC devel [code](https://gitlab.cern.ch/lhcb-dirac/LHCbDIRAC/-/tree/devel)
+- For Vanilla projects this affects COMDIRAC, and VMDIRAC, while WebAppDIRAC is only server, so no need to update immediately.
+
 # ElasticSearch versions supported
 
 ElasticSearch version 7.x is now supported. The support for version 5 or earlier could not be assured.
@@ -56,6 +67,10 @@ To activate, add `CompressJDLs=True` option in `/Systems/WorkloadManagement/<set
 
 Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r0#jobs-parameters-on-elasticsearch-backend), you can now safely use ElasticSearch for Job Parameters: see [doc](https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/WorkloadManagement/architecture.html?highlight=JobParameters#databases)
 
+## StatesMonitoringAgent -> StatesAccountingAgent
+
+PR https://github.com/DIRACGrid/DIRAC/pull/4905 adds a new flag to the StatesAccountingAgent, called `Backend`, which can take the value of `Accounting` (which is the default), or `Monitoring` or `Accounting,Monitoring`. If `Monitoring` is in the backends list, then the StatesAccountingAgent replaces the StatesMonitoringAgent by committing to (also) the ElasticSearch backend of the *Monitoring* system.
+
 # ResourceStatus System (RSS)
 
 Run the following MySQL commands:
@@ -65,9 +80,6 @@ use ResourceManagementDB;
 ALTER TABLE `DowntimeCache` MODIFY `DowntimeID` VARCHAR(127);
 ```
 
-## StatesMonitoringAgent -> StatesAccountingAgent
-
-PR https://github.com/DIRACGrid/DIRAC/pull/4905 adds a new flag to the StatesAccountingAgent, called `Backend`, which can take the value of `Accounting` (which is the default), or `Monitoring` or `Accounting,Monitoring`. If `Monitoring` is in the backends list, then the StatesAccountingAgent replaces the StatesMonitoringAgent by committing to (also) the ElasticSearch backend of the *Monitoring* system.
 
 # Web configuration
 
