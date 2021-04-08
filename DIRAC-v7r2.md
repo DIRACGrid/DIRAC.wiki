@@ -42,6 +42,13 @@ ALTER TABLE `Components` RENAME COLUMN `System` TO `DIRACSystem`
 ALTER TABLE `Components` RENAME COLUMN `Module` TO `DIRACModule`
 ```
 
+Additionally, [#5092](https://github.com/DIRACGrid/DIRAC/pull/5092) lengthens the `DIRACVersion` column to account for the potentially longer version numbers in Python 3 based installations:
+
+```sql
+USE InstalledComponentsDB;
+ALTER TABLE HostLogging MODIFY COLUMN DIRACVersion varchar(64);
+```
+
 # Monitoring
 
 - `Component` monitoring type should now be reliable
