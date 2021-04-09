@@ -106,7 +106,7 @@ This is optional in v7r2 but will be required before moving to v7r3.
 
 ## Changes for DFC schema 
 
-This is only if you use the LHCb managers (`FileManagerPS` and `DirectoryClosure`). Following [5057], 4 procedures need to be recreated:
+This is only if you use the LHCb managers (`FileManagerPS` and `DirectoryClosure`). Following [#5057](https://github.com/DIRACGrid/DIRAC/pull/5057), 4 procedures need to be recreated:
 
 ```
 ps_get_dir_logical_size
