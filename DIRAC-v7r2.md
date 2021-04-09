@@ -101,3 +101,18 @@ The python script implementing the commands in DIRAC have been renamed to contai
 find -L /opt/dirac/startup/ -name run -exec sed -i.bak -E 's|dirac-([a-z]+).py|dirac_\1.py|g' {} \;
 ```
 This is optional in v7r2 but will be required before moving to v7r3.
+
+# DataManagement
+
+## Changes for DFC schema 
+
+This is only if you use the LHCb managers (`FileManagerPS` and `DirectoryClosure`). Following https://github.com/DIRACGrid/DIRAC/pull/5057, 4 procedures need to be recreated:
+
+```
+ps_get_dir_logical_size
+ps_calculate_dir_logical_size
+ps_get_dir_physical_size
+ps_calculate_dir_physical_size
+```
+
+To do so, basically connect to the DB and execute this whole block https://github.com/DIRACGrid/DIRAC/blob/4176025445ff0b79d5b3aecf862ecb47139e0756/src/DIRAC/DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql#L1647-L1801
