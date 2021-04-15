@@ -101,6 +101,8 @@ The python script implementing the commands in DIRAC have been renamed to contai
 sed -i.bak -E 's@python \$DIRAC/DIRAC/Core/scripts/dirac[-_]([a-z]+)\.py@dirac-\1@g' /opt/dirac/runit/*/*/run
 ```
 
+HTTPS and WebApp services will also need to be changed from `exec python /path/to/something.py` to `exec something`.
+
 This is optional in v7r2 but will be required before moving to v7r3.
 
 # DataManagement
