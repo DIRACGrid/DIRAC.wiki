@@ -1,3 +1,15 @@
+# Rename of scripts
+
+For server installations: the **runit** scripts have to be modified to run `dirac-service` instead of `$DIRAC/DIRAC/Core/scripts/dirac-service.py`. Same for `dirac-agent` and `dirac-executor`. So, login in each of your server installations, `sudo su dirac` and run:
+
+```bash
+sed -i.bak -E 's@python \$DIRAC/DIRAC/Core/scripts/dirac[-_]([a-z]+)\.py@dirac-\1@g' /opt/dirac/runit/*/*/run
+```
+
+HTTPS and WebApp services will also need to be changed from `exec python /path/to/something.py` to `exec something`.
+
+This is optional in v7r2 but will be required before moving to v7r3.
+
 # Python3 based clients
 
 With this version, there is a **experimental** support for Python 3 based, using [DIRACOS2](https://github.com/DIRACGrid/DIRACOS2) and python `pip`. The installation instructions can be found in DIRAC main README file.
@@ -92,18 +104,6 @@ ALTER TABLE `DowntimeCache` MODIFY `DowntimeID` VARCHAR(127);
 
 The file `etc/web.cfg` is not read anymore: **before** upgrading/installing, make sure that its content is added top the CS.
 Starting with this version, a description of the organization of the simple server file to serve the static files, this is not necessarily an additional option. For this, in addition to nginx itself, you need to install the web dev plug-in, what is described in the [`WebAppDIRAC` installation instructions](https://dirac.readthedocs.io/en/integration/AdministratorGuide/ServerInstallations/InstallingWebAppDIRAC.html). Note that this nginx configuration can also be installed separately from the web portal and used as an additional file server.
-
-# Rename of scripts
-
-The python script implementing the commands in DIRAC have been renamed to contain `_` instead of `-`. The actual user facing commands are unaffected (i.e. `dirac-proxy-init` is now implemented in `dirac_proxy_init.py`). This requires the runit scripts to be modified to run `dirac_service.py` instead of `dirac-service.py`. 
-
-```bash
-sed -i.bak -E 's@python \$DIRAC/DIRAC/Core/scripts/dirac[-_]([a-z]+)\.py@dirac-\1@g' /opt/dirac/runit/*/*/run
-```
-
-HTTPS and WebApp services will also need to be changed from `exec python /path/to/something.py` to `exec something`.
-
-This is optional in v7r2 but will be required before moving to v7r3.
 
 # DataManagement
 
