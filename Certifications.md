@@ -1,16 +1,18 @@
 ## Regular certification hackathons (VOMS)
 
-box: lbcertifdirac70.cern.ch
+**box**: lbcertifdirac70.cern.ch
 
-MySQL: dbod-dcertif.cern.ch:5501
+**MySQL**: dbod-dcertif.cern.ch:5501
 
-ES: es-lhcb-dirac7.cern.ch (includes logs) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-lhcb-dirac7-settings)
+**ES**: es-lhcb-dirac7.cern.ch (includes logs) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-lhcb-dirac7-settings)
 
-MQ: 
+**MQ**: 
 
-installed: DIRAC + WebApp + VMDIRAC
-Setup: DIRAC-Certification
-VOs: dteam, gridpp
+**installed**: DIRAC + WebApp + VMDIRAC
+
+**Setup**: DIRAC-Certification
+
+**VOs**: dteam, gridpp
 
 
 
