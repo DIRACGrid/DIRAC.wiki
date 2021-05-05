@@ -103,6 +103,11 @@ FAQs:
 -----
    `DIRAC FAQs <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-FAQs>`_.
 
+DIRAC certifications
+--------------------
+
+   `Certifications <https://github.com/DIRACGrid/DIRAC/wiki/Certifications>`_.
+
 Hackathons:
 -----
    `Operational <https://github.com/DIRACGrid/DIRAC/wiki/Hackathon-Ops>`_.
