@@ -1,8 +1,11 @@
+* puppet module: https://gitlab.cern.ch/ai/it-puppet-module-dirac
+* puppet hostgroup conf: https://gitlab.cern.ch/ai/it-puppet-hostgroup-volhcb
+
 ## Regular certification hackathons (VOMS)
 
 **box**: lbcertifdirac70.cern.ch
 
-**MySQL**: dbod-dcertif.cern.ch:5501
+**MySQL**: dbod-dcertif.cern.ch:5501 [monitoring](https://dbod.web.cern.ch/instance.zul?instance=dcertif)
 
 **ES**: es-lhcb-dirac7.cern.ch (includes logs) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-lhcb-dirac7-settings)
 
@@ -16,13 +19,18 @@
 
 
 
-
 ## OAuth certification hackathons
 
-box: lbcertifdiracoauth.cern.ch
-MySQL: dbod-oauthcertif.cern.ch:5502
-ES: no (but es-lhcb-dirac7.cern.ch could possibly be used, but not for logs aggregation) 
-MQ: no
+**box**: lbcertifdiracoauth.cern.ch [monitoring](https://monit-grafana.cern.ch/d/000000116/host-metrics?orgId=1&var-environment=All&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifoauth&var-hostname=lbcertifdiracoauth.cern.ch&var-availability_zone=All&var-rp=one_week&var-bin=$__auto_interval_bin)
+* CC7
+* hostgroup: volhcb/dirac/diraccertifoauth
 
-installed: DIRAC + WebApp
-Setup: 
+**MySQL**: dbod-oauthcertif.cern.ch:5502 [monitoring](https://dbod.web.cern.ch/instance.zul?instance=oauthcertif)
+
+**ES**: no (but es-lhcb-dirac7.cern.ch could possibly be used, but not for logs aggregation) 
+
+**MQ**: no
+
+**installed**: DIRAC + WebApp
+
+**Setup**: 
