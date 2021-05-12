@@ -100,3 +100,7 @@ find -L /opt/dirac/startup/ -name run -exec sed -i.bak -E '/--cfg/! s| ((/[a-zA-
 # CERNLDAPSyncPlugin
 
 The VOMS2CSAgent can now use plugins to validate and append to the CS when adding new users. Currently the only available plugin is one for validating users against CERN's LDAP servers. This can be enabled by adding `SyncPluginName = CERNLDAP` to the `VOMS2CSAgent` plugin and existing users can have this information added by running [this script](https://gist.github.com/chrisburr/4f983e74952ec2324dbe2c46463f15d5).
+
+# Bulk getReplicas for LHCb DFC manager (v7r1p40)
+
+The stored procedure `ps_get_all_info_of_replicas_bulk` needs to be created. See https://github.com/DIRACGrid/DIRAC/pull/5144/files
