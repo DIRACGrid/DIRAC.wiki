@@ -2,7 +2,8 @@ This tutorial illustrates how the Transformation System can be used to execute a
 
 http://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/Transformation/index.html
 
-In section 2., you will find all practical instructions needed for the tutorial.
+In section 2., you will find all practical instructions needed for the tutorial. List of scripts required to run transformations may be found using following link:
+* https://github.com/arrabito/DIRAC_TS_Tutorial
 
 ## 1. Workflow description
 
