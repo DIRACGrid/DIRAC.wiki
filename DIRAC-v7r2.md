@@ -43,7 +43,7 @@ M2Crypto (or any standard tool that respects TLS..) is stricter than PyGSI. So y
 * ComponentInstaller screwed: like any change you do on your hosts, the ComponentInstaller will duplicate the entry. So if you change the CS to put FQDN, the machine will appear twice. 
 
 # Framework
-
+## MySQL
 Within PR https://github.com/DIRACGrid/DIRAC/pull/4956 we renamed a few columns of MySQL tables, to avoid conflicts with reserved keywords in MySQL 8. Specifically:
 
 ```
@@ -60,6 +60,41 @@ Additionally, [#5092](https://github.com/DIRACGrid/DIRAC/pull/5092) lengthens th
 USE InstalledComponentsDB;
 ALTER TABLE HostLogging MODIFY COLUMN DIRACVersion varchar(64);
 ```
+
+## gLogger level mechanism
+
+Within https://github.com/DIRACGrid/DIRAC/pull/4610 we changed the way the logger level is set to make it closer to the standard `logging` library. The level is currently managed in a strange way:
+
+- the logger level is always debug
+- `Logging.setLevel()` just change the level of the Backends (so of the handlers) attached to the Logging
+
+This was done in order to make sure that the centralized logging could not be disabled: all logs from all Logging objects go to a MessageQueue for instance.
+In practice, subloggers don't have any Backend and just propagate the logs to `LoggingRoot` that spreads the logs across its Backends.
+Thus, `Logging.setLevel()` has no effect from a sublogger.
+
+From v7r2 the Logging level is attached to the logger level to better respect the standard mechanism:
+
+- `Logging.setLevel()` works from every sublogger and change the level of its underlying logger
+- Backend level can still be changed from the configuration to only allow log records from a certain level
+
+This means that the centralized logging can only get logs that respects the following condition: log record level > logger level:
+
+- the lower the `Logging` level, the more logs you will get in the centralized logging system
+- to only get logs from a certain level in a specific Backend (e.g. `INFO` in stdout), make sure to set its LogLevel in the configuration (see https://github.com/DIRACGrid/DIRAC/blob/rel-v7r2/docs/source/DeveloperGuide/AddingNewComponents/Utilities/gLogger/Backends/index.rst):
+
+```
+LogBackends
+{
+  Stdout
+  {
+    LogLevel='INFO'
+  }
+}
+```
+
+Keep in mind that if you change the Backend level, you will not be able to get logs below this level, even if you change the `Logging` level.
+
+
 
 # Monitoring
 
