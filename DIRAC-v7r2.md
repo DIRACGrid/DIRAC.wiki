@@ -53,19 +53,18 @@ InstalledComponentsDB.Component.Module -> InstalledComponentsDB.Component.DIRACM
 ALTER TABLE `Components` RENAME COLUMN `System` TO `DIRACSystem`
 ALTER TABLE `Components` RENAME COLUMN `Module` TO `DIRACModule`
 ```
+For mysql version 13 the commands to update the database are:
+
+```sql
+ALTER TABLE Components CHANGE System DIRACSystem varchar(32) NOT NULL;
+ALTER TABLE Components CHANGE Module DIRACModule varchar(32) NOT NULL;
+```
 
 Additionally, [#5092](https://github.com/DIRACGrid/DIRAC/pull/5092) lengthens the `DIRACVersion` column to account for the potentially longer version numbers in Python 3 based installations:
 
 ```sql
 USE InstalledComponentsDB;
 ALTER TABLE HostLogging MODIFY COLUMN DIRACVersion varchar(64);
-```
-For mysql version 13 the commands to update the database are:
-
-```sql
-ALTER TABLE Components CHANGE System DIRACSystem varchar(32) NOT NULL;
-ALTER TABLE Components CHANGE Module DIRACModule varchar(32) NOT NULL;
-ALTER TABLE HostLogging CHANGE DIRACVersion DIRACVersion varchar(64);
 ```
 
 ## gLogger level mechanism
