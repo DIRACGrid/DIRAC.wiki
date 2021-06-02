@@ -60,6 +60,13 @@ Additionally, [#5092](https://github.com/DIRACGrid/DIRAC/pull/5092) lengthens th
 USE InstalledComponentsDB;
 ALTER TABLE HostLogging MODIFY COLUMN DIRACVersion varchar(64);
 ```
+For mysql version 13 the commands to update the database are:
+
+```sql
+ALTER TABLE Components CHANGE System DIRACSystem varchar(32) NOT NULL;
+ALTER TABLE Components CHANGE Module DIRACModule varchar(32) NOT NULL;
+ALTER TABLE HostLogging CHANGE DIRACVersion DIRACVersion varchar(64);
+```
 
 ## gLogger level mechanism
 
