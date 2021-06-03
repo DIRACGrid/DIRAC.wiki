@@ -100,7 +100,10 @@ LogBackends
 
 Keep in mind that if you change the Backend level, you will not be able to get logs below this level, even if you change the `Logging` level.
 
+## New ComponentSupervisionAgent since v7r2p8
 
+There is a new agent with some functionality to supervise the state of services,  agents, and executors:
+https://dirac.readthedocs.io/en/latest/CodeDocumentation/FrameworkSystem/Agent/ComponentSupervisionAgent.html
 
 # Monitoring
 
