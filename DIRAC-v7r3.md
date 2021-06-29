@@ -34,3 +34,7 @@ After this change is made the system administrator tools can be used to updated 
 ### WebApp
 
 After updating add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed.
+
+## Database changes
+
+Extend Extension column in InstalledComponentsDB to be String(512)
