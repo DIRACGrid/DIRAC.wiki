@@ -1,3 +1,5 @@
+This RFC aims to harmonize a single approach to the description of **VO/setup** -specific configurations for the main configuration sections.
+
 # Consider the existing concept
 We have next DIRAC configuration structure now, which was formed historically for ease of use:
 ```
