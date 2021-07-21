@@ -1,0 +1,70 @@
+# Consider the existing concept
+We have next DIRAC configuration structure now, which was formed historically for ease of use:
+```
+DIRAC/..
+Registry/..
+Systems/..
+WebApp/..
+Resources/..
+Operations/..
+```
+
+The `Operations` section was originally created to define operational options for pilots, and so on. But with the advent of multi-VO installations, an Operations section structure was organised to allow define options for each VO and setup.
+
+Thus in this section began to appear options from other sections for mapping them for VO. For example we can find in the Operations section options that defaults value is defined in Resources section.
+```
+Resources/
+  FileCatalogs/
+    <file catalog name>/
+      AccessType = Read-Write
+      ...
+Operations/
+  <vo name>/
+    <setup name>/
+      Services/
+        Catalogs/
+          <file catalog name>/
+            AccessType = Read-Write
+            ...
+```
+Thus, we have the following ways for accessing this data:
+```
+gConfig.getValue('/Resources/FileCatalogs/<file catalog name>/AccessType')
+gConfig.getValue('/Operations/Defaults/Services/Catalogs/<file catalog name>/AccessType')
+
+Operations(<vo name>, <setup name>).getValue('/Services/Catalogs/<file catalog name>/AccessType')
+```
+## Can it be more clearly?
+As we can see from the example of these queries, only last directory name and option are common here. The query can look much more consistent:
+```
+gConfig.getValue('/Resources/FileCatalogs/<file catalog name>/AccessType')
+
+Operations(<vo name>, <setup name>).getValue('/Resources/FileCatalogs/<file catalog name>/AccessType')
+Operations(<vo name>, <setup name>, 'Resources').getValue('FileCatalogs/<file catalog name>/AccessType')
+Operations(<vo name>, <setup name>, 'Resources/FileCatalogs').getValue('<file catalog name>/AccessType')
+```
+# But how much change does it need?
+1. Section path in Operations structure must be the same as in original root section:
+```
+Resources/
+  FileCatalogs/
+    <file catalog name>/
+      AccessType = Read-Write
+      ...
+Operations/
+  <vo name>/
+    <setup name>/
+      Resources/
+        FileCatalogs/
+          <file catalog name>/
+            AccessType = Read-Write
+            ...
+```
+2. Forgot about `/Operations/Defaults` in for non-Operations root sections.
+3. A couple of lines in `Operations` helper class.
+
+Resources is not the only root section that contains options that may differ for different VO/setups. Thus the **Operations** section becomes a universal place of navigation on VO/setup for any root section.
+
+# OK, how about backward compatibility?
+
+The main change in the code is a pair of lines in the `Operations` helper class, which adds a new `mainSection` argument and the corresponding behavior when searching for options described above. This change does not affect the result of using the Operations class without this new argument, which means that the code remains completely backward compatible.
