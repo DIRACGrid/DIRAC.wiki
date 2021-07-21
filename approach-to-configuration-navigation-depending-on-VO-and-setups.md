@@ -71,8 +71,12 @@ Resources is not the only one root section that contains options that may differ
 
 The main change in the code is a pair of lines in the `Operations` helper class, which adds a new `mainSection` argument and the corresponding behavior when searching for options described above. This change does not affect the result of using the Operations class without this new argument, which means that the code remains completely backward compatible.
 
-### The advantages are..
-  the whole configuration is sensitive to VO and setups are concentrated in one section (in **Operations**, as it was before). The overall structure in the root is maintained for convenience. Searching for a configuration option will have similar paths for any request type. No need to make many changes. No need additional sections.
+## The advantages are..
+- the whole configuration is sensitive to **VO/setups** are concentrated in one section (in **Operations**, as it was before).
+- The overall root structure remains as it was.
+- The option path for gConfig and for Operations() queries is similar.
+- No need to make many changes.
+- No need additional sections.
 
 # How about WebApp?
 
