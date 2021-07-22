@@ -26,7 +26,7 @@ Operations/
       Services/
         Catalogs/
           <file catalog name>/
-            AccessType = Read-Write
+            AccessType = Read
             ...
 ```
 Thus, we have the following ways for accessing this data:
@@ -59,7 +59,7 @@ Operations/
       Resources/
         FileCatalogs/
           <file catalog name>/
-            AccessType = Read-Write
+            AccessType = Read
             ...
 ```
 2. Forgot about `/Operations/Defaults` in for non-Operations root sections.
