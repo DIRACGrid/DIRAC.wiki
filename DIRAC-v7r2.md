@@ -27,11 +27,12 @@ ElasticSearch version 7.x is now supported. The support for version 5 or earlier
 
 # Move VOPolicy/InputDataModule to Operations
 
-In order to support multi VO and make the InputData module work with certificate needs to be moved to Operations section:
+In order to support multi VO and make the InputData module work with certificate needs to be moved to Operations section
+(https://github.com/DIRACGrid/DIRAC/pull/4339):
 
-```/DIRAC/VOPolicy/InputDataModule -> /DIRAC/Operations/InputDataPolicy```
+```/DIRAC/VOPolicy/InputDataModule -> /DIRAC/Operations/InputDataPolicy/InputDataModule```
 
-also since (https://github.com/DIRACGrid/DIRAC/pull/5172)
+also since https://github.com/DIRACGrid/DIRAC/pull/5172:
 
 ```/DIRAC/VOPolicy/SoftwareDistModule -> /DIRAC/Operations/SoftwareDistModule```
 
