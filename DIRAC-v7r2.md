@@ -36,6 +36,7 @@ also since https://github.com/DIRACGrid/DIRAC/pull/5172:
 
 ```/DIRAC/VOPolicy/SoftwareDistModule -> /DIRAC/Operations/SoftwareDistModule```
 
+yes, into the base section.
 
 # Removal of PyGSI
 
