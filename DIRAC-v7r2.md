@@ -113,11 +113,12 @@ There is a new agent with some functionality to supervise the state of services,
 https://dirac.readthedocs.io/en/latest/CodeDocumentation/FrameworkSystem/Agent/ComponentSupervisionAgent.html
 
 # Monitoring
+Note (July 26, 2021): This is _not_ yet ready for use!
 
-- `Component` monitoring type should now be reliable
-- **NEW**: `RMSMonitoring`
+~~- `Component` monitoring type should now be reliable~~
+~~- **NEW**: `RMSMonitoring`
 In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonitoring` flag to _yes/true_ inside
-`/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.
+`/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.~~
 
 # WorkloadManagement
 
