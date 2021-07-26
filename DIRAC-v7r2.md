@@ -31,6 +31,11 @@ In order to support multi VO and make the InputData module work with certificate
 
 ```/DIRAC/VOPolicy/InputDataModule -> /DIRAC/Operations/InputDataPolicy```
 
+also since (https://github.com/DIRACGrid/DIRAC/pull/5172)
+
+```/DIRAC/VOPolicy/SoftwareDistModule -> /DIRAC/Operations/SoftwareDistModule```
+
+
 # Removal of PyGSI
 
 The home made wrapper of openssl (`pyGSI`) has been finally fully removed in favor of the more standard `M2Crypto` library.
