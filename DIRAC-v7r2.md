@@ -57,8 +57,8 @@ Within PR https://github.com/DIRACGrid/DIRAC/pull/4956 we renamed a few columns 
 InstalledComponentsDB.Component.System -> InstalledComponentsDB.Component.DIRACSystem
 InstalledComponentsDB.Component.Module -> InstalledComponentsDB.Component.DIRACModule
 
-ALTER TABLE `Components` RENAME COLUMN `System` TO `DIRACSystem`
-ALTER TABLE `Components` RENAME COLUMN `Module` TO `DIRACModule`
+ALTER TABLE `Components` RENAME COLUMN `System` TO `DIRACSystem`;
+ALTER TABLE `Components` RENAME COLUMN `Module` TO `DIRACModule`;
 ```
 For mysql version 13 the commands to update the database are:
 
