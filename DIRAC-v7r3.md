@@ -1,11 +1,38 @@
 ## Python3
 
-- **clients**: Python3 clients are now fully supported, and they should be considered the default way of installing DIRAC clients
-- **server**: Python3 servers have been extensively tested. The suggestion is that DIRAC servers should be moved, one at a time, from python2 to python3, while running DIRAC 7.3
+### Python 3 based **client** installations
+
+Python3 DIRAC clients are now fully supported, and they should be considered the default way of installing DIRAC clients (see [instructions](https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/InstallingClient/index.html)).
+
+SiteDirectors are now [by default](https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/WorkloadManagement/Pilots/index.html?highlight=Python3%20pilots#python3-and-pilots) installing python3 clients.
+
+### Python 3 based **server** installations
+
+Python3 servers have been extensively tested. The suggestion is that DIRAC servers should be moved, one at a time, from python2 to python3, while running DIRAC 7.3 (v7r3)
+
+TODO(cburr): This needs to be finished but I'll add notes to make sure they don't get forgotten
+
+
+### bashrc
+
+Server `bashrc` files should be updated to be compatible with both the Python 2 and Python 3 based installations.
+TODO: Explain how
+
+After this change is made the system administrator tools can be used to updated a host to either a Python 2 or Python 3 based installation. TODO: Explain how
+
+### WebApp
+
+After updating add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed.
 
 ## StatesMonitoringAgent -> StatesAccountingAgent
 
 The agent `WorkloadManagement/StatesMonitoringAgent` has been removed (follow-up of this [change in v7r2](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2#statesmonitoringagent---statesaccountingagent))
+
+## VMDIRAC merged into DIRAC
+
+The VMDIRAC extension (https://github.com/DIRACGrid/VMDIRAC) has been merged into DIRAC (and its web page, into WebAppDIRAC): https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/WorkloadManagement/VMDIRAC.html
+
+If you have been using before VMDIRAC, you should at a minimum update the DIRAC configuration to take into account that the VMDIRAC extension is not anymore needed.
 
 ## Removed SystemLogging
 
@@ -19,23 +46,8 @@ Following PR https://github.com/DIRACGrid/DIRAC/pull/4303, the following service
 
 And the SystemLogging DB can be removed: `DROP DATABASE SystemLoggingDB`
 
-Users are encouraged to use the ES stack for logs aggregation like described in dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html
-
-## Python 3 based server installations
-
-TODO(cburr): This needs to be finished but I'll add notes to make sure they don't get forgotten
-
-### bashrc
-
-Server `bashrc` files should be updated to be compatible with both the Python 2 and Python 3 based installations.
-TODO: Explain how
-
-After this change is made the system administrator tools can be used to updated a host to either a Python 2 or Python 3 based installation. TODO: Explain how
-
-### WebApp
-
-After updating add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed.
+Users are encouraged to use the ES stack for logs aggregation like described in this [documentation](dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html)
 
 ## Database changes
 
-Extend Extension column in InstalledComponentsDB to be String(512)
+Extend `Extension` column in `InstalledComponentsDB` to be `String(512)`
