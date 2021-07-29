@@ -1,10 +1,11 @@
-## python3 clients
+## Python3
 
-python3 clients are now fully supported ... []
+- **clients**: Python3 clients are now fully supported, and they should be considered the default way of installing DIRAC clients
+- **server**: Python3 servers have been extensively tested. The suggestion is that DIRAC servers should be moved, one at a time, from python2 to python3, while running DIRAC 7.3
 
 ## StatesMonitoringAgent -> StatesAccountingAgent
 
-The agent `WorkloadManagement/StatesMonitoringAgent` has been removed.
+The agent `WorkloadManagement/StatesMonitoringAgent` has been removed (follow-up of this [change in v7r2](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2#statesmonitoringagent---statesaccountingagent))
 
 ## Removed SystemLogging
 
