@@ -140,7 +140,7 @@ Following a previous "tech preview" [annouce](https://github.com/DIRACGrid/DIRAC
 
 ## StatesMonitoringAgent -> StatesAccountingAgent
 
-PR https://github.com/DIRACGrid/DIRAC/pull/4905 adds a new flag to the StatesAccountingAgent, called `Backend`, which can take the value of `Accounting` (which is the default), or `Monitoring` or `Accounting,Monitoring`. If `Monitoring` is in the backends list, then the StatesAccountingAgent replaces the StatesMonitoringAgent by committing to (also) the ElasticSearch backend of the *Monitoring* system.
+PR https://github.com/DIRACGrid/DIRAC/pull/4905 adds a new flag to the StatesAccountingAgent, called `Backends` (BACKENDS WITH S!!!!), which can take the value of `Accounting` (which is the default), or `Monitoring` or `Accounting,Monitoring`. If `Monitoring` is in the backends list, then the StatesAccountingAgent replaces the StatesMonitoringAgent by committing to (also) the ElasticSearch backend of the *Monitoring* system.
 
 # ResourceStatus System (RSS)
 
