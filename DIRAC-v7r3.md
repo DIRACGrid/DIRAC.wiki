@@ -51,3 +51,29 @@ Users are encouraged to use the ES stack for logs aggregation like described in 
 ## Database changes
 
 Extend `Extension` column in `InstalledComponentsDB` to be `String(512)`
+
+## PathFinder
+
+Note that the PathFinder methods API has been modified as follows. The main change in API is that the system name and component name are no longer transmitted by tuple, instead the second argument you can insert the name of the component:
+```
+PathFinder.getComponentSection('Framework/ProxyManager')
+```
+OR
+```
+PathFinder.getComponentSection('Framework', 'ProxyManager')
+```
+
+| method name 	| before 	| now 	|
+|---	|---	|---	|
+| divideFullName 	| entityName 	| entityName,<br>componentName=None 	|
+| getComponentSection 	| componentName,<br>componentTuple=False,<br>setup=False,<br>componentCategory="Services" 	| system,<br>component=False,<br>setup=False,<br>componentCategory="Services" 	|
+| getSystemSection 	| serviceName,<br>serviceTuple=False,<br>instance=False,<br>setup=False 	| system,<br>instance=False,<br>setup=False 	|
+| getSystemInstance 	| systemName,<br>setup=False 	| system,<br>setup=False 	|
+| getServiceSection 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>serviceName=False,<br>setup=False 	|
+| getExecutorSection 	| executorName,<br>executorTuple=False,<br>setup=False 	| system,<br>executorName=None,<br>component=False,<br>setup=False 	|
+| getAgentSection 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>agentName=None,<br>component=False,<br>setup=False 	|
+| getDatabaseSection 	| dbName,<br>dbTuple=False,<br>setup=False 	| system,<br>dbName=False,<br>setup=False 	|
+| getSystemURLSection 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>setup=False 	|
+| getServiceURL 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>service=None,<br>setup=False 	|
+| getServiceFailoverURL 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>service=None,<br>setup=False 	|
+| getGatewayURLs 	| serviceName="" 	| system="",<br>service=None 	|
