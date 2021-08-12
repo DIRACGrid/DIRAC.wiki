@@ -18,15 +18,11 @@ TODO(cburr): This needs to be finished but I'll add notes to make sure they don'
 Server `bashrc` files should be updated to be compatible with both the Python 2 and Python 3 based installations.
 TODO: Explain how
 
-After this change is made the system administrator tools can be used to updated a host to either a Python 2 or Python 3 based installation. TODO: Explain how
+After this change is made the system administrator tools can be used to update a host to either a Python 2 or Python 3 based installation. TODO: Explain how
 
 ### WebApp
 
 After updating add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed.
-
-## StatesMonitoringAgent -> StatesAccountingAgent
-
-The agent `WorkloadManagement/StatesMonitoringAgent` has been removed (follow-up of this [change in v7r2](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2#statesmonitoringagent---statesaccountingagent))
 
 ## VMDIRAC merged into DIRAC
 
@@ -77,3 +73,15 @@ PathFinder.getComponentSection('Framework', 'ProxyManager')
 | getServiceURL 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>service=None,<br>setup=False 	|
 | getServiceFailoverURL 	| serviceName,<br>serviceTuple=False,<br>setup=False 	| system,<br>service=None,<br>setup=False 	|
 | getGatewayURLs 	| serviceName="" 	| system="",<br>service=None 	|
+
+
+## WorkloadManagementSystem
+
+### StatesMonitoringAgent -> StatesAccountingAgent
+
+The agent `WorkloadManagement/StatesMonitoringAgent` has been removed (follow-up of this [change in v7r2](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2#statesmonitoringagent---statesaccountingagent))
+
+
+### New agent TaskQueuesAgent
+
+The agent `WorkloadManagement/TaskQueuesAgent` has to be installed (following this [PR](https://github.com/DIRACGrid/DIRAC/pull/5214))
