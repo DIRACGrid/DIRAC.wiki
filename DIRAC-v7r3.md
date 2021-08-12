@@ -30,9 +30,11 @@ The VMDIRAC extension (https://github.com/DIRACGrid/VMDIRAC) has been merged int
 
 If you have been using before VMDIRAC, you should at a minimum update the DIRAC configuration to take into account that the VMDIRAC extension is not anymore needed.
 
-## Removed SystemLogging
+### Framework
 
-Following PR https://github.com/DIRACGrid/DIRAC/pull/4303, the following services and agents have been removed:
+### Removed SystemLogging
+
+Following [this PR](https://github.com/DIRACGrid/DIRAC/pull/4303), the following services and agents have been removed:
 
 - service `Framework/SystemLogging`
 - service `Framework/SystemLoggingReport`
