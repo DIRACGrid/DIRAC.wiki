@@ -30,7 +30,7 @@ The VMDIRAC extension (https://github.com/DIRACGrid/VMDIRAC) has been merged int
 
 If you have been using before VMDIRAC, you should at a minimum update the DIRAC configuration to take into account that the VMDIRAC extension is not anymore needed.
 
-### Framework
+## Framework
 
 ### Removed SystemLogging
 
@@ -46,11 +46,11 @@ And the SystemLogging DB can be removed: `DROP DATABASE SystemLoggingDB`
 
 Users are encouraged to use the ES stack for logs aggregation like described in this [documentation](dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html)
 
-## Database changes
+### Database changes
 
 Extend `Extension` column in `InstalledComponentsDB` to be `String(512)`
 
-## PathFinder
+### PathFinder
 
 Note that the PathFinder methods API has been modified as follows. The main change in API is that the system name and component name are no longer transmitted by tuple, instead the second argument you can insert the name of the component:
 ```
@@ -87,3 +87,8 @@ The agent `WorkloadManagement/StatesMonitoringAgent` has been removed (follow-up
 ### New agent TaskQueuesAgent
 
 The agent `WorkloadManagement/TaskQueuesAgent` has to be installed (following this [PR](https://github.com/DIRACGrid/DIRAC/pull/5214))
+
+
+### 3 new HTTPs based services
+
+[This PR](https://github.com/DIRACGrid/DIRAC/pull/5214) introduced 3 new, optional HTTPs services: `JobManager, JobMonitor, JobStateUpdate`. Do consider use them.
