@@ -8,21 +8,110 @@ SiteDirectors are now [by default](https://dirac.readthedocs.io/en/latest/Admini
 
 ### Python 3 based **server** installations
 
-Python3 servers have been extensively tested. The suggestion is that DIRAC servers should be moved, one at a time, from python2 to python3, while running DIRAC 7.3 (v7r3)
+Python3 servers have been extensively tested. The suggestion is that DIRAC servers should be moved, one at a time, from python2 to python3, while running DIRAC 7.3 (v7r3).
 
 TODO(cburr): This needs to be finished but I'll add notes to make sure they don't get forgotten
 
-
 ### bashrc
 
-Server `bashrc` files should be updated to be compatible with both the Python 2 and Python 3 based installations.
-TODO: Explain how
+Server `bashrc` files should be updated to be compatible with both the Python 2 and Python 3 based installations. Installations at CERN (LHCb, CLIC, Certification) are using the following bashrc which is compatible with both:
 
-After this change is made the system administrator tools can be used to update a host to either a Python 2 or Python 3 based installation. TODO: Explain how
+<details>
+  <summary>Click to expand!</summary>
+
+```bash
+# DIRAC bashrc file, used by service and agent run scripts to set environment
+# Find which DIRAC installation to use
+default_dirac="/opt/dirac/pro"
+
+# If "pro" points to a Python 3 version there will be a Linux-x86_64 folder
+system_arch="$(uname -s)-$(uname -m)"
+if [ -d "${default_dirac}/${system_arch}" ]; then
+    default_dirac="${default_dirac}/${system_arch}"
+fi
+
+if [[ -n "${DIRAC:-}" ]] && [[ "${default_dirac}" != "${DIRAC:-}" ]]; then
+    echo DIRAC installation path overridden to ${DIRAC}
+fi
+
+export DIRAC=${DIRAC:-${default_dirac}}
+unset default_dirac system_arch
+
+# CAs path for SSL verification
+export X509_CERT_DIR=${X509_CERT_DIR:-"/etc/grid-security/certificates"}
+export X509_VOMS_DIR=${X509_VOMS_DIR:-"/etc/grid-security/vomsdir"}
+export X509_VOMSES=${X509_VOMSES:-"/etc/vomses"}
+
+if [[ -d "${DIRAC}/diracos" ]]; then
+    py3_based=0
+    . $DIRAC/diracos/diracosrc
+else
+    py3_based=1
+    . $DIRAC/diracosrc
+fi
+
+# Configuration which is only required for legacy installations
+if [[ "${py3_based}" -eq 0 ]]; then
+    export PYTHONUNBUFFERED=yes
+    export PYTHONOPTIMIZE=x
+    export DIRACSCRIPTS=$DIRAC/scripts
+    export TERMINFO=$DIRACOS/usr/share/terminfo:/usr/share/terminfo:/etc/terminfo
+    export RRD_DEFAULT_FONT=$DIRACOS/usr/share/fonts/DejaVuSansMono-Roman.ttf
+    # Prepend the PYTHONPATH, the LD_LIBRARY_PATH, and the DYLD_LIBRARY_PATH
+    ( echo $PATH | grep -q $DIRACSCRIPTS ) || export PATH=$DIRACSCRIPTS:$PATH
+    ( echo $PYTHONPATH | grep -q $DIRAC ) || export PYTHONPATH=$DIRAC
+    # new OpenSSL version require OPENSSL_CONF to point to some accessible location
+    export OPENSSL_CONF=/tmp
+    # probably not needed but we'll keep it for Python 2
+    export SSL_CERT_DIR=${SSL_CERT_DIR:-"/etc/grid-security/certificates"}
+fi
+
+# The remainder of this file is custom environment configuration for this specific installation
+
+# IPv6 support
+export GLOBUS_IO_IPV6=TRUE
+export GLOBUS_FTP_CLIENT_IPV6=TRUE
+
+# Fork support for xrootd
+export XRD_RUNFORKHANDLER=1
+
+export DIRAC_GFAL_GRIDFTP_SESSION_REUSE=True
+
+# CONDOR config
+export _condor_DELEGATE_JOB_GSI_CREDENTIALS_LIFETIME=0
+
+# If there is an extra_bashrc file, source it
+current_dir=$(dirname $(readlink -f "$BASH_SOURCE"));
+extra_bashrc=$current_dir/extra_bashrc
+
+if [ -f "$extra_bashrc" ]; then
+  source $extra_bashrc
+fi
+```
+</details>
 
 ### WebApp
 
-After updating add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed.
+If using nginx: Add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed, the recommended value is `/opt/dirac/webRoot/resources/`.
+
+### Update `run` script paths to `.cfg` files
+
+Older DIRAC versions used to install components with cfg files at paths like `/opt/dirac/pro/etc/ResourceStatus_EmailAgent.cfg`. These need to be replaced with the target of the symlink (i.e. `/opt/dirac/pro/etc/` → `/opt/dirac/etc/`).
+
+```bash
+# Find files with matches
+grep -r -E '/opt/dirac/pro/etc/[^ /]+\.cfg' /opt/dirac/runit/*/*/run
+# Check the new files look reasonable
+grep --files-with-matches -r -E '/opt/dirac/pro/etc/[^ /]+\.cfg' /opt/dirac/runit/*/*/run | xargs -I £ sed -E 's@/opt/dirac/pro/etc/([^ /]+\.cfg)@/opt/dirac/etc/\1@g' £
+# Assuming the output from the above command looks reasonable, edit the files in place
+grep --files-with-matches -r -E '/opt/dirac/pro/etc/[^ /]+\.cfg' /opt/dirac/runit/*/*/run | xargs -I £ sed -i -E 's@/opt/dirac/pro/etc/([^ /]+\.cfg)@/opt/dirac/etc/\1@g' £
+```
+
+### Initial update
+
+After the above changes are made the system administrator tools can be used to update a host to a Python 3 based installation. This can be done by adding `DIRAC==v7.3` (edit to specify a different primary extension and/or a specific patch release as required). The `DIRAC==` prefix is only required for the first update. Future updates can be performed by simply entering a PEP-440 style version such as `v7.3.999`.
+
+Python 3 based installations not able to install Python 2 based versions of DIRAC however you can roll back by either clicking `Revert` in the system administrator or by manually editing the `pro` symlink to point to a different version.
 
 ## VMDIRAC merged into DIRAC
 
