@@ -171,3 +171,14 @@ ps_calculate_dir_physical_size
 ```
 
 To do so, basically connect to the DB and execute this whole block https://github.com/DIRACGrid/DIRAC/blob/4176025445ff0b79d5b3aecf862ecb47139e0756/src/DIRAC/DataManagementSystem/DB/FileCatalogWithFkAndPsDB.sql#L1647-L1801
+
+## New Status for FTS3 Files and Jobs
+
+In order to use the Archiving feature of FTS
+
+```
+alter table Files CHANGE status status enum('New','Submitted','Ready','Active','Finished','Canceled','Staging','Failed','Defunct','Started','Not_used','Archiving') DEFAULT 'New';
+alter table Jobs CHANGE status status enum('Submitted','Ready','Active','Finished','Canceled','Failed','Finisheddirty','Staging','Archiving') DEFAULT 'Submitted';
+```
+
+For more details, see https://github.com/DIRACGrid/DIRAC/pull/4891
