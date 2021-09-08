@@ -181,4 +181,4 @@ alter table Files CHANGE status status enum('New','Submitted','Ready','Active','
 alter table Jobs CHANGE status status enum('Submitted','Ready','Active','Finished','Canceled','Failed','Finisheddirty','Staging','Archiving') DEFAULT 'Submitted';
 ```
 
-For more details, see https://github.com/DIRACGrid/DIRAC/pull/4891
+For more details, see https://github.com/DIRACGrid/DIRAC/pull/5384
