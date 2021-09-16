@@ -10,6 +10,8 @@ SiteDirectors are now [by default](https://dirac.readthedocs.io/en/latest/Admini
 
 Python3 servers have been extensively tested. The suggestion is that DIRAC servers should be moved, one at a time, from python2 to python3, while running DIRAC 7.3 (v7r3).
 
+This is the last version of DIRAC supporting python2.
+
 ### bashrc
 
 Server `bashrc` files should be updated to be compatible with both the Python 2 and Python 3 based installations. Installations at CERN (LHCb, CLIC, Certification) are using the following bashrc which is compatible with both:
