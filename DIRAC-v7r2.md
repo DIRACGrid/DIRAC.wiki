@@ -8,17 +8,17 @@ sed -i.bak -E 's@python \$DIRAC/DIRAC/Core/scripts/dirac[-_]([a-z]+)\.py@dirac-\
 
 HTTPS and WebApp services will also need to be changed from `exec python /path/to/something.py` to `exec something`.
 
-This is optional in v7r2 but will be required before moving to v7r3.
+NB : this is optional in v7r2 but will be required before moving to v7r3.
 
 # Python3 based clients
 
-With this version, there is a **experimental** support for Python 3 based, using [DIRACOS2](https://github.com/DIRACGrid/DIRACOS2) and python `pip`. The installation instructions can be found in DIRAC main README file.
+This version adds support for Python 3 based clients, using [DIRACOS2](https://github.com/DIRACGrid/DIRACOS2) and python `pip`. The installation instructions can be found in DIRAC main README file. The suggestion is to start using python 3 based clients while v7r2 (7.2) is in production. Python 3 server comes in version 7.3.
 
 # Code structure, and moving towards python3
 
 If you have a DIRAC extension, and want to run python3 clients of your DIRAC extension, there are a few things to be done on your side:
 - The structure with src/PROJECTNAME/code... should be adopted 
-- A `setup.py` and/or `setup.cfg` file(s) should be written. See examples in LHCbDIRAC devel [code](https://gitlab.cern.ch/lhcb-dirac/LHCbDIRAC/-/tree/devel)
+- A `setup.py` and/or `setup.cfg` file(s) should be written. See examples in LHCbDIRAC [code](https://gitlab.cern.ch/lhcb-dirac/LHCbDIRAC/-/tree/devel)
 - For Vanilla projects this affects COMDIRAC, and VMDIRAC, while WebAppDIRAC is only server, so no need to update immediately.
 
 # ElasticSearch versions supported
