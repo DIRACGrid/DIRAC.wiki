@@ -21,9 +21,9 @@ Organizations such as LHC experiments. In more details the DIRAC WMS with Pilot 
 Release information:
 --------------------
  
-   `DIRAC 7.3 (v7r3): What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r3>`_    
+   `DIRAC 7.3 (v7r3): What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-7,3-(v7r3)>`_    
   
-   `DIRAC v7r2 (7.2): What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2>`_    
+   `DIRAC v7r2 (7.2): What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2-(7,2)>`_    
   
    `DIRAC v7r1: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r1>`_    
 
