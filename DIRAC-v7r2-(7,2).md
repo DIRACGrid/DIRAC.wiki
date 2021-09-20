@@ -120,6 +120,14 @@ Note (July 26, 2021): This is _not_ yet ready for use!
 In order to enable `RMSMonitoring` we need to set value of `EnableActivityMonitoring` flag to _yes/true_ inside
 `/Operations/Defaults` or `/Systems/RequestManagement/<Instance>/Agents/RequestExecutingAgent` of the _cfg_ file.~~
 
+# TransformationSystem
+
+You can optionally modify `Transformations` table to store `GroupSize` as `FLOAT` ([PR](https://github.com/DIRACGrid/DIRAC/pull/5413)):
+
+```
+ALTER TABLE `Transformations` MODIFY `GroupSize` FLOAT NOT NULL DEFAULT 1;
+```
+
 # WorkloadManagement
 
 ## Changes in pilot files synchronization
