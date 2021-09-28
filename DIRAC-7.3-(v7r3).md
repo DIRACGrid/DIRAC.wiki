@@ -137,12 +137,17 @@ Users are encouraged to use the ES stack for logs aggregation like described in 
 
 ### Database changes
 
-Extend `Extension` column in `InstalledComponentsDB` to be `String(512)`
+Extend `Extension` column in `InstalledComponentsDB` to be `String(512)`:
+
+```sql
+ALTER TABLE `HostLogging`
+```
 
 ### PathFinder
 
 Note that the PathFinder methods API has been modified as follows. The main change in API is that the system name and component name are no longer transmitted by tuple, instead the second argument you can insert the name of the component:
-```
+
+```python
 PathFinder.getComponentSection('Framework/ProxyManager')
 ```
 OR
