@@ -140,7 +140,7 @@ Users are encouraged to use the ES stack for logs aggregation like described in 
 Extend `Extension` column in `InstalledComponentsDB` to be `String(512)`:
 
 ```sql
-ALTER TABLE `HostLogging`
+ALTER TABLE `HostLogging` MODIFY COLUMN `Extension` VARCHAR(512)
 ```
 
 ### PathFinder
@@ -151,7 +151,7 @@ Note that the PathFinder methods API has been modified as follows. The main chan
 PathFinder.getComponentSection('Framework/ProxyManager')
 ```
 OR
-```
+```python
 PathFinder.getComponentSection('Framework', 'ProxyManager')
 ```
 
