@@ -186,3 +186,17 @@ The agent `WorkloadManagement/TaskQueuesAgent` has to be installed (following th
 ### 3 new HTTPs based services
 
 [This PR](https://github.com/DIRACGrid/DIRAC/pull/5214) introduced 3 new, optional HTTPs services: `JobManager, JobMonitor, JobStateUpdate`. Do consider use them.
+
+## Transformation System
+
+### Refactorize TaskManager
+
+Following [this PR](https://github.com/DIRACGrid/DIRAC/pull/5395), `RequestTasks` and `WorkflowTasks` are now into distinct module instead of being in `TaskManager`. If your extension relies on it, you need to fix the import path:
+
+```diff
+- from DIRAC.TransformationSystem.Client.TaskManager import RequestTasks, WorkflowTasks
++ from DIRAC.TransformationSystem.Client.WorkflowTasks import WorkflowTasks
++ from DIRAC.TransformationSystem.Client.RequestTasks import RequestTasks
+```
+
+
