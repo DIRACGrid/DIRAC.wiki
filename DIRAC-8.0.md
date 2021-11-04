@@ -1,0 +1,122 @@
+# Nginx
+
+If requests to DIRAC server are processed by nginx, then you need to make the following updates:
+  - pass the X-SSL-CERT header to the escaped user certificate pem by adding the following to the nginx configuration:
+
+```
+location ~ /DIRAC/ {
+    ...
+    proxy_set_header X-SSL-CERT $ssl_client_escaped_cert;
+```
+
+# Technology Previews
+
+## OAuth2 authorization
+
+OAuth2 authorization - a feature that you can try, for this you will need more actions:
+
+### Nginx
+
+ - add new upstream that describe REST endpoints
+
+```
+upstream tornadoserver_8443 {
+  server 127.0.0.1:8443;
+}
+```
+
+ - add location to describe REST endpoints access
+
+```
+location ~ ^/(?!(DIRAC|pilot)) {
+  proxy_pass_header Server;
+  proxy_set_header Host $http_host;
+  proxy_redirect off;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_set_header X-Scheme $scheme;
+  proxy_pass https://tornadoserver_8443;
+  proxy_read_timeout 3600;
+  proxy_send_timeout 3600;
+
+  proxy_set_header X-Ssl_client_verify $ssl_client_verify;
+  proxy_set_header X-Ssl_client_s_dn $ssl_client_s_dn;
+  proxy_set_header X-Ssl_client_i_dn $ssl_client_i_dn;
+  proxy_set_header X-SSL-CERT $ssl_client_escaped_cert;
+
+  gzip on;
+  gzip_proxied any;
+  gzip_comp_level 9;
+  gzip_types text/plain text/css application/javascript application/xml application/json;
+
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+  break;
+}
+```
+
+### DIRAC configuration
+
+ - Describe WebApp client credentials in `/DIRAC/Security/Authorization`
+
+```
+Authorization
+{
+  Clients
+  {
+    DIRACWeb
+    {
+      client_id = <any string>       # Should be in the local dirac.cfg as secret information
+      client_secret = <any string>   # Should be in the local dirac.cfg as secret information
+      redirect_uri = https://<your domain>/DIRAC/loginComplete
+    } 
+  }
+}
+
+```
+
+ - register an OAuth 2 client on the your Identity Provider and write received client credentials in a `/Resources/IdProviders`
+
+```
+IdProviders
+{
+  CheckIn                                                         # Identity Provider name
+  {
+    ProviderType = CheckIn                                        # Can be also IAM or just OAuth2
+    issuer = https://aai.egi.eu/oidc
+    scope = openid+profile+offline_access+eduperson_entitlement   # Default scope
+    client_id = <EGI client ID>                                   # Should be in the local dirac.cfg as secret information
+    client_secret = <EGI client secret>                           # Should be in the local dirac.cfg as secret information
+  }
+}
+```
+
+ - Describe `TokenManager` service, OAuth 2 `REST API` and `databases` in a `/Systems/Framework/<instance name>` section
+
+```
+Services
+{
+  TokenManager
+  {
+    Protocol = https
+  }
+}
+URLs
+{
+  TokenManager = https://<domain name>:8443/Framework/TokenManager  # Service that will manage tokens 
+  AuthAPI = https://<domain name>/auth                              # OAuth 2 REST API
+}
+Databases
+{
+  AuthDB                                                            
+  {
+    DBName = AuthDB                                                 # Registers long sessions
+  }
+  TokenDB
+  {
+    DBName = TokenDB                                                # Store user refresh tokens
+  }
+}
+```
+
+To forbid receiving a proxy as a result of authorization, set `/Systems/Framework/<instance name>/APIs/Auth/downloadablePersonalProxy` configuration option to `False`.
