@@ -1,3 +1,8 @@
+# Python3
+
+This version drops the python2 support, both client and server.
+
+
 # Nginx
 
 If requests to DIRAC server are processed by nginx, then you need to make the following updates:
