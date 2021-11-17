@@ -1,3 +1,5 @@
+Make sure the ["Rename of scripts" in the v7r2 wiki](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2#rename-of-scripts) has been completed before continuing.
+
 ## Python3
 
 ### Python 3 based **client** installations
