@@ -6,7 +6,7 @@ For server installations: the **runit** scripts have to be modified to run `dira
 sed -i.bak -E 's@python \$DIRAC/DIRAC/Core/scripts/dirac[-_]([a-z]+)\.py@dirac-\1@g' /opt/dirac/runit/*/*/run
 ```
 
-**IMPORTANT:** HTTPS and WebApp services will also need to be changed from `exec python /path/to/something.py` to `exec something`.
+⚠️ **IMPORTANT:** HTTPS and WebApp services will also need to be changed from `exec python /path/to/something.py` to `exec something`.
 
 NB : this is optional in v7r2 but will be required before moving to v7r3.
 
