@@ -92,6 +92,8 @@ fi
 ```
 </details>
 
+⚠️ Some older installations have `source /path/to/bashrc` in the `runsvdir-start` file. This should be removed before updating to Python 3. You will have to restart `runsvdir` for the change to take effect.
+
 ### WebApp
 
 If using nginx: Add the `/WebApp/StaticResourceLinkDir` option to the `dirac.cfg` so Python 3 based webapps can be installed, the recommended value is `/opt/dirac/webRoot/resources/`.
