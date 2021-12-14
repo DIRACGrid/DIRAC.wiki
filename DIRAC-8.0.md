@@ -1,6 +1,10 @@
 # Python3
 
-This version drops the python2 support, both client and server.
+DIRAC 8.0 drops the python2 support, both client and server. Before moving to DIRAC 8.0, all clients, pilots and servers need to be moved to Python3. Instructions can be found in https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-7.3-(v7r3).
+
+The default python version for running DIRAC services is provided by DIRACOS2 (3.9).
+
+The python2 support is kept in certain sections of the code specifically for starting Pilots on nodes that don't provide Python 3.
 
 
 # ElasticSearch support
