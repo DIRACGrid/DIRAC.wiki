@@ -3,6 +3,11 @@
 This version drops the python2 support, both client and server.
 
 
+# ElasticSearch support
+
+This version drops the support for ElasticSearch 6. If you are using ES6, you need to move to ES7 (or OpenDistro, or OpenSearch) before installing version 8.0 of DIRAC.
+
+
 # Nginx
 
 If requests to DIRAC server are processed by nginx, then you need to make the following updates:
