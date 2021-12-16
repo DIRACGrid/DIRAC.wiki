@@ -15,7 +15,7 @@ You need to follow [this](https://configtraining.web.cern.ch/configtraining/intr
 
 **MQ**: 
 
-**installed**: DIRAC + WebApp + VMDIRAC
+**installed**: DIRAC + WebApp
 
 **Setup**: DIRAC-Certification
 
