@@ -11,7 +11,7 @@ You need to follow [this](https://configtraining.web.cern.ch/configtraining/intr
 
 **MySQL**: dbod-dcertif.cern.ch:5501 [monitoring](https://dbod.web.cern.ch/instance.zul?instance=dcertif)
 
-**ES**: es-lhcb-dirac7.cern.ch (includes logs) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-lhcb-dirac7-settings)
+**ES**:  https://es-dirac-certification.cern.ch/ (includes logs and wmshistory dashboards) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-dirac-certification1-settings)
 
 **MQ**: 
 
