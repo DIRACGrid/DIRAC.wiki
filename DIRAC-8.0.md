@@ -29,6 +29,16 @@ location ~ /DIRAC/ {
     proxy_set_header X-SSL-CERT $ssl_client_escaped_cert;
 ```
 
+## WebApp portal
+
+A portal compatible with this version no longer contains path "/" to "/DIRAC/" redirects, administrator must add this to the `nginx` configuration as needed:
+
+```
+location = / {
+    rewrite ^ https://$server_name/DIRAC/ permanent;
+}
+```
+
 # Technology Previews
 
 ## OAuth2 authorization
