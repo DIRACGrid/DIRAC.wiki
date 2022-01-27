@@ -11,12 +11,23 @@ The python2 support is kept in certain sections of the code specifically for sta
 
 This version drops the support for ElasticSearch 6. If you are using ES6, you need to move to ES7 (or OpenDistro, or OpenSearch) before installing version 8.0 of DIRAC.
 
-# WorkloadManagement
+# WorkloadManagement System
 
 ## New PilotSubmissionMonitoring
 
 PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend.
 
+# Transformation System
+
+## TransformationDB: move from BLOB to TEXT 
+
+While introduced with https://github.com/DIRACGrid/DIRAC/pull/5828, this can of course be done at any time
+
+```sql
+ALTER TABLE `TransformationMetaQueries` MODIFY COLUMN `MetaDataValue` TEXT;
+ALTER TABLE `AdditionalParameters` MODIFY COLUMN `ParameterValue` LONGTEXT;
+ALTER TABLE `Transformations` MODIFY COLUMN `Body` LONGTEXT, MODIFY COLUMN `LongDescription` TEXT;
+```
 
 # Nginx
 
