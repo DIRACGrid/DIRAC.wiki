@@ -161,3 +161,28 @@ Databases
 ```
 
 To forbid receiving a proxy as a result of authorization, set `/Systems/Framework/<instance name>/APIs/Auth/downloadablePersonalProxy` configuration option to `False`.
+
+
+# Depricated
+
+### DIRACScript
+Please, use:
+```python
+from DIRAC.Base.Core.Script import Script
+
+@Script
+def main(self):
+   Script.parseCommandLine()
+   ...
+```
+**OR** to load configuration without parsing arguments:
+```python
+from DIRAC import initialize
+
+initialize()
+```
+instead of:
+```python
+from DIRAC.Core.Utilities.DIRACScript import DIRACScript
+...
+```
