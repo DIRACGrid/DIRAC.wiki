@@ -13,9 +13,23 @@ This version drops the support for ElasticSearch 6. If you are using ES6, you ne
 
 # WorkloadManagement System
 
-## New PilotSubmissionMonitoring
+## JobDB: move from BLOB to TEXT 
 
-PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend.
+While introduced with https://github.com/DIRACGrid/DIRAC/pull/5840, this can of course be done at any time (also while running 7.3)
+
+```sql
+use JobDB;
+ALTER TABLE `JobJDLs` MODIFY COLUMN `JDL` MEDIUMTEXT, MODIFY COLUMN `JobRequirements` TEXT, MODIFY COLUMN `OriginalJDL` MEDIUMTEXT;
+ALTER TABLE `JobParameters` MODIFY COLUMN `Value` TEXT;
+ALTER TABLE `OptimizerParameters` MODIFY COLUMN `Value` MEDIUMTEXT;
+ALTER TABLE `AtticJobParameters` MODIFY COLUMN `Value` TEXT;
+ALTER TABLE `SiteMask` MODIFY COLUMN `Comment` TEXT;
+ALTER TABLE `SiteMaskLogging` MODIFY COLUMN `Comment` TEXT;
+ALTER TABLE `HeartBeatLoggingInfo` MODIFY COLUMN `Value` TEXT;
+use PilotAgentsDB;
+ALTER TABLE `PilotAgents` MODIFY COLUMN `GridRequirements` TEXT;
+ALTER TABLE `PilotOutput` MODIFY COLUMN `StdOutput` MEDIUMTEXT, MODIFY COLUMN `StdError` MEDIUMTEXT;
+```
 
 # Transformation System
 
@@ -28,6 +42,13 @@ ALTER TABLE `TransformationMetaQueries` MODIFY COLUMN `MetaDataValue` TEXT;
 ALTER TABLE `AdditionalParameters` MODIFY COLUMN `ParameterValue` LONGTEXT;
 ALTER TABLE `Transformations` MODIFY COLUMN `Body` LONGTEXT, MODIFY COLUMN `LongDescription` TEXT;
 ```
+
+# Monitoring System
+
+## New PilotSubmissionMonitoring
+
+PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend.
+
 
 # Nginx
 
@@ -163,7 +184,7 @@ Databases
 To forbid receiving a proxy as a result of authorization, set `/Systems/Framework/<instance name>/APIs/Auth/downloadablePersonalProxy` configuration option to `False`.
 
 
-# Depricated
+# Deprecated
 
 ### DIRACScript
 Please, use:
