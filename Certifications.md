@@ -30,7 +30,7 @@ You need to follow [this](https://configtraining.web.cern.ch/configtraining/intr
 * hostgroup: volhcb/dirac/diraccertifoauth
 * puppet conf: https://judy.cern.ch/hosts/lbcertifdiracoauth.cern.ch
 
-**MySQL**: dbod-oauthcertif.cern.ch:5502 [monitoring](https://dbod.web.cern.ch/instance.zul?instance=oauthcertif)
+**MySQL**: dbod-oauthcertif.cern.ch:5502 [monitoring](https://dbod.web.cern.ch/#/pages/instance/oauthcertif)
 
 **ES**: no (but es-lhcb-dirac7.cern.ch could possibly be used, but not for logs aggregation) 
 
