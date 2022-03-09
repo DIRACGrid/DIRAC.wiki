@@ -11,6 +11,27 @@ The python2 support is kept in certain sections of the code specifically for sta
 
 This version drops the support for ElasticSearch 6. If you are using ES6, you need to move to ES7 (or OpenDistro, or OpenSearch) before installing version 8.0 of DIRAC.
 
+# Framework System
+
+## Move DBs from BLOB to TEXT
+
+While introduced with https://github.com/DIRACGrid/DIRAC/pull/5931, this can of course be done at any time (also while running 7.3)
+
+```sql
+USE ComponentMonitoringDB;
+ALTER TABLE `compmon_VersionHistory` MODIFY COLUMN `Description` TEXT;
+USE NotificationDB;
+ALTER TABLE `ntf_Alarms` MODIFY COLUMN Body TEXT;
+ALTER TABLE `ntf_AlarmLog` MODIFY COLUMN Comment TEXT;
+ALTER TABLE `ntf_Notifications` MODIFY COLUMN Message TEXT;
+USE UserProfileDB;
+ALTER TABLE `up_ProfilesData` MODIFY COLUMN Data TEXT;
+USE ProductionDB;
+ALTER Table `Productions` MODIFY COLUMN Description LONGTEXT;
+ALTER Table `ProductionSteps` MODIFY COLUMN LongDescription TEXT;
+ALTER Table `ProductionSteps` MODIFY COLUMN Body LONGTEXT
+```
+
 # WorkloadManagement System
 
 ## JobDB: move from BLOB to TEXT 
