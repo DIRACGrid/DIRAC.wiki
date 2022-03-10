@@ -26,11 +26,12 @@ ALTER TABLE `ntf_AlarmLog` MODIFY COLUMN Comment TEXT;
 ALTER TABLE `ntf_Notifications` MODIFY COLUMN Message TEXT;
 USE UserProfileDB;
 ALTER TABLE `up_ProfilesData` MODIFY COLUMN Data TEXT;
-USE ProductionDB;
-ALTER Table `Productions` MODIFY COLUMN Description LONGTEXT;
-ALTER Table `ProductionSteps` MODIFY COLUMN LongDescription TEXT;
-ALTER Table `ProductionSteps` MODIFY COLUMN Body LONGTEXT
 ```
+
+## New agent
+
+The new agent **Framework/ProxyRenewalAgent** has to be installed.
+The agent **Framework/MyProxyRenewalAgent** is instead discontinued and should be removed (its functionalities are part of ProxyRenewalAgent).
 
 # WorkloadManagement System
 
@@ -50,6 +51,19 @@ ALTER TABLE `HeartBeatLoggingInfo` MODIFY COLUMN `Value` TEXT;
 use PilotAgentsDB;
 ALTER TABLE `PilotAgents` MODIFY COLUMN `GridRequirements` TEXT;
 ALTER TABLE `PilotOutput` MODIFY COLUMN `StdOutput` MEDIUMTEXT, MODIFY COLUMN `StdError` MEDIUMTEXT;
+```
+
+# Production System
+
+## ProductionDB: move from BLOB to TEXT
+
+While introduced with https://github.com/DIRACGrid/DIRAC/pull/5931, this can of course be done at any time (also while running 7.3)
+
+```sql
+USE ProductionDB;
+ALTER Table `Productions` MODIFY COLUMN Description LONGTEXT;
+ALTER Table `ProductionSteps` MODIFY COLUMN LongDescription TEXT;
+ALTER Table `ProductionSteps` MODIFY COLUMN Body LONGTEXT
 ```
 
 # Transformation System
