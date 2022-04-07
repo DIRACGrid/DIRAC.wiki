@@ -37,6 +37,11 @@ USE UserProfileDB;
 ALTER TABLE `up_ProfilesData` MODIFY COLUMN Data TEXT;
 ```
 
+## Flag for disabling the SecurityLogging service
+
+Please see https://github.com/DIRACGrid/DIRAC/pull/5760 for details on how to use ElasticSearch for reaching the same result. The SecurityLogging service will be removed from later releases.
+
+
 ## New agent
 
 The new agent **Framework/ProxyRenewalAgent** has to be installed.
