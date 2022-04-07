@@ -13,6 +13,15 @@ This version drops the support for ElasticSearch 6. If you are using ES6, you ne
 
 # Framework System
 
+## Remove of `gMonitor` and Framework/Monitoring
+
+* v7r3 flag: ...
+* The following services can be uninstalled:
+  * Framework/Monitoring
+  * Framework/Plotter
+On the machine hosting the Framework/Monitoring service, the directory `/opt/dirac/data/monitoring` can be removed.
+
+
 ## Move DBs from BLOB to TEXT
 
 While introduced with https://github.com/DIRACGrid/DIRAC/pull/5931, this can of course be done at any time (also while running 7.3)
