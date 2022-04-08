@@ -114,7 +114,7 @@ Enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
 ## New DataOperationMonitoring
 
-Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting or Monitoring depends on the `MonitoringBackends` flag.
+Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting and/or Monitoring depends on the `MonitoringBackends` flag.
 
 ## Replacing ComponentMonitoring with two new types
 
