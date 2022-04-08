@@ -112,9 +112,9 @@ New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch ever
 
 Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting or Monitoring depends on the `MonitoringBackends` flag.
 
-## Agent- and ServiceMonitoring
+## ComponentMonitoring
 
-Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944) ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one.
+Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944) ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: AgentMonitoring and ServiceMonitoring.
 
 # Nginx
 
