@@ -106,7 +106,7 @@ The flag is found in `Operations/Defaults`.
 
 ## New PilotSubmissionMonitoring
 
-PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. 
+PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. 
 
 Old flags to be removed: `SendPilotSubmissionMonitoring` and `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
 Enabled by setting `Monitoring` value in `MonitoringBackends` flag. 
