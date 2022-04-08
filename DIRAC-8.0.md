@@ -102,27 +102,34 @@ In order to simplify the system of flags that are used to enable the monitoring 
 The option of sending monitoring data to Accounting or Monitoring (or both!) will depend on this flag entirely.
 The flag is found in `Operations/Defaults`.
 
+Note: Please do remove the old flags that are specified for each type in the next sections.
+
 ## New PilotSubmissionMonitoring
 
 PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. 
 
-Enabled by setting `Monitoring` value in `MonitoringBackends` flag.
-
-## New PilotsHistoryMonitoring
-
-New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch every 15m, as it is similarly done with WMSHistory. Won't be implemented for Accounting.
-
-Enabled by setting `Monitoring` value in `MonitoringBackends` flag.
+Old flags: `SendPilotSubmissionMonitoring` and `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
+Enabled by setting `Monitoring` value in `MonitoringBackends` flag. 
 
 ## New DataOperationMonitoring
 
 Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting and/or Monitoring depends on the `MonitoringBackends` flag.
+
+Old flag is `DataManagement/MonitoringBackends` in Operations/Defaults.
 
 ## Replacing ComponentMonitoring with two new types
 
 Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: AgentMonitoring and ServiceMonitoring. These won't be present on the DIRAC WebApp but will be available on Kibana/Grafana dashboards.
 
 Also these are enabled by setting `Monitoring` value in `MonitoringBackends` flag.
+
+Old flag: `EnableActivityMonitoring` in Operations/Defaults.
+
+## New PilotsHistoryMonitoring
+
+New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch every 15m, as it is similarly done with WMSHistory. Won't be implemented for Accounting.
+
+Enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
 # Nginx
 
