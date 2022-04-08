@@ -21,6 +21,8 @@ This version drops the support for ElasticSearch 6. If you are using ES6, you ne
   * Framework/Plotter
 On the machine hosting the Framework/Monitoring service, the directory `/opt/dirac/data/monitoring` can be removed.
 
+Following this, the ActivityMonitor on the WebApp has also been removed.
+
 
 ## Move DBs from BLOB to TEXT
 
