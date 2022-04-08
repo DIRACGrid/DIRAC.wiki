@@ -93,11 +93,27 @@ ALTER TABLE `Transformations` MODIFY COLUMN `Body` LONGTEXT, MODIFY COLUMN `Long
 ```
 
 # Monitoring System
+## New Flag System
+
+In order to simplify the system of flags that are used to enable the monitoring in DIRAC, there is now only one flag called `MonitoringBackends`, which can have two values, `Accounting`(always set as default) and `Monitoring`.
+The option of sending monitoring data to Accounting or Monitoring (or both!) will depend on this flag entirely.
+The flag is found in `Operations/Defaults`.
 
 ## New PilotSubmissionMonitoring
 
 PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend.
 
+## New PilotsHistoryMonitoring
+
+New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch every 15m, as it is similarly done with WMSHistory.
+
+## DataOperationMonitoring
+
+Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting or Monitoring depends on the `MonitoringBackends` flag.
+
+## Agent- and ServiceMonitoring
+
+Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944) ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one.
 
 # Nginx
 
