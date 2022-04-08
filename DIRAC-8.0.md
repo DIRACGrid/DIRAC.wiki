@@ -104,19 +104,22 @@ The flag is found in `Operations/Defaults`.
 
 ## New PilotSubmissionMonitoring
 
-PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend.
+PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. Enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
 ## New PilotsHistoryMonitoring
 
-New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch every 15m, as it is similarly done with WMSHistory.
+New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch every 15m, as it is similarly done with WMSHistory. Won't be implemented for Accounting.
 
-## DataOperationMonitoring
+Enabled by setting `Monitoring` value in `MonitoringBackends` flag.
+
+## New DataOperationMonitoring
 
 Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting or Monitoring depends on the `MonitoringBackends` flag.
 
-## ComponentMonitoring
+## Replacing ComponentMonitoring with two new types
 
-Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944) ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: AgentMonitoring and ServiceMonitoring.
+Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944) ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: AgentMonitoring and ServiceMonitoring. These won't be present on the DIRAC WebApp but available on Kibana/Grafana dashboards.
+Also these are enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
 # Nginx
 
