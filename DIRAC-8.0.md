@@ -13,7 +13,7 @@ This version drops the support for ElasticSearch 6. If you are using ES6, you ne
 
 # Framework System
 
-## Remove of `gMonitor` and Framework/Monitoring
+## Removal of `gMonitor` and Framework/Monitoring
 
 * v7r3 flag: ...
 * The following services can be uninstalled:
