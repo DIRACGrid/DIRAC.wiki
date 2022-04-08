@@ -102,20 +102,20 @@ In order to simplify the system of flags that are used to enable the monitoring 
 The option of sending monitoring data to Accounting or Monitoring (or both!) will depend on this flag entirely.
 The flag is found in `Operations/Defaults`.
 
-Note: Please do remove the old flags that are specified for each type in the next sections.
+``Note:`` Please do remove the old flags that are specified for each type in the following sections.
 
 ## New PilotSubmissionMonitoring
 
 PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new flag for PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. 
 
-Old flags: `SendPilotSubmissionMonitoring` and `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
+Old flags to be removed: `SendPilotSubmissionMonitoring` and `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
 Enabled by setting `Monitoring` value in `MonitoringBackends` flag. 
 
 ## New DataOperationMonitoring
 
 Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting and/or Monitoring depends on the `MonitoringBackends` flag.
 
-Old flag is `DataManagement/MonitoringBackends` in Operations/Defaults.
+Old flag to be removed is `DataManagement/MonitoringBackends` in Operations/Defaults.
 
 ## Replacing ComponentMonitoring with two new types
 
@@ -123,7 +123,7 @@ Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), Com
 
 Also these are enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
-Old flag: `EnableActivityMonitoring` in Operations/Defaults.
+Old flag to be removed: `EnableActivityMonitoring` in Operations/Defaults.
 
 ## New PilotsHistoryMonitoring
 
