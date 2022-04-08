@@ -102,7 +102,7 @@ In order to simplify the system of flags that are used to enable the monitoring 
 The option of sending monitoring data to Accounting or Monitoring (or both!) will depend on this flag entirely.
 The flag is found in `Operations/Defaults`.
 
-``Note:`` Please do remove the old flags that are specified for each type in the following sections.
+**Note: Please do remove the old flags that are specified for each type in the following sections.**
 
 ## New PilotSubmissionMonitoring
 
