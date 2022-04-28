@@ -97,10 +97,10 @@ ALTER TABLE `Transformations` MODIFY COLUMN `Body` LONGTEXT, MODIFY COLUMN `Long
 # Monitoring System
 ## New Flag System
 
-In order to simplify the system of flags that are used to enable the monitoring in DIRAC, there is now only one flag for every monitoring type in DIRAC called `MonitoringBackends`, which can have two values, `Accounting`(always set as default) and `Monitoring`.
+In order to simplify the system of flags that are used to enable the monitoring in DIRAC, there is now a new section in the CS under `Operations` called `MonitoringBackends`, where there is a flag `Default` which can be set as `Accounting`(always set as default) and `Monitoring` and will decide the monitoring backend for all monitoring types.
 
-The option of sending monitoring data to Accounting or Monitoring (or both!) will depend on this flag entirely.
-The flag is found in `Operations/Defaults`.
+There is also an option to override this default flag to set a specific backend for a monitoring type, for which you would need to create a new specific flag. More information on https://dirac.readthedocs.io/en/integration/AdministratorGuide/Systems/MonitoringSystem/index.html#enable-the-monitoring-system.
+
 
 **Note: Please do remove the old flags that are specified for each type in the following sections.**
 
