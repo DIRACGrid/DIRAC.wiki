@@ -119,7 +119,7 @@ Old flag to be removed is `DataManagement/MonitoringBackends` in Operations/Defa
 
 ## Replacing ComponentMonitoring with two new types
 
-Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: AgentMonitoring and ServiceMonitoring. These won't be present on the DIRAC WebApp but will be available on Kibana/Grafana dashboards.
+Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: `AgentMonitoring` and `ServiceMonitoring`. These won't be present on the DIRAC WebApp but will be available on Kibana/Grafana dashboards.
 
 Also these are enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
