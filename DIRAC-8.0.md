@@ -11,6 +11,12 @@ The python2 support is kept in certain sections of the code specifically for sta
 
 This version drops the support for ElasticSearch 6. If you are using ES6, you need to move to ES7 (or OpenDistro, or OpenSearch) before installing version 8.0 of DIRAC.
 
+# DataManagement System
+
+## SRM + HTTPs
+
+Following https://github.com/DIRACGrid/DIRAC/pull/6061, it is now possible to submit transfers TPC between SRM and https via FTS. Note that the `TURL` parameter must be set by the FTS team.
+
 # Framework System
 
 ## Removal of `gMonitor` and Framework/Monitoring
