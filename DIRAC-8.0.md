@@ -21,29 +21,13 @@ Following https://github.com/DIRACGrid/DIRAC/pull/6061, it is now possible to su
 
 ## Removal of `gMonitor` and Framework/Monitoring
 
-* v7r3 flag: ...
 * The following services can be uninstalled:
   * Framework/Monitoring
   * Framework/Plotter
 On the machine hosting the Framework/Monitoring service, the directory `/opt/dirac/data/monitoring` can be removed.
+The MySQL database "ComponentMonitoringDB" can be removed. 
 
 Following this, the ActivityMonitor on the WebApp has also been removed.
-
-
-## Move DBs from BLOB to TEXT
-
-While introduced with https://github.com/DIRACGrid/DIRAC/pull/5931, this can of course be done at any time (also while running 7.3)
-
-```sql
-USE ComponentMonitoringDB;
-ALTER TABLE `compmon_VersionHistory` MODIFY COLUMN `Description` TEXT;
-USE NotificationDB;
-ALTER TABLE `ntf_Alarms` MODIFY COLUMN Body TEXT;
-ALTER TABLE `ntf_AlarmLog` MODIFY COLUMN Comment TEXT;
-ALTER TABLE `ntf_Notifications` MODIFY COLUMN Message TEXT;
-USE UserProfileDB;
-ALTER TABLE `up_ProfilesData` MODIFY COLUMN Data TEXT;
-```
 
 ## Flag for disabling the SecurityLogging service
 
