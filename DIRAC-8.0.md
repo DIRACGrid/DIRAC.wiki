@@ -29,6 +29,8 @@ The MySQL database "ComponentMonitoringDB" can be removed.
 
 Following this, the ActivityMonitor on the WebApp has also been removed.
 
+The code of any DIRAC extension using `gMonitor` or contacting the Framework/Monitoring service should be removed. If you happen to have this case, an alternative is provided through an ElasticSearch backend.
+
 ## Flag for disabling the SecurityLogging service
 
 Please see https://github.com/DIRACGrid/DIRAC/pull/5760 for details on how to use ElasticSearch for reaching the same result. The SecurityLogging service will be removed from later releases.
