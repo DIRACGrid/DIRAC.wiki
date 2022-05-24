@@ -137,7 +137,7 @@ Following [this PR](https://github.com/DIRACGrid/DIRAC/pull/4303), the following
 
 And the SystemLogging DB can be removed: `DROP DATABASE SystemLoggingDB`
 
-Users are encouraged to use the ES stack for logs aggregation like described in this [documentation](dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html)
+Users are encouraged to use the ES stack for logs aggregation like described in this [documentation](https://dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html)
 
 ### Database changes
 
