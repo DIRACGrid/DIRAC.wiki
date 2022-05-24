@@ -24,6 +24,7 @@ Following https://github.com/DIRACGrid/DIRAC/pull/6061, it is now possible to su
 * The following services can be uninstalled:
   * Framework/Monitoring
   * Framework/Plotter
+
 On the machine hosting the Framework/Monitoring service, the directory `/opt/dirac/data/monitoring` can be removed.
 The MySQL database "ComponentMonitoringDB" can be removed. 
 
