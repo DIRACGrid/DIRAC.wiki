@@ -75,6 +75,19 @@ ALTER Table `ProductionSteps` MODIFY COLUMN LongDescription TEXT;
 ALTER Table `ProductionSteps` MODIFY COLUMN Body LONGTEXT
 ```
 
+# Request Management System
+
+## ReqDB: move from BLOB to TEXT
+
+While introduced with https://github.com/DIRACGrid/DIRAC/pull/6114, this can of course be done at any time (also while running 7.3)
+
+```sql
+USE ReqDB;
+ALTER Table `Operation` MODIFY COLUMN Arguments TEXT;
+ALTER Table `Request` MODIFY COLUMN SourceComponent TEXT;
+```
+
+
 # Transformation System
 
 ## TransformationDB: move from BLOB to TEXT 
