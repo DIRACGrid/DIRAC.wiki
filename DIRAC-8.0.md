@@ -107,7 +107,7 @@ ALTER TABLE `Transformations` MODIFY COLUMN `Body` LONGTEXT, MODIFY COLUMN `Long
 
 # Monitoring System
 ## Record committing to ES
-Following https://github.com/DIRACGrid/DIRAC/pull/6076 the way records are committed to Monitoring has been changed. Given the default milliseconds unit for storing records in ES, the timestamps of each record now need to be in milliseconds when being added to the DB, instead of when it is being committed as it was previously done. This can be easily done by using the new `toEpoch`Milliseconds()` method as `timestamp = int(toEpochMilliseconds())`.
+Following https://github.com/DIRACGrid/DIRAC/pull/6076 the way records are committed to Monitoring has been changed. Given the default milliseconds unit for storing records in ES, the timestamps of each record now need to be in milliseconds _when being added_, instead of when they are being committed as it was previously done. This can be easily done e.g. with `timestamp = int(toEpochMilliseconds())`.
 
 ## New Flag System
 
