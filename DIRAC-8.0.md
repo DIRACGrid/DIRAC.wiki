@@ -14,7 +14,7 @@ This version drops the support for ElasticSearch 6. If you are using ES6, you ne
 # Core
 
 ## Change of DIRAC Time Module into TimeUtilities 
-Following https://github.com/DIRACGrid/DIRAC/pull/6091 the Time module was renamed TimeUtilities and was significantly simplified.
+Following https://github.com/DIRACGrid/DIRAC/pull/6091 the Time module was renamed TimeUtilities and was significantly simplified. One of these changes was coordinating the time module to UTC (it was previously dependent on timezone). This could result in one time gap especially in the Monitoring data when the update comes into effect due to the change of timezone.
 
 # DataManagement System
 
