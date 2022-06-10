@@ -106,6 +106,9 @@ ALTER TABLE `Transformations` MODIFY COLUMN `Body` LONGTEXT, MODIFY COLUMN `Long
 ```
 
 # Monitoring System
+## Record committing to ES
+Following https://github.com/DIRACGrid/DIRAC/pull/6076 the way records are committed to Monitoring has been changed. Given the default milliseconds unit for storing records in ES, the timestamps of each record now need to be in milliseconds when being added to the DB, instead of when it is being committed as it was previously done. This can be easily done by using the new `toEpoch`Milliseconds()` method as `timestamp = int(toEpochMilliseconds())`.
+
 ## New Flag System
 
 In order to simplify the system of flags that are used to enable the monitoring in DIRAC, there is now a new section in the CS under `Operations` called `MonitoringBackends`, where there is a flag `Default` which can be set as `Accounting`(always set as default) and `Monitoring` and will decide the monitoring backend for all monitoring types.
@@ -115,20 +118,21 @@ There is also an option to override this default flag to set a specific backend 
 
 **Note: Please do remove the old flags that are specified for each type in the following sections.**
 
-## New PilotSubmissionMonitoring
+## New Monitoring Types 
+### New PilotSubmissionMonitoring
 
 PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. 
 
 Old flags to be removed: `SendPilotSubmissionMonitoring` and `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
 Enabled by setting `Monitoring` value in `MonitoringBackends` flag. 
 
-## New DataOperationMonitoring
+### New DataOperationMonitoring
 
 Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting and/or Monitoring depends on the `MonitoringBackends` flag.
 
 Old flag to be removed is `DataManagement/MonitoringBackends` in Operations/Defaults.
 
-## Replacing ComponentMonitoring with two new types
+### Replacing ComponentMonitoring with two new types
 
 Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: `AgentMonitoring` and `ServiceMonitoring`. These won't be present on the DIRAC WebApp but will be available on Kibana/Grafana dashboards.
 
@@ -136,7 +140,7 @@ Also these are enabled by setting `Monitoring` value in `MonitoringBackends` fla
 
 Old flag to be removed: `EnableActivityMonitoring` in Operations/Defaults.
 
-## New PilotsHistoryMonitoring
+### New PilotsHistoryMonitoring
 
 New monitoring type that sends a snapshot of PilotAgentsDB to Elasticsearch every 15m, as it is similarly done with WMSHistory. Won't be implemented for Accounting.
 
