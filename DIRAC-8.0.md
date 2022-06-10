@@ -11,6 +11,11 @@ The python2 support is kept in certain sections of the code specifically for sta
 
 This version drops the support for ElasticSearch 6. If you are using ES6, you need to move to ES7 (or OpenDistro, or OpenSearch) before installing version 8.0 of DIRAC.
 
+# Core
+
+## Change of of DIRAC Time Module into TimeUtilities 
+Following https://github.com/DIRACGrid/DIRAC/pull/6091 the Time module was renamed TimeUtilities and was significantly simplified.
+
 # DataManagement System
 
 ## SRM + HTTPs
