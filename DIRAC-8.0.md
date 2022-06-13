@@ -89,7 +89,7 @@ While introduced with https://github.com/DIRACGrid/DIRAC/pull/6114, this can of 
 ```sql
 USE ReqDB;
 ALTER Table `Operation` MODIFY COLUMN Arguments TEXT;
-ALTER Table `Request` MODIFY COLUMN SourceComponent TEXT;
+ALTER Table `Request` MODIFY COLUMN SourceComponent VARCHAR(255);
 ```
 
 
