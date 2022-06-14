@@ -49,6 +49,10 @@ The agent **Framework/MyProxyRenewalAgent** is instead discontinued and should b
 
 # WorkloadManagement System
 
+## Lookup in DIRAC/VOPolicy/<vo>/<setup> removed
+
+The PR https://github.com/DIRACGrid/DIRAC/pull/6160 fully removes the lookup in CS for location DIRAC/VOPolicy/<vo>/<setup> that was discontinued in DIRAC v7r2: https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-v7r2#move-vopolicyinputdatamodule-to-operations
+
 ## JobDB: move from BLOB to TEXT 
 
 While introduced with https://github.com/DIRACGrid/DIRAC/pull/5840, this can of course be done at any time (also while running 7.3)
