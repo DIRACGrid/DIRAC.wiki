@@ -15,6 +15,12 @@ This version drops the support for ElasticSearch 6. If you are using ES6, you ne
 
 ## Change of DIRAC Time Module into TimeUtilities 
 Following https://github.com/DIRACGrid/DIRAC/pull/6091 the Time module was renamed TimeUtilities and was significantly simplified. One of these updates was to implement UTC usage in the module (as it was previously dependent on local timezone). This can result in a time gap especially in the Monitoring data for the hours in which the update comes into effect due to the change of timezone.
+The following changes were done:
+- Removed the `Time.time()`, `Time.date()`, `Time.dateTime()`, `Time.to2K()` and `Time.from2K()`.
+- Added `TimeUtilities.toEpochMilliSeconds()` 
+- Replaced `Time.dateTime()` -> `datetime.datetime.utcnow()`
+- Replaced `Time.toString()` -> `str(datetime.datetime.utcnow())`
+
 
 # DataManagement System
 
