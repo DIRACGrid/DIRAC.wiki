@@ -178,6 +178,10 @@ location = / {
 }
 ```
 
+# WebApp
+
+A new style of webapp handler has been adopted. Any WebAppDIRAC extensions need to be adapted using the step described in [How to migrate to new WebHandler class](https://github.com/DIRACGrid/DIRAC/wiki/How-to-migrate-to-new-_WebHandler-class).
+
 # Technology Previews
 
 ## OAuth2 authorization
