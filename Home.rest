@@ -11,7 +11,9 @@ Full documentation can be found at http://dirac.readthedocs.io/
 Release information:
 --------------------
  
-   `DIRAC 8.0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-8.0>`_    
+   `[unreleased] DIRAC 8.1: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-8.1>`_
+
+   `[unreleased] DIRAC 8.0: What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-8.0>`_
  
    `DIRAC 7.3 (v7r3): What's new?, How to update? <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-7.3-(v7r3)>`_    
   
