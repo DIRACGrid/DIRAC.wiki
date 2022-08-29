@@ -22,12 +22,35 @@ The following changes were done:
 - Replaced `Time.dateTime()` -> `datetime.datetime.utcnow()`
 - Replaced `Time.toString()` -> `str(datetime.datetime.utcnow())`
 
+## Changes in MySQL module
+
+https://github.com/DIRACGrid/DIRAC/pull/6347 introduced the possibility to profile the queries. One change that this brought is that the named parameters MUST be named for the `_query`, `_update`, `executeStoredProcedureWithCursor`, and `executeStoredProcedure`
 
 # DataManagement System
 
 ## SRM + HTTPs
 
 Following https://github.com/DIRACGrid/DIRAC/pull/6061, it is now possible to submit transfers TPC between SRM and https via FTS. Note that the `TURL` parameter must be set by the FTS team.
+
+## `StorageElement` changes
+
+https://github.com/DIRACGrid/DIRAC/pull/6283 introduces some breaking API changes as well as a different behavior in corner cases. 
+
+The main API changes are:
+
+* se.storages was a list, it is now a dict. The keys are the protocol section name
+* se.localPlugins becomes se.localProtocolSections
+* se.remotePlugins becomes se.remoteProtocolSections
+* se.getPlugins() becomes se.getProtocolSections
+* se.getRemotePlugins() becomes se.getRemoteProtocolSections()
+* se.getLocalPlugins() becomes se.getLocalProtocolSections()
+* se.getStorageParameters: `plugin` parameter is replaced with `protocolSection`
+
+In terms of behavior changes:
+* `StorageElements/DefaultProtocols` is not used anymore, and only the `outputProtocols` config of the SE SRM config is used
+* The local plugin is favored in case a local and a remote section provide the same protocol (before, the order was random)
+
+Except for the API changes, we do not think that there will be any disruption caused by the behavior changes, as they are limited to edge cases.
 
 # Framework System
 
