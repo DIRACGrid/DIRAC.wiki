@@ -1,14 +1,18 @@
-### TODO
+
+## Core/Framework
 
 1024-bit proxies no longer work. ProxyDB should be cleared of 1024 bit proxies before updating to minimise the problems.
 
 
 ## WMS
 
+### Remove of DIRACSetup
+
 Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6164 :
 
 1. Stop job submission, e.g. by stopping the JobManager service(s)
 2. Alter the following tables:
+
 ```sql
 use JobDB;
 ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
@@ -24,19 +28,39 @@ And also (this table should be empty by now):
 use TaskQueueDB;
 DROP TABLE `tq_TQToSubmitPools`
 ```
-## VMDIRAC
+
+### Remove VMDIRAC
+
 VMDIRAC has been removed from the release.
 
-0. Stop CloudDirector and VirtualMachineManager VirtualMachineManager  
-`runsvctrl d /opt/dirac/startup/WorkloadManagement_CloudDirectorCert/`  
-`runsvctrl e /opt/dirac/startup/WorkloadManagement_CloudDirectorCert/`  
+1. Stop agent(s) WorkloadManagement/CloudDirector and service(s) WorkloadManagement/VirtualMachineManager, either directly from the machine where they are running:
+```
+runsvctrl d /opt/dirac/startup/WorkloadManagement_CloudDirector
+runsvctrl d /opt/dirac/startup/WorkloadManagement_WorkloadManagement
+```
+or better using the `dirac-admin-sysadmin-cli` CLI.
 
-etc.
 
-1. Remove VirtualMachineDB
+2. Remove VirtualMachineDB
 ```sql
 DROP DATABASE VirtualMachineDB;
 ```
 
-2. uninstall VirtualMachineManager and CloudDirector
-3. remove any credentials you might have used from the server
+3. uninstall VirtualMachineManager and CloudDirector. Use the `dirac-admin-sysadmin-cli` CLI.
+4. remove any credentials you might have used from the server
+
+
+## RMS
+
+### Remove of DIRACSetup
+
+
+Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419
+
+1. Stop submission of requests, e.g. by stopping the ReqManager service(s)
+2. Alter the following table:
+```sql
+use ReqDB;
+ALTER TABLE `Requests` DROP COLUMN `DIRACSetup`;
+```
+3. Restart the ReqManager service(s)
