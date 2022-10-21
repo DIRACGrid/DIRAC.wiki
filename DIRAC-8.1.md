@@ -24,3 +24,19 @@ And also (this table should be empty by now):
 use TaskQueueDB;
 DROP TABLE `tq_TQToSubmitPools`
 ```
+## VMDIRAC
+VMDIRAC has been removed from the release.
+
+0. Stop CloudDirector and VirtualMachineManager VirtualMachineManager  
+`runsvctrl d /opt/dirac/startup/WorkloadManagement_CloudDirectorCert/`  
+`runsvctrl e /opt/dirac/startup/WorkloadManagement_CloudDirectorCert/`  
+
+etc.
+
+1. Remove VirtualMachineDB
+```sql
+DROP DATABASE VirtualMachineDB;
+```
+
+2. uninstall VirtualMachineManager and CloudDirector
+3. remove any credentials you might have used from the server
