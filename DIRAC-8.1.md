@@ -64,6 +64,6 @@ Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419
 2. Alter the following table:
 ```sql
 use ReqDB;
-ALTER TABLE `Requests` DROP COLUMN `DIRACSetup`;
+ALTER TABLE `Request` DROP COLUMN `DIRACSetup`;
 ```
 3. Restart the ReqManager service(s)
