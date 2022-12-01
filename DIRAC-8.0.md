@@ -52,6 +52,21 @@ In terms of behavior changes:
 
 Except for the API changes, we do not think that there will be any disruption caused by the behavior changes, as they are limited to edge cases.
 
+## LHCb DFC manager update
+
+Following https://github.com/DIRACGrid/DIRAC/pull/6402, the stored procedure should be updated in the `FileCatalogDB`
+
+```sql
+DROP PROCEDURE IF EXISTS ps_get_direct_children;
+DELIMITER //
+CREATE PROCEDURE ps_get_direct_children
+(IN dir_id INT )
+BEGIN
+   SELECT SQL_NO_CACHE ChildID FROM FC_DirectoryClosure WHERE ParentID = dir_id and Depth = 1;
+END //
+DELIMITER ;
+```
+
 # Framework System
 
 ## Removal of `gMonitor` and Framework/Monitoring
