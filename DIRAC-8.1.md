@@ -7,6 +7,24 @@
 
 * PR https://github.com/DIRACGrid/DIRAC/pull/6561 effectively makes centralized logging obligatory by swapping the default of the EnableSecurityLogging flag. Make sure to follow instruction in []
 
+## Accounting
+
+PR https://github.com/DIRACGrid/DIRAC/pull/6565/ makes several simplifications to the Accounting system, and removes the concept of "Setup". This concept has always been reflected in the MySQL database table names, which need to be updated. In order to do so:
+
+1. Stop inserting of records, e.g. by stopping the Accounting/DataStore service(s)
+2. You will have several tables for which the name has to be altered. The following selection will print out the SQL command that you will need to issue to have things done (beware to replace "DIRAC-Certification" with the name of your setup).
+
+```sql
+SET group_concat_max_len=5000;SELECT group_concat(v.name separator '; ')
+ FROM (
+     SELECT concat('RENAME TABLE `', t.table_name, '` TO `', replace(t.table_name, '_DIRAC-Certification_', '_'), '`') name
+     FROM information_schema.tables t
+     WHERE table_name like '%_DIRAC-Certification_%'
+ ) v;
+```
+
+3. Restart the DataStore service(s)
+
 ## WMS
 
 ### Remove of DIRACSetup
