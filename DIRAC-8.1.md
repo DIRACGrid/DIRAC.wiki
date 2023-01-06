@@ -10,6 +10,13 @@ The concept of "Setup" is in the process of disappearing. The concept (which is 
 
 * PR https://github.com/DIRACGrid/DIRAC/pull/6561 effectively makes centralized logging obligatory by swapping the default of the EnableSecurityLogging flag. Make sure to follow instruction in []
 
+* PR https://github.com/DIRACGrid/DIRAC/pull/6600 simplifies InstalledComponentDB. Apply the following:
+
+```sql
+use InstalledComponentsDB
+ALTER TABLE `HostLogging` DROP COLUMN `Setup`;
+```
+
 ## Accounting
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6565/ makes several simplifications to the Accounting system, and removes the concept of "Setup". This concept has always been reflected in the MySQL database table names, which need to be updated. In order to do so:
