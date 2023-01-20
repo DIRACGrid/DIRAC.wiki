@@ -67,6 +67,47 @@ END //
 DELIMITER ;
 ```
 
+Following https://github.com/DIRACGrid/DIRAC/pull/6682, a new procedure needs to be created
+
+```sql
+DROP PROCEDURE IF EXISTS ps_get_directory_dump;
+DELIMITER //
+CREATE PROCEDURE ps_get_directory_dump
+(IN dir_id INT)
+BEGIN
+
+
+  DECLARE exit handler for sqlexception
+    BEGIN
+    ROLLBACK;
+    RESIGNAL;
+  END;
+
+
+
+
+  (SELECT d.Name ,NULL, d.CreationDate
+    FROM FC_DirectoryList d
+    JOIN FC_DirectoryClosure c
+      ON d.DirID = c.ChildID
+    WHERE c.ParentID = dir_id
+      AND Depth != 0
+  )
+  UNION ALL
+  (SELECT CONCAT(d.Name, '/', f.FileName), Size, f.CreationDate
+    FROM FC_Files f
+    JOIN FC_DirectoryList d
+      ON f.DirID = d.DirID
+    JOIN FC_DirectoryClosure c
+      ON c.ChildID = f.DirID
+    WHERE ParentID = dir_id
+  );
+END //
+DELIMITER ;
+```
+
+
+
 # Framework System
 
 ## Removal of `gMonitor` and Framework/Monitoring
