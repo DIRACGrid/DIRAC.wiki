@@ -213,18 +213,16 @@ There is also an option to override this default flag to set a specific backend 
 
 PR https://github.com/DIRACGrid/DIRAC/pull/5788 introduces a new PilotSubmissionMonitoring. The functionalities are the same of PilotSubmissionAccounting, but using the DIRAC Monitoring system (ElasticSearch) as backend. 
 
-Old flags to be removed: `SendPilotSubmissionMonitoring` and `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
+Old flags to be removed: `SendPilotSubmissionAccounting`, located in `WorkloadManagement/SiteDirector` in the CS.
 Enabled by setting `Monitoring` value in `MonitoringBackends` flag. 
 
 ### New DataOperationMonitoring
 
 Data Operation can now also be monitored by the DIRAC Monitoring System. Whether the data is sent to Accounting and/or Monitoring depends on the `MonitoringBackends` flag.
 
-Old flag to be removed is `DataManagement/MonitoringBackends` in Operations/Defaults.
-
 ### Replacing ComponentMonitoring with two new types
 
-Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), ComponentMonitoring is being replaced by two new types that monitor agents and services respectively instead of all in one: `AgentMonitoring` and `ServiceMonitoring`. These won't be present on the DIRAC WebApp but will be available on Kibana/Grafana dashboards.
+Following this [Pull Request](https://github.com/DIRACGrid/DIRAC/pull/5944), ComponentMonitoring is replaced by two new types that monitor agents and services respectively instead of all in one: `AgentMonitoring` and `ServiceMonitoring`. These won't be present on the DIRAC WebApp but will be available on Kibana/Grafana dashboards.
 
 Also these are enabled by setting `Monitoring` value in `MonitoringBackends` flag.
 
