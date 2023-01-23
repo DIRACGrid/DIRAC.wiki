@@ -259,6 +259,100 @@ location = / {
 
 A new style of webapp handler has been adopted. Any WebAppDIRAC extensions need to be adapted using the step described in [How to migrate to new WebHandler class](https://github.com/DIRACGrid/DIRAC/wiki/How-to-migrate-to-new-_WebHandler-class).
 
+## UserProfile
+
+If any dashboards containing plots are stored in UserProfileDB then it will need to be updated to reflect the changes in the webapp.
+
+1. It's recommended to backup the exisiting data into a new column.
+
+```sql
+ALTER TABLE up_ProfilesData ADD DataBak mediumblob default null AFTER Data;
+UPDATE up_ProfilesData SET DataBak = Data;
+```
+
+2. Run the following Python code to see what will be changed:
+
+```python
+from copy import deepcopy
+import json
+import zlib
+import base64
+
+import DIRAC
+DIRAC.initialize()
+from DIRAC.FrameworkSystem.DB.UserProfileDB import UserProfileDB
+from DIRAC.Core.Utilities import DEncode
+from DIRAC.Core.Utilities.ReturnValues import returnValueOrRaise
+
+
+def fix_plot(params):
+    if all(k.startswith("_") for k in params):
+        return {k[1:]: v for k, v in params.items()}
+    else:
+        return params
+
+
+def fix_plots(data):
+    for plot in data["plots"]:
+        plot["params"] = fix_plot(plot["params"])
+
+
+def do_fixes(dry_run):
+    updb = UserProfileDB()
+
+    escape = lambda x: returnValueOrRaise(updb._escapeString(x))
+
+    for a, b in returnValueOrRaise(UserProfileDB()._query("select Data, DataBak from up_ProfilesData;")):
+        if a != b:
+            raise NotImplementedError("Mismatch between Data and DataBak")
+
+    for Profile, VarName, UserId, GroupId, raw in returnValueOrRaise(updb._query("select Profile, VarName, UserId, GroupId, Data from up_ProfilesData;")):
+        raw, _ = DEncode.decode(raw)
+        if isinstance(raw, (dict, list, bool)):
+            continue
+        try:
+            base64.b64decode(raw)
+        except Exception:
+            continue
+        x = json.loads(DEncode.decode(zlib.decompress(base64.b64decode(raw)))[0])
+        if isinstance(x, bool):
+            continue
+        y = deepcopy(x)
+
+        if "plots" in y:
+            fix_plots(y)
+        elif "data" in y:
+            for a in y["data"]:
+                if "module" not in a:
+                    continue
+                if a["module"] not in ["LHCbDIRAC.Accounting.classes.Accounting"]:
+                    continue
+                fix_plots(a["data"])
+        elif "plotParams" in y:
+            y["plotParams"] = fix_plot(y["plotParams"])
+        else:
+            assert any(k in y for k in {"columns", "link", "expandedNodes", "linkToLoad", "leftMenu", "text"}) or y == {}
+        if x == y:
+            print("Skipping", Profile, VarName, UserId, GroupId)
+        else:
+            print("Fixing", Profile, VarName, UserId, GroupId)
+            print(x)
+            print(y)
+            new_value = base64.b64encode(DEncode.encode(base64.b64encode(zlib.compress(DEncode.encode(json.dumps(y))))))
+            if not dry_run:
+                returnValueOrRaise(updb._query(
+                    f"update up_ProfilesData set data = from_base64({escape(new_value)}) "
+                    f"where Profile = {escape(Profile)} and VarName = {escape(VarName)} and UserId = {int(UserId)} and GroupId = {int(GroupId)} "
+                ))
+
+
+do_fixes(dry_run=True)
+```
+
+3. Once you're happy with the changed modify `dry_run` so that changes are actually committed to the DB.
+
+4. Once you're happy the migration was sucessful you should remove the `DataBak` column.
+
 # Technology Previews
 
 ## OAuth2 authorization
@@ -370,7 +464,6 @@ Databases
 ```
 
 To forbid receiving a proxy as a result of authorization, set `/Systems/Framework/<instance name>/APIs/Auth/downloadablePersonalProxy` configuration option to `False`.
-
 
 # Deprecated
 
