@@ -17,6 +17,8 @@ use InstalledComponentsDB
 ALTER TABLE `HostLogging` DROP COLUMN `Setup`;
 ```
 
+* PR https://github.com/DIRACGrid/DIRAC/pull/6605 removes Framework/CAUpdateAgent. So, remove it using the `dirac-admin-sysadmin-cli` if you have it installed
+
 ## Accounting
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6565/ makes several simplifications to the Accounting system, and removes the concept of "Setup". This concept has always been reflected in the MySQL database table names, which need to be updated. In order to do so:
