@@ -34,6 +34,15 @@ SET group_concat_max_len=5000;SELECT group_concat(v.name separator '; ')
      WHERE table_name like '%_DIRAC-Certification_%'
  ) v;
 ```
+(you might need to run the above more than once).
+
+And then:
+```sql
+DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
+```
+(again, replace `'DIRAC-Certification%'` with the name of your setup).
+
+
 
 3. Restart the DataStore service(s)
 
