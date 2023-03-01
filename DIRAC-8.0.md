@@ -439,8 +439,9 @@ IdProviders
   CheckIn                                                         # Identity Provider name
   {
     ProviderType = CheckIn                                        # Can be also IAM or just OAuth2
-    issuer = https://aai.egi.eu/oidc
+    issuer = https://aai.egi.eu/auth/realms/egi                   # Authorization Server endpoint url
     scope = openid+profile+offline_access+eduperson_entitlement   # Default scope
+    logoURL = https://csirt.egi.eu/files/2016/10/egi-logo.png     # Logo to show users in the authentication dialog
     client_id = <EGI client ID>                                   # Should be in the local dirac.cfg as secret information
     client_secret = <EGI client secret>                           # Should be in the local dirac.cfg as secret information
   }
