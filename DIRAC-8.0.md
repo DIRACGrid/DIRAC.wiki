@@ -273,7 +273,9 @@ While introduced with https://github.com/DIRACGrid/DIRAC/pull/5931, this can of 
 USE ProductionDB;
 ALTER Table `Productions` MODIFY COLUMN Description LONGTEXT;
 ALTER Table `ProductionSteps` MODIFY COLUMN LongDescription TEXT;
-ALTER Table `ProductionSteps` MODIFY COLUMN Body LONGTEXT
+ALTER Table `ProductionSteps` MODIFY COLUMN Body LONGTEXT;
+ALTER Table `ProductionSteps` MODIFY COLUMN InputQuery LONGTEXT;
+ALTER Table `ProductionSteps` MODIFY COLUMN OutputQuery LONGTEXT;
 ```
 
 # Request Management System
