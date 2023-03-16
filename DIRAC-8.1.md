@@ -94,7 +94,7 @@ DROP DATABASE VirtualMachineDB;
 
 ## RMS
 
-### Remove of DIRACSetup
+### DB changes
 
 
 Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419 and https://github.com/DIRACGrid/DIRAC/pull/6653
