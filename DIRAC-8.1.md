@@ -97,12 +97,15 @@ DROP DATABASE VirtualMachineDB;
 ### Remove of DIRACSetup
 
 
-Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419
+Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419 and https://github.com/DIRACGrid/DIRAC/pull/6653
 
 1. Stop submission of requests, e.g. by stopping the ReqManager service(s)
 2. Alter the following table:
 ```sql
 use ReqDB;
 ALTER TABLE `Request` DROP COLUMN `DIRACSetup`;
+ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255);
 ```
 3. Restart the ReqManager service(s)
+
+
