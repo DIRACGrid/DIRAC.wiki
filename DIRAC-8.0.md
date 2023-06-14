@@ -131,7 +131,7 @@ Please see https://github.com/DIRACGrid/DIRAC/pull/5760 for details on how to us
 ## New agent
 
 The new agent **Framework/ProxyRenewalAgent** has to be installed.
-The agent **Framework/MyProxyRenewalAgent** is instead discontinued and should be removed (its functionalities are part of ProxyRenewalAgent).
+The agent **Framework/MyProxyRenewalAgent** is instead discontinued and should be removed (its functionalities are part of ProxyRenewalAgent). The new agent **Framework/ProxyRenewalAgent** has to be installed even if you were not previously using **Framework/MyProxyRenewalAgent**.
 
 
 ## UserProfile
