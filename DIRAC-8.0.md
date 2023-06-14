@@ -112,7 +112,7 @@ DELIMITER ;
 
 ## Removal of `gMonitor` and Framework/Monitoring
 
-* The following services can be uninstalled:
+* The following services must to be uninstalled (the code supporting them is gone):
   * Framework/Monitoring
   * Framework/Plotting
 
