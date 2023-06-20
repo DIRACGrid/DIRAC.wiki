@@ -127,7 +127,7 @@ Changing some options :
 Starting DIRAC session
 ========================
 
-The DIRAC client session is started with *dinit* command :::
+The DIRAC client session is started with *dinit* command:
 
 ```  
   $ dinit biomed_user
@@ -147,7 +147,7 @@ The DIRAC client session is started with *dinit* command :::
 ```
 
 2. First Job
---------------
+------------
 
 To submit you first job you can use *dsub* command by doing just:
 
