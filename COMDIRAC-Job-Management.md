@@ -3,7 +3,7 @@ COMDIRAC job management commands are designed to ease day to day use of the DIRA
 Job submission
 --------------
 
-After [Session Initialization](Client-Installation-and-Configuration#session-initialization), you have a valid local proxy that allows you to connect to DIRAC servers.
+After [Session Initialization](COMDIRAC-Configuration#session-initialization), you have a valid local proxy that allows you to connect to DIRAC servers.
 
 The dsub command has different semantics as described in the following. Let'submit your first COMDIRAC job with the `dsub` command:
 ```bash
