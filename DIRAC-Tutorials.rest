@@ -42,3 +42,8 @@ Operations Tutorial
 --------------------
 
 `Tutorial on DIRAC Services installation <https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-Operations-Tutorial>`_
+
+COMDIRAC Tutorial
+------------------
+
+`Tutorial on the COMDIRAC set of commands <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Tutorial>`_
