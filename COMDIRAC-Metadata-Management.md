@@ -1,5 +1,3 @@
-Metadata management
-====================
 
 The DIRAC File Catalog allows user to associate any metadata with files and directories. If some metadata is associated with a directory, this metadata is considered to be inherited by all the files and subdirectories in this directory.
 
