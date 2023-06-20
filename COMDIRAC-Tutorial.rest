@@ -4,7 +4,7 @@ Welcome to the COMDIRAC wiki!
 Tutorials
 ==========
 
-* [Client Installation and Configuration](wiki/Client-Installation-and-Configuration)
+* `Client configuration <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Configuration>`_
 * [Job Management](wiki/Job-Management)
 * [Data Management](wiki/Data-Management)
 * [Metadata Management](wiki/Metadata-Management)
