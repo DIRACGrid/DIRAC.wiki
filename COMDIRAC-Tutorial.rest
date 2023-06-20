@@ -8,9 +8,3 @@ Tutorials
 * `Job Management <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Job-Management>`_
 * `Data Management <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Data-Management>`_
 * `Metadata Management <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Metadata-Management>`_
-
-=======
-Howtos
-=======
-
-* [Use COMDIRAC inside jobs](wiki/Injob)
