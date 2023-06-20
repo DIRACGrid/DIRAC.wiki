@@ -149,13 +149,13 @@ The DIRAC client session is started with *dinit* command :::
 2. First Job
 --------------
 
-To submit you first job you can use *dsub* command by doing just :
+To submit you first job you can use *dsub* command by doing just:
 
 ```
   $ dsub /bin/echo "Hello World"
 ```  
 
-The job status can be now examined with *dstat* command :::
+The job status can be now examined with *dstat* command:
 
 ```
   $ dstat
@@ -164,30 +164,34 @@ The job status can be now examined with *dstat* command :::
   9022022  user40  echo.sh  biomed_user  NoGroup   ANY   Waiting  Pilot Agent Submission  2015-11-08 10:41:34    
 ```
 
-This shows all the jobs currently being executed and not reached yet their final state. To see the jobs *Done* :::
+This shows all the jobs currently being executed and not reached yet their final state. To see the jobs *Done*:
 
+```
   $ dstat -S Done
   JobID    Owner   JobName     OwnerGroup     JobGroup  Site                  Status  MinorStatus         SubmissionTime
   =============================================================================================================================  
   9022022  user40  echo.sh     training_user  NoGroup   CLOUD.bifi-unizar.es  Done    Execution Complete  2015-11-08 10:41:34
+```
 
-Now it is time to get the output with the *doutput* command :::
+Now it is time to get the output with the *doutput* command:
 
+```
   $ doutput 9022022
   $ ls -l 9022022
   total 4 
   -rw-r--r-- 1 user40 dirac 12 Nov  8 11:41 std.out  
   $ cat 9022022/std.out
   Hello World
+```
 
 Web Portal Job Monitor
 ======================
 
 You can follow the job status in the DIRAC Web Portal Job Monitor Application.
 To use you have to first load your certificate in the p12 form (usercert.p12) 
-into the web browser. Then go to the portal page: ::
+into the web browser. Then go to the portal page:
 
-  https://cctbdirac01.in2p3.fr/DIRAC
+  https://dirac.egi.eu/DIRAC
 
 3. Understanding job description
 -----------------------------------
