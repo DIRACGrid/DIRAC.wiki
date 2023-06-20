@@ -4,7 +4,7 @@ Metadata management
 The DIRAC File Catalog allows user to associate any metadata with files and directories. If some metadata is associated with a directory, this metadata is considered to be inherited by all the files and subdirectories in this directory.
 
 Adding metadata
-@@@@@@@@@@@@@@@@@
+----------------
 
 Metadata is defined in a form of key=value pairs, where the value can be an arbitrary string. The metadata is added to a given file with the following commands::
 
@@ -41,7 +41,7 @@ Now let us see what is the metadata associated with the files that we have updat
 As you can see, the files inherited the metadata of their directory.
 
 Removing metadata
-@@@@@@@@@@@@@@@@@@
+-----------------
 
 The removal of the metadata is quite straightforward::
 
@@ -60,7 +60,7 @@ The file2 now has only metadata inherited from its directory. The directory meta
 The file1 has a new inherited metadatum Version, no DataType, and its own metadatum Year.
 
 Metadata indices
-@@@@@@@@@@@@@@@@@@
+----------------
 
 The metadata defined so far can be regarded as file or directory annotations. It can not be used to find files with certain properties. In order to do that some metadata can be defined as being *index*. It means that this metadata can be used in queries for files. The indices are defined in the following way::
 
@@ -80,7 +80,7 @@ The already available indices can be looked up as::
   DirectoryMetaFields : {'DataType': 'VARCHAR(128)'}
 
 Searching for files
-@@@@@@@@@@@@@@@@@@@@
+-------------------
 
 Now that the indices are defined and populated, we can look for files with given properties. For example::
 
