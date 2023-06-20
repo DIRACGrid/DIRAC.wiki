@@ -25,7 +25,8 @@ Or if you have local client installation, for example
   $ source /opt/dirac/bashrc
 ```
 
-This is usually done in the login script of a user account
+This is usually done in the login script of a user account. Instructions how to 
+install the DIRAC software locally can be found `here <https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/InstallingClient/index.html>`_
 
 Getting help
 =============
