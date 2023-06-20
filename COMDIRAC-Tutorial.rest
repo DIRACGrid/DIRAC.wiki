@@ -5,9 +5,9 @@ Tutorials
 ==========
 
 * `Client configuration <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Configuration>`_
-* [Job Management](COMDIRAC-Job-Management)
-* [Data Management](wiki/Data-Management)
-* [Metadata Management](wiki/Metadata-Management)
+* `Job Management <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Job-Management>`_
+* `Data Management <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Data-Management)`_
+* `Metadata Management <https://github.com/DIRACGrid/DIRAC/wiki/COMDIRAC-Metadata-Management)`_
 
 =======
 Howtos
