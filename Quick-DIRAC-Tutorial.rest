@@ -26,7 +26,7 @@ Or if you have local client installation, for example
 ```
 
 This is usually done in the login script of a user account. Instructions how to 
-install the DIRAC software locally can be found `here <https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/InstallingClient/index.html>`_
+install the DIRAC software locally can be found `here <https://dirac.readthedocs.io/en/latest/UserGuide/GettingStarted/InstallingClient/index.html>`_ .
 
 Getting help
 =============
@@ -59,7 +59,8 @@ Setting up user certificate
 Use DIRAC certificate conversion tool to convert your certificate in p12 format into
 the PEM format and store it in $HOME/.globus directory ::
 
-  $ dirac-cert-convert.sh usercert.p12
+```
+  $ dirac-cert-convert usercert.p12
   Converting p12 key to pem format
   Enter Import Password:
   MAC verified OK
@@ -73,36 +74,40 @@ the PEM format and store it in $HOME/.globus directory ::
   subject= /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 06/emailAddress=user06@diracgrid.org
   issuer= /O=DIRAC Consortium/CN=DIRAC EOSC-Hub Certification Authority
   Done
+```
 
 First proxy
 ===========
 
-Generate the certificate proxy ::
+Generate the certificate proxy as a member of your dirac_group 👎 ```
 
-  $ dirac-proxy-init -g dirac_tutorial
+```
+  $ dirac-proxy-init -g biomed_user
+```
 
 Get information
 =================
 
 Get information about the client and service that the client will work with ::
 
+```
   $ dirac-info
+```
 
 Get information about user credentials ::
 
+```
   $ dirac-proxy-info
+```
 
 Client configuration
 ======================
 
-In the Tutorial we will use COMDIRAC commands that need some additional configuration.
-The minimal configuration can be guessed from the currently available proxy ::
-
-  $ dconfig -g
-
+In the Tutorial we will use COMDIRAC set of commands that need some additional configuration.
 The DIRAC client configuration is stored in $HOME/.dirac/dcommands.conf file. The
 configuration can be visualized and edited with the *dconfig* command :::
 
+```
   $ dconfig
   [global]
   default_profile = dirac_tutorial
@@ -111,17 +116,21 @@ configuration can be visualized and edited with the *dconfig* command :::
   group_name = dirac_tutorial
   home_dir = /vo.france-grilles.fr/user/u/user01
   default_se = DIRAC-USER
+```
 
-Changing some options:::
+Changing some options :
 
+```
   $ dconfig dirac_tutorial.home_dir=/vo.france-grilles.fr/user/u/user02
+```
 
 Starting DIRAC session
 ========================
 
 The DIRAC client session is started with *dinit* command :::
-  
-  $ dinit dirac_tutorial
+
+```  
+  $ dinit biomed_user
   Generating proxy...
   Enter Certificate password:
   Uploading proxy for dirac_tutorial...
@@ -130,30 +139,30 @@ The DIRAC client session is started with *dinit* command :::
   issuer       : /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org
   identity     : /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org
   timeleft     : 23:59:57
-  DIRAC group  : dirac_tutorial
+  DIRAC group  : biomed_user
   rfc          : True
   path         : /Users/atsareg/work/test/DiracTest/localproxy
   username     : user30
   properties   : NormalUser, ProductionManagement
-
-  Proxies uploaded:
-   DN                                                                                            | Group          | Until (GMT)
-   /C=FR/O=DIRAC/OU=DIRAC Consortium/CN=DIRAC Tutorial User 30/emailAddress=user30@diracgrid.org | dirac_tutorial | 2020/05/20 19:56
+```
 
 2. First Job
 --------------
 
-To submit you first job you can use *dsub* command by doing just :::
+To submit you first job you can use *dsub* command by doing just :
 
-  $ dsub echo.sh Hello World
-  
+```
+  $ dsub /bin/echo "Hello World"
+```  
 
 The job status can be now examined with *dstat* command :::
 
+```
   $ dstat
   JobID    Owner   JobName  OwnerGroup     JobGroup  Site  Status   MinorStatus             SubmissionTime
   ===============================================================================================================
-  9022022  user40  echo.sh  training_user  NoGroup   ANY   Waiting  Pilot Agent Submission  2015-11-08 10:41:34    
+  9022022  user40  echo.sh  biomed_user  NoGroup   ANY   Waiting  Pilot Agent Submission  2015-11-08 10:41:34    
+```
 
 This shows all the jobs currently being executed and not reached yet their final state. To see the jobs *Done* :::
 
