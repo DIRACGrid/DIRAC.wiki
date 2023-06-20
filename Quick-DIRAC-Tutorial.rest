@@ -151,7 +151,9 @@ The DIRAC client session is started with *dinit* command:
 
 To submit you first job you can use *dsub* command by doing just:
 
+```
   $ dsub /bin/echo "Hello World"
+```
 
 The job status can be now examined with *dstat* command:
 
