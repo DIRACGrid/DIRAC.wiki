@@ -105,7 +105,7 @@ Client configuration
 
 In the Tutorial we will use COMDIRAC set of commands that need some additional configuration.
 The DIRAC client configuration is stored in $HOME/.dirac/dcommands.conf file. The
-configuration can be visualized and edited with the *dconfig* command :::
+configuration can be visualized and edited with the *dconfig* command:
 
 ```
   $ dconfig
@@ -118,7 +118,7 @@ configuration can be visualized and edited with the *dconfig* command :::
   default_se = DIRAC-USER
 ```
 
-Changing some options :
+Changing some options:
 
 ```
   $ dconfig dirac_tutorial.home_dir=/vo.france-grilles.fr/user/u/user02
@@ -151,9 +151,7 @@ The DIRAC client session is started with *dinit* command:
 
 To submit you first job you can use *dsub* command by doing just:
 
-```
   $ dsub /bin/echo Hello World
-```  
 
 The job status can be now examined with *dstat* command:
 
