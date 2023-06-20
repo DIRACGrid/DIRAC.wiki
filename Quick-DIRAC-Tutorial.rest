@@ -13,23 +13,26 @@ Set the DIRAC client environment
 =================================
 
 All the DIRAC commands are available once the environment is set up. If you have a
-configured client installation, then do : ::
+configured client installation, then do : 
 
 ```
   $ source /cvmfs/dirac.egi.eu/dirac/bashrc_egi
 ```
 
-Or if you have CVMFS installed : ::
+Or if you have local client installation, for example
 
-  $ source /cvmfs/dirac.egi.eu/dirac/bashrc_tutorial
+```
+  $ source /opt/dirac/bashrc
+```
 
 This is usually done in the login script of a user account
 
 Getting help
 =============
 
-All the DIRAC commands have *-h* argument to provide help information, for example :::
+All the DIRAC commands have *-h* argument to provide help information, for example :
 
+```
   $ dirac-info -h
 
   Report info about local DIRAC installation
@@ -44,6 +47,7 @@ All the DIRAC commands have *-h* argument to provide help information, for examp
     -   --autoreload             : Automatically restart if there's any change in the module
     -   --license                : Show DIRAC's LICENSE
     -h  --help                   : Shows this help
+```
 
 In case of problems, executing commands with *-d* or even *-ddd* flag will provide
 additional output.     
