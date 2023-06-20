@@ -6,6 +6,7 @@ Adding metadata
 
 Metadata is defined in a form of key=value pairs, where the value can be an arbitrary string. The metadata is added to a given file with the following commands::
 
+```
   $ # Check the current directory and its contents
   $ dpwd
   /vo.formation.idgrilles.fr/user/a/atsareg/tutorial
@@ -20,6 +21,7 @@ Metadata is defined in a form of key=value pairs, where the value can be an arbi
   $ # Check the metadata associated with a file
   $ dmeta ls file1
   Year=2015
+```
 
 We can add some metadata to the directory containing files and check it afterwards::
 
