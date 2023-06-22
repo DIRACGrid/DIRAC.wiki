@@ -79,10 +79,10 @@ the PEM format and store it in $HOME/.globus directory ::
 First proxy
 ===========
 
-Generate the certificate proxy as a member of your dirac group:
+Generate the certificate proxy as a member of your dirac group. Add -M switch to add VOMS extension:
 
 ```
-  $ dirac-login biomed_user
+  $ dirac-proxy-init -g biomed_user -M
 ```
 
 Get information
@@ -277,7 +277,7 @@ To see physical replicas of the file use *dreplicas* :::
 
 If not specified explicitely, the default Storage Element is used. To choose another Storage Element do :::
 
-  $ dput echo.sh echo.sh -D TRAINING-USER
+  $ dput echo.sh echo.sh -D DIRAC-USER
   $ dreplicas echo.sh
   /training.egi.eu/user/u/user40/newdir/echo.sh:
      TRAINING-USER dips://dirac-dms.egi.eu:9149/DataManagement/TrainingStorageElement/training.egi.eu/user/u/user40/newdir/echo.sh
