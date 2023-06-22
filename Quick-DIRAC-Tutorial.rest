@@ -79,10 +79,10 @@ the PEM format and store it in $HOME/.globus directory ::
 First proxy
 ===========
 
-Generate the certificate proxy as a member of your dirac_group:
+Generate the certificate proxy as a member of your dirac group:
 
 ```
-  $ dirac-proxy-init -g biomed_user
+  $ dirac-login biomed_user
 ```
 
 Get information
