@@ -48,9 +48,9 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 ## WMS
 
-### Remove of DIRACSetup
+### Remove of DIRACSetup and OwnerDN
 
-Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6164 :
+Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6164 and https://github.com/DIRACGrid/DIRAC/pull/6566:
 
 1. Stop job submission, e.g. by stopping the JobManager service(s)
 2. Alter the following tables:
@@ -58,10 +58,13 @@ Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6164 :
 ```sql
 use JobDB;
 ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
+ALTER TABLE `Jobs` DROP COLUMN `OwnerDN`;
 use SandboxMetadataDB;
 ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
+ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
+ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner`;
 ```
 3. Restart the JobManager service(s)
 
