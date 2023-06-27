@@ -66,7 +66,46 @@ use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner`;
 ```
-3. Restart the JobManager service(s)
+
+3. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
+
+```python
+from DIRAC import initialize
+initialize()
+
+from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
+from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
+
+tqDB = TaskQueueDB()
+
+query = "SELECT DISTINCT `OwnerDN` from `tq_TaskQueues`"
+
+res = tqDB._query(query)
+if not res["OK"]:
+    print(f"ERROR -- {res['Message']}")
+    exit(1)
+
+dnToOwner = {}
+for ownerDN in res["Value"][0]:
+    res = getUsernameForDN(ownerDN)
+    if not res["OK"]:
+        print(f"ERROR -- {res['Message']}")
+        exit(1)
+    dnToOwner[ownerDN] = res["Value"]
+
+for ownerDN, owner in dnToOwner.items():
+    query = "UPDATE `tq_TaskQueues` SET `Owner` = {owner} WHERE `OwnerDN` = {ownerDN}"
+    res = tqDB._query(query)
+    if not res["OK"]:
+        print(f"ERROR -- {res['Message']}")
+        exit(1)
+
+print("Done!")
+```
+
+Then run with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
+
+4. Restart the JobManager service(s)
 
 And also (this table should be empty by now):
 ```sql
