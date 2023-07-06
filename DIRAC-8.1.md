@@ -70,8 +70,8 @@ ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 3. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
 ```python
-from DIRAC import initialize
-initialize()
+from DIRAC.Core.Base.Script import parseCommandLine
+parseCommandLine()
 
 from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
 from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
@@ -86,6 +86,10 @@ if not res["OK"]:
     exit(1)
 
 dnToOwner = {}
+if not res["Value"]:
+    print("Nothing to update")
+    exit(0)
+
 for ownerDN in res["Value"][0]:
     res = getUsernameForDN(ownerDN)
     if not res["OK"]:
