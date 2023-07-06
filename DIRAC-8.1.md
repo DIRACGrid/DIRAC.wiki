@@ -64,7 +64,7 @@ ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
-ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner`;
+ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ```
 
 3. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
