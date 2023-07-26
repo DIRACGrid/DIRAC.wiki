@@ -138,6 +138,24 @@ DROP DATABASE VirtualMachineDB;
 4. remove any credentials you might have used from the server
 
 
+### Enable remote pilot logging
+
+PR https://github.com/DIRACGrid/DIRAC/pull/6208 introduces a possibility to store pilot log files to remote storage. It is foreseen to use a plugin for this purpose. The PR contains a `FileCacheLoggingPlugin` which sends the logs to a SE.
+
+* Install `TornadoPilotLoggingHandler` service
+* Install `PilotLoggingAgent` agent
+
+Configuration:
+Configuration is done in a VO by VO basis, in a VO-specific Pilot section in `Operations`. `Defaults` section can be used as usual to set up initial settings for all VOs.  
+* Enable remote login in the Pilot section of a VO: `RemoteLogging = True`
+* Set the service URL: `RemoteLoggerURL = https://dirac.host.name:8444/WorkloadManagement/TornadoPilotLogging`
+* Set the upload SE, e.g.: `UploadSE = UKI-LT2-IC-HEP-disk`
+* Uploading is done by a Shifter called `DataManager`, so a shifter of this name should be defined in a shifter section of the VO
+* Set the upload path a VO can write to, e.g.: `UploadPath = /gridpp/pilotlogs`
+
+The `TornadoPilotLoggingHandler` service requires a plugin name to be specified under `Services/TornadoPilotLogging`:
+*  `LoggingPlugin = FileCacheLoggingPlugin`
+
 ## RMS
 
 ### DB changes
