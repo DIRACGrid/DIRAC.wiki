@@ -98,7 +98,7 @@ for ownerDN in res["Value"][0]:
     dnToOwner[ownerDN] = res["Value"]
 
 for ownerDN, owner in dnToOwner.items():
-    query = "UPDATE `tq_TaskQueues` SET `Owner` = {owner} WHERE `OwnerDN` = {ownerDN}"
+    query = f"UPDATE `tq_TaskQueues` SET `Owner` = {owner} WHERE `OwnerDN` = {ownerDN}"
     res = tqDB._query(query)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
