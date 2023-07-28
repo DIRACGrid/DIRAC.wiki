@@ -46,13 +46,12 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 3. Restart the DataStore service(s)
 
-## WMS
+## Remove of DIRACSetup and OwnerDN in WMS and Transformations
 
-### Remove of DIRACSetup and OwnerDN
-
-Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6164 and https://github.com/DIRACGrid/DIRAC/pull/6566:
+Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://github.com/DIRACGrid/DIRAC/pull/6566, https://github.com/DIRACGrid/DIRAC/pull/7124:
 
 1. Stop job submission, e.g. by stopping the JobManager service(s)
+2. Stop transformations submission, e.g. by stopping the TransformationManager service(s)
 2. Alter the following tables:
 
 ```sql
@@ -65,41 +64,68 @@ ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
+use TransformationDB;
+ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
+ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255)ssssssssssssssssssssssssssssssssssssssssssssssss;
 ```
 
 3. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
-```python
-from DIRAC.Core.Base.Script import parseCommandLine
+```pythonfrom DIRAC.Core.Base.Script import parseCommandLine
 parseCommandLine()
 
-from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
 from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
+from DIRAC.TransformationSystem.DB.TransformationDB import TransformationDB
+from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
 
 tqDB = TaskQueueDB()
+tsDB = TransformationDB()
 
-query = "SELECT DISTINCT `OwnerDN` from `tq_TaskQueues`"
+dnToOwner = {}
 
-res = tqDB._query(query)
+# queries
+res = tqDB._query("SELECT DISTINCT `OwnerDN` from `tq_TaskQueues`")
 if not res["OK"]:
     print(f"ERROR -- {res['Message']}")
     exit(1)
 
-dnToOwner = {}
 if not res["Value"]:
-    print("Nothing to update")
-    exit(0)
+    print("Nothing to update in tq_TaskQueues")
 
-for ownerDN in res["Value"][0]:
+tqOwnerDNs = res["Value"][0]
+
+res = tsDB._query("SELECT DISTINCT `AuthorDN` from `Transformations`")
+if not res["OK"]:
+    print(f"ERROR -- {res['Message']}")
+    exit(1)
+
+if not res["Value"]:
+    print("Nothing to update in Transformations")
+
+tsOwnerDNs = res["Value"][0]
+
+# get the owners
+for ownerDN in set(tqOwnerDNs) + set(tsOwnerDNs):
     res = getUsernameForDN(ownerDN)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
-        exit(1)
-    dnToOwner[ownerDN] = res["Value"]
+        if res["Message"].startswith("No username found for dn"):
+            owner = "unknown"
+        else:
+            exit(1)
+    else:
+        owner = res["Value"]
+    dnToOwner[ownerDN] = owner
 
+# updates
 for ownerDN, owner in dnToOwner.items():
     query = f"UPDATE `tq_TaskQueues` SET `Owner` = {owner} WHERE `OwnerDN` = {ownerDN}"
     res = tqDB._query(query)
+    if not res["OK"]:
+        print(f"ERROR -- {res['Message']}")
+        exit(1)
+    query = f"UPDATE `Transformations` SET `Author` = {owner} WHERE `AuthorDN` = {ownerDN}"
+    res = tsDB._query(query)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
         exit(1)
