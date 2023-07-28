@@ -71,7 +71,8 @@ ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255);
 
 3. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
-```pythonfrom DIRAC.Core.Base.Script import parseCommandLine
+```python
+from DIRAC.Core.Base.Script import parseCommandLine
 parseCommandLine()
 
 from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
