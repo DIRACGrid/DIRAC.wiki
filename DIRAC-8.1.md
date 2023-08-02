@@ -85,28 +85,30 @@ tsDB = TransformationDB()
 dnToOwner = {}
 
 # queries
-res = tqDB._query("SELECT DISTINCT `OwnerDN` from `tq_TaskQueues`")
+res = tqDB._query("SELECT DISTINCT OwnerDN from `tq_TaskQueues`")
 if not res["OK"]:
     print(f"ERROR -- {res['Message']}")
     exit(1)
 
+tqOwnerDNs = []
 if not res["Value"]:
     print("Nothing to update in tq_TaskQueues")
+else:
+    tqOwnerDNs = [t[0] for t in res["Value"]]
 
-tqOwnerDNs = res["Value"][0]
-
-res = tsDB._query("SELECT DISTINCT `AuthorDN` from `Transformations`")
+res = tsDB._query("SELECT DISTINCT AuthorDN from `Transformations`")
 if not res["OK"]:
     print(f"ERROR -- {res['Message']}")
     exit(1)
 
+tsOwnerDNs = []
 if not res["Value"]:
     print("Nothing to update in Transformations")
-
-tsOwnerDNs = res["Value"][0]
+else:
+    tsOwnerDNs = [t[0] for t in res["Value"]]
 
 # get the owners
-for ownerDN in set(tqOwnerDNs) + set(tsOwnerDNs):
+for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs):
     res = getUsernameForDN(ownerDN)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
@@ -120,18 +122,19 @@ for ownerDN in set(tqOwnerDNs) + set(tsOwnerDNs):
 
 # updates
 for ownerDN, owner in dnToOwner.items():
-    query = f"UPDATE `tq_TaskQueues` SET `Owner` = {owner} WHERE `OwnerDN` = {ownerDN}"
+    query = f"UPDATE `tq_TaskQueues` SET Owner = '{owner}' WHERE OwnerDN = '{ownerDN}'"
     res = tqDB._query(query)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
         exit(1)
-    query = f"UPDATE `Transformations` SET `Author` = {owner} WHERE `AuthorDN` = {ownerDN}"
+    query = f"UPDATE `Transformations` SET Author = '{owner}' WHERE AuthorDN = '{ownerDN}'"
     res = tsDB._query(query)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
         exit(1)
 
 print("Done!")
+
 ```
 
 Then run with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
