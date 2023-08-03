@@ -52,7 +52,7 @@ Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://g
 
 1. Stop job submission, e.g. by stopping the JobManager service(s)
 2. Stop transformations submission, e.g. by stopping the TransformationManager service(s)
-2. Alter the following tables:
+3. Alter the following tables:
 
 ```sql
 use JobDB;
@@ -64,12 +64,13 @@ ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
+ALTER TABLE `tq_TaskQueues` MODIFY COLUMN `OwnerDN` VARCHAR(255);
 use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255);
 ```
 
-3. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
+4. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
 ```python
 from DIRAC.Core.Base.Script import parseCommandLine
@@ -139,7 +140,8 @@ print("Done!")
 
 Then run with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
 
-4. Restart the JobManager service(s)
+5. Restart the JobManager service(s)
+6. Restart the TransformationManager service(s)
 
 And also (this table should be empty by now):
 ```sql
@@ -172,8 +174,8 @@ DROP DATABASE VirtualMachineDB;
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6208 introduces a possibility to store pilot log files to remote storage. It is foreseen to use a plugin for this purpose. The PR contains a `FileCacheLoggingPlugin` which sends the logs to a SE.
 
-* Install `TornadoPilotLoggingHandler` service
-* Install `PilotLoggingAgent` agent
+* Install `WorkloadManagement/TornadoPilotLoggingHandler` service
+* Install `WorkloadManagement/PilotLoggingAgent` agent
 
 Configuration:
 Configuration is done in a VO by VO basis, in a VO-specific Pilot section in `Operations`. `Defaults` section can be used as usual to set up initial settings for all VOs.  
