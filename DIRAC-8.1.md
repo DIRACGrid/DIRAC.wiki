@@ -48,11 +48,12 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 ## Remove of DIRACSetup and OwnerDN in WMS and Transformations
 
-Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://github.com/DIRACGrid/DIRAC/pull/6566, https://github.com/DIRACGrid/DIRAC/pull/7124:
+Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://github.com/DIRACGrid/DIRAC/pull/6566, https://github.com/DIRACGrid/DIRAC/pull/7157, https://github.com/DIRACGrid/DIRAC/pull/7124:
 
 1. Stop job submission, e.g. by stopping the JobManager service(s)
-2. Stop transformations submission, e.g. by stopping the TransformationManager service(s)
-3. Alter the following tables:
+2. Stop pilots submission, e.g. by stopping the SiteDirector agent(s)
+3. Stop transformations submission, e.g. by stopping the TransformationManager service(s)
+4. Alter the following tables:
 
 ```sql
 use JobDB;
@@ -65,12 +66,15 @@ use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` MODIFY COLUMN `OwnerDN` VARCHAR(255);
-use TransformationDB;
+use PilotAgentsDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255);
+use TransformationDB;
+ALTER TABLE `PilotAgents` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
+ALTER TABLE `PilotAgents` MODIFY COLUMN `OwnerDN` VARCHAR(255);
 ```
 
-4. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
+5. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
 ```python
 from DIRAC.Core.Base.Script import parseCommandLine
@@ -79,13 +83,17 @@ parseCommandLine()
 from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
 from DIRAC.TransformationSystem.DB.TransformationDB import TransformationDB
 from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
+from DIRAC.WorkloadManagementSystem.DB.PilotAgentsDB import PilotAgentsDB
 
 tqDB = TaskQueueDB()
 tsDB = TransformationDB()
+paDB = PilotAgentsDB()
 
 dnToOwner = {}
 
 # queries
+
+# TaskQueues
 res = tqDB._query("SELECT DISTINCT OwnerDN from `tq_TaskQueues`")
 if not res["OK"]:
     print(f"ERROR -- {res['Message']}")
@@ -97,6 +105,7 @@ if not res["Value"]:
 else:
     tqOwnerDNs = [t[0] for t in res["Value"]]
 
+# Transformations
 res = tsDB._query("SELECT DISTINCT AuthorDN from `Transformations`")
 if not res["OK"]:
     print(f"ERROR -- {res['Message']}")
@@ -108,8 +117,20 @@ if not res["Value"]:
 else:
     tsOwnerDNs = [t[0] for t in res["Value"]]
 
+# PilotAgents
+res = paDB._query("SELECT DISTINCT OwnerDN from `PilotAgents`")
+if not res["OK"]:
+    print(f"ERROR -- {res['Message']}")
+    exit(1)
+
+paOwnerDNs = []
+if not res["Value"]:
+    print("Nothing to update in PilotAgents")
+else:
+    paOwnerDNs = [t[0] for t in res["Value"]]
+
 # get the owners
-for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs):
+for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs).union(paOwnerDNs):
     res = getUsernameForDN(ownerDN)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
@@ -123,13 +144,21 @@ for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs):
 
 # updates
 for ownerDN, owner in dnToOwner.items():
+    # TaskQueues
     query = f"UPDATE `tq_TaskQueues` SET Owner = '{owner}' WHERE OwnerDN = '{ownerDN}'"
     res = tqDB._query(query)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
         exit(1)
+    # Transformations
     query = f"UPDATE `Transformations` SET Author = '{owner}' WHERE AuthorDN = '{ownerDN}'"
     res = tsDB._query(query)
+    if not res["OK"]:
+        print(f"ERROR -- {res['Message']}")
+        exit(1)
+    # PilotAgents
+    query = f"UPDATE `PilotAgents` SET Owner = '{owner}' WHERE OwnerDN = '{ownerDN}'"
+    res = paDB._query(query)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
         exit(1)
