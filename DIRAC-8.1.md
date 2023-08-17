@@ -80,11 +80,9 @@ parseCommandLine()
 from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
 from DIRAC.TransformationSystem.DB.TransformationDB import TransformationDB
 from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
-from DIRAC.WorkloadManagementSystem.DB.PilotAgentsDB import PilotAgentsDB
 
 tqDB = TaskQueueDB()
 tsDB = TransformationDB()
-paDB = PilotAgentsDB()
 
 dnToOwner = {}
 
@@ -114,20 +112,8 @@ if not res["Value"]:
 else:
     tsOwnerDNs = [t[0] for t in res["Value"]]
 
-# PilotAgents
-res = paDB._query("SELECT DISTINCT OwnerDN from `PilotAgents`")
-if not res["OK"]:
-    print(f"ERROR -- {res['Message']}")
-    exit(1)
-
-paOwnerDNs = []
-if not res["Value"]:
-    print("Nothing to update in PilotAgents")
-else:
-    paOwnerDNs = [t[0] for t in res["Value"]]
-
 # get the owners
-for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs).union(paOwnerDNs):
+for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs):
     res = getUsernameForDN(ownerDN)
     if not res["OK"]:
         print(f"ERROR -- {res['Message']}")
@@ -154,11 +140,6 @@ for ownerDN, owner in dnToOwner.items():
         print(f"ERROR -- {res['Message']}")
         exit(1)
     # PilotAgents
-    query = f"UPDATE `PilotAgents` SET Owner = '{owner}' WHERE OwnerDN = '{ownerDN}'"
-    res = paDB._query(query)
-    if not res["OK"]:
-        print(f"ERROR -- {res['Message']}")
-        exit(1)
 
 print("Done!")
 
