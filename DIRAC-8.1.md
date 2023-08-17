@@ -66,12 +66,9 @@ use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` MODIFY COLUMN `OwnerDN` VARCHAR(255);
-use PilotAgentsDB;
+use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255);
-use TransformationDB;
-ALTER TABLE `PilotAgents` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
-ALTER TABLE `PilotAgents` MODIFY COLUMN `OwnerDN` VARCHAR(255);
 ```
 
 5. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
