@@ -59,6 +59,10 @@ Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://g
 use JobDB;
 ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
 ALTER TABLE `Jobs` DROP COLUMN `OwnerDN`;
+use PilotAgentsDB;
+ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
+ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
+ALTER TABLE `PilotAgents` DROP COLUMN `ParentID`;
 use SandboxMetadataDB;
 ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
