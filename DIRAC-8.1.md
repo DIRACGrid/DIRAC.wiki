@@ -46,6 +46,11 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 3. Restart the DataStore service(s)
 
+## Transformations
+
+With the changes to the permission enforcement for the Transformation one has to make sure that the Hosts running TransformationSystem Agents have the ProductionManagement property.
+The same is true for a shifterProxy and groups that are used for Transformations
+
 ## Remove of DIRACSetup and OwnerDN in WMS and Transformations
 
 Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://github.com/DIRACGrid/DIRAC/pull/6566, https://github.com/DIRACGrid/DIRAC/pull/7157, https://github.com/DIRACGrid/DIRAC/pull/7124:
