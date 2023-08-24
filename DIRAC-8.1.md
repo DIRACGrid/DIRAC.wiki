@@ -77,7 +77,7 @@ ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` MODIFY COLUMN `OwnerDN` VARCHAR(255);
 use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
-ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255);
+ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 ```
 
 5. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
