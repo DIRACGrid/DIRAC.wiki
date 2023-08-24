@@ -199,7 +199,7 @@ Configuration is done in a VO by VO basis, in a VO-specific Pilot section in `Op
 The `TornadoPilotLoggingHandler` service requires a plugin name to be specified under `Services/TornadoPilotLogging`:
 *  `LoggingPlugin = FileCacheLoggingPlugin`
 
-## RMS
+## ProductionsManagement
 
 ### DB changes
 
@@ -208,7 +208,7 @@ Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/7162
 1. Stop submission of productions, e.g. by stopping the ProductionManager service(s)
 2. Alter the following table:
 ```sql
-use ReqDB;
+use ProductionDB;
 ALTER TABLE `Productions` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Productions` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 ```
