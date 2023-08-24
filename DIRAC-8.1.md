@@ -199,6 +199,21 @@ The `TornadoPilotLoggingHandler` service requires a plugin name to be specified 
 
 ### DB changes
 
+Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/7162
+
+1. Stop submission of productions, e.g. by stopping the ProductionManager service(s)
+2. Alter the following table:
+```sql
+use ReqDB;
+ALTER TABLE `Productions` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
+ALTER TABLE `Productions` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
+```
+3. Restart the ProductionManager service(s)
+
+## RMS
+
+### DB changes
+
 
 Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419 and https://github.com/DIRACGrid/DIRAC/pull/6653
 
