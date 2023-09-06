@@ -165,6 +165,10 @@ use TaskQueueDB;
 DROP TABLE `tq_TQToSubmitPools`
 ```
 
+### Make TaskQueueDB VO-aware
+
+TODO from https://github.com/DIRACGrid/DIRAC/pull/7190
+
 ### Remove VMDIRAC
 
 VMDIRAC has been removed from the release.
