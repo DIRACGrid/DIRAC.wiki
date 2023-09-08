@@ -168,6 +168,58 @@ DROP TABLE `tq_TQToSubmitPools`
 ### Make TaskQueueDB VO-aware
 
 TODO from https://github.com/DIRACGrid/DIRAC/pull/7190
+1. Before updating to 8.1, create the VO column:
+```SQL
+use JobDB;
+ALTER TABLE tq_TaskQueues ADD COLUMN VO VARCHAR(64);
+```
+
+2. One the WMS service is updated to 8.1, the following script can be ran:
+```python
+import MySQLdb
+from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getVOForGroup
+
+# MySQL database connection parameters (those values are for the CI environment)
+db_host = "mysql"
+db_user = "Dirac"
+db_password = "Dirac"
+db_name = "TaskQueueDB"
+
+# Create a connection to the MySQL database
+db = MySQLdb.connect(host=db_host, user=db_user, passwd=db_password, db=db_name)
+cursor = db.cursor()
+
+# Fetch data from the table and update the 'VO' column
+try:
+    cursor.execute("SELECT DISTINCT OwnerGroup FROM tq_TaskQueues")
+    rows = cursor.fetchall()
+    for row in rows:
+        owner_group = row[0]
+        vo = getVOForGroup(owner_group)
+        if not vo:
+            db.rollback()
+            raise Exception(f"VO not found for OwnerGroup '{owner_group}'")
+        update_query = "UPDATE tq_TaskQueues SET VO = %s WHERE OwnerGroup = %s"
+        cursor.execute(update_query, (vo, owner_group))
+    db.commit()
+    print("Updated 'VO' column with values from OwnerGroup.")
+except MySQLdb.Error as e:
+    db.rollback()
+    print(f"Error updating 'VO' column: {e}")
+
+# Set the 'VO' column to be NOT NULL
+try:
+    cursor.execute("ALTER TABLE tq_TaskQueues MODIFY COLUMN VO VARCHAR(64) NOT NULL")
+    db.commit()
+    print("Set 'VO' column to NOT NULL.")
+except MySQLdb.Error as e:
+    db.rollback()
+    print(f"Error setting 'VO' column to NOT NULL: {e}")
+
+
+# Close the database connection
+db.close()
+```
 
 ### Remove VMDIRAC
 
