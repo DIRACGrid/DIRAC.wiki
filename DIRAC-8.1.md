@@ -167,7 +167,6 @@ DROP TABLE `tq_TQToSubmitPools`
 
 ### Make TaskQueueDB VO-aware
 
-TODO from https://github.com/DIRACGrid/DIRAC/pull/7190
 1. Before updating to 8.1, create the VO column:
 ```SQL
 use JobDB;
