@@ -220,6 +220,51 @@ except MySQLdb.Error as e:
 db.close()
 ```
 
+### Make JobDB VO-aware
+
+1. Before updating to 8.1, create the VO column:
+```SQL
+use JobDB;
+ALTER TABLE Jobs ADD COLUMN VO VARCHAR(64) DEFAULT 'Unknown';
+```
+
+2. One the WMS service is updated to 8.1, the following script can be ran:
+```python
+import MySQLdb
+from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getVOForGroup
+
+# MySQL database connection parameters (those values are for the CI environment)
+db_host = "mysql"
+db_user = "Dirac"
+db_password = "Dirac"
+db_name = "JobDB"
+
+# Create a connection to the MySQL database
+db = MySQLdb.connect(host=db_host, user=db_user, passwd=db_password, db=db_name)
+cursor = db.cursor()
+
+# Fetch data from the table and update the 'VO' column
+try:
+    cursor.execute("SELECT DISTINCT OwnerGroup FROM Jobs")
+    rows = cursor.fetchall()
+    for row in rows:
+        owner_group = row[0]
+        vo = getVOForGroup(owner_group)
+        if not vo:
+            db.rollback()
+            raise Exception(f"VO not found for OwnerGroup '{owner_group}'")
+        update_query = "UPDATE tq_TaskQueues SET VO = %s WHERE OwnerGroup = %s"
+        cursor.execute(update_query, (vo, owner_group))
+    db.commit()
+    print("Updated 'VO' column with values from OwnerGroup.")
+except MySQLdb.Error as e:
+    db.rollback()
+    print(f"Error updating 'VO' column: {e}")
+
+# Close the database connection
+db.close()
+```
+
 ### Remove VMDIRAC
 
 VMDIRAC has been removed from the release.
