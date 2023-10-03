@@ -169,7 +169,7 @@ DROP TABLE `tq_TQToSubmitPools`
 
 1. Before updating to 8.1, create the VO column:
 ```SQL
-use JobDB;
+use TaskQueueDB;
 ALTER TABLE tq_TaskQueues ADD COLUMN VO VARCHAR(64);
 ```
 
