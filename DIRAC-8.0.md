@@ -485,7 +485,7 @@ To forbid receiving a proxy as a result of authorization, set `/Systems/Framewor
 ### DIRACScript
 Please, use:
 ```python
-from DIRAC.Base.Core.Script import Script
+from DIRAC.Core.Base.Script import Script
 
 @Script
 def main(self):
