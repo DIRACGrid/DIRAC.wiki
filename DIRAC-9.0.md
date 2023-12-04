@@ -165,6 +165,14 @@ use TaskQueueDB;
 DROP TABLE `tq_TQToSubmitPools`
 ```
 
+### Added index
+
+Following https://github.com/DIRACGrid/DIRAC/issues/7335
+
+```sql
+ALTER TABLE `Transformations` ADD INDEX `status_index` (`Status`), ADD INDEX `type_index` (`Type`), ALGORITHM=INPLACE;
+```
+
 ### Make TaskQueueDB VO-aware
 
 1. Before updating to 8.1, create the VO column:
