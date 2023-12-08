@@ -343,4 +343,33 @@ ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255);
 ```
 3. Restart the ReqManager service(s)
 
+## WMS
+
+### Speed up the SiteDirector
+#### DB changes
+
+Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/7110, `TaskQueue` are not part of the `PilotAgentsDB` anymore: 
+
+1. Stop the Site Directors
+2. Alter the following table
+
+```sql
+use PilotAgentsDB;
+ALTER TABLE `PilotAgents` DROP COLUMN `TaskQueueID`;
+```
+3. Restart the Site Directors
+
+#### Configuration
+
+Now there exist different pilot "submission policies".
+- `WaitingSupportedJobs` (the default one): will only fill up some of the available slots, according to the number of waiting jobs. It does not take into account the number of already submitted pilots for these jobs (might result in some unused pilots but should not be a big issue, as it should target sites that are just occasionally used).
+- `AggressiveFilling`: will just fill up the available slots, no matter whether there are waiting jobs
+
+
+To configure the submission policy, add the following option to the `SiteDirector` section of the CS:
+
+```
+SubmissionPolicy = <SubmissionPolicy name>
+```
+
 
