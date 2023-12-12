@@ -209,7 +209,7 @@ def do_fixes(dry_run):
             for a in y["data"]:
                 if "module" not in a:
                     continue
-                if a["module"] not in ["LHCbDIRAC.Accounting.classes.Accounting"]:
+                if a["module"] not in ["LHCbDIRAC.Accounting.classes.Accounting", "DIRAC.Accounting.classes.Accounting"]:
                     continue
                 fix_plots(a["data"])
         elif "plotParams" in y:
