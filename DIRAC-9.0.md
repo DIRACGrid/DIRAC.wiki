@@ -65,20 +65,10 @@ Following changes in PRs including:
 
 ```sql
 use JobDB;
-ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
-ALTER TABLE `Jobs` DROP COLUMN `OwnerDN`;
 ALTER TABLE `Jobs` ADD COLUMN `VO` VARCHAR(64);
 use PilotAgentsDB;
-ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
-ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
-ALTER TABLE `PilotAgents` DROP COLUMN `ParentID`;
-ALTER TABLE `PilotAgents` DROP COLUMN `TaskQueueID`;
 ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(64);
-use SandboxMetadataDB;
-ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
-ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 use TaskQueueDB;
-ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` MODIFY COLUMN `OwnerDN` VARCHAR(255);
 ALTER TABLE `tq_TaskQueues` ADD COLUMN VO VARCHAR(64);
@@ -97,10 +87,22 @@ Then run it with `python script_name.py -o /DIRAC/Security/UseServerCertificate=
 
 7. Further DB changes can take place now:
 ```sql
+use JobDB;
+ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
+ALTER TABLE `Jobs` DROP COLUMN `OwnerDN`;
 use PilotAgentsDB;
+ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
+ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
+ALTER TABLE `PilotAgents` DROP COLUMN `ParentID`;
+ALTER TABLE `PilotAgents` DROP COLUMN `TaskQueueID`;
 ALTER TABLE `PilotAgents` DROP COLUMN `OwnerGroup`;
 use TaskQueueDB;
-DROP TABLE `tq_TQToSubmitPools`
+ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
+DROP TABLE `tq_TQToSubmitPools`;
+use SandboxMetadataDB;
+ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
+ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
+
 ```
 
 ### Added index
