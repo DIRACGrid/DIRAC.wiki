@@ -44,11 +44,6 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 3. Restart the DataStore service(s)
 
-## Transformations
-
-With the changes to the permission enforcement for the Transformation one has to make sure that the Hosts running TransformationSystem Agents have the ProductionManagement property.
-The same is true for a shifterProxy and groups that are used for Transformations
-
 ## Remove of DIRACSetup and OwnerDN in WMS and Transformations, plus several other simplifications and changes
 
 Following changes in PRs including:
@@ -105,6 +100,12 @@ ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 
 ```
 
+
+## Transformations
+
+With the changes to the permission enforcement for the Transformation one has to make sure that the Hosts running TransformationSystem Agents have the ProductionManagement property.
+The same is true for a shifterProxy and groups that are used for Transformations
+
 ### Added index
 
 Following https://github.com/DIRACGrid/DIRAC/issues/7335
@@ -113,7 +114,7 @@ Following https://github.com/DIRACGrid/DIRAC/issues/7335
 ALTER TABLE `Transformations` ADD INDEX `status_index` (`Status`), ADD INDEX `type_index` (`Type`), ALGORITHM=INPLACE;
 ```
 
-### Remove VMDIRAC
+## Remove VMDIRAC
 
 VMDIRAC has been removed from the release.
 
@@ -134,7 +135,7 @@ DROP DATABASE VirtualMachineDB;
 4. remove any credentials you might have used from the server
 
 
-### Enable remote pilot logging
+## Enable remote pilot logging
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6208 introduces a possibility to store pilot log files to remote storage. It is foreseen to use a plugin for this purpose. The PR contains a `FileCacheLoggingPlugin` which sends the logs to a SE.
 
