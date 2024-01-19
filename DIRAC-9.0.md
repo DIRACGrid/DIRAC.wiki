@@ -83,7 +83,11 @@ ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL
 
 5. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
+<script src="https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a.js"></script>
+
 ```python
+
+
 from DIRAC.Core.Base.Script import parseCommandLine
 parseCommandLine()
 
