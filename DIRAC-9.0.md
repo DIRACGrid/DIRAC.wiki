@@ -1,4 +1,4 @@
-## General
+[gist](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a.js)## General
 
 The concept of "Setup" is in the process of disappearing. The concept (which is explained in https://dirac.readthedocs.io/en/latest/AdministratorGuide/Introduction/diraccomponents.html) has a long history and effectively enabled the possibility to use one single machine as a server for multiple setups/installations (e.g. production and testing setups on the same node). This possibility is recognized now as being not useful. Therefore, this functionality is being removed. 
 
@@ -81,83 +81,7 @@ ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 ```
 
-5. Save the following script in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
-
-<script src="https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a.js"></script>
-
-```python
-
-
-from DIRAC.Core.Base.Script import parseCommandLine
-parseCommandLine()
-
-from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getUsernameForDN
-from DIRAC.TransformationSystem.DB.TransformationDB import TransformationDB
-from DIRAC.WorkloadManagementSystem.DB.TaskQueueDB import TaskQueueDB
-
-tqDB = TaskQueueDB()
-tsDB = TransformationDB()
-
-dnToOwner = {}
-
-# queries
-
-# TaskQueues
-res = tqDB._query("SELECT DISTINCT OwnerDN from `tq_TaskQueues`")
-if not res["OK"]:
-    print(f"ERROR -- {res['Message']}")
-    exit(1)
-
-tqOwnerDNs = []
-if not res["Value"]:
-    print("Nothing to update in tq_TaskQueues")
-else:
-    tqOwnerDNs = [t[0] for t in res["Value"]]
-
-# Transformations
-res = tsDB._query("SELECT DISTINCT AuthorDN from `Transformations`")
-if not res["OK"]:
-    print(f"ERROR -- {res['Message']}")
-    exit(1)
-
-tsOwnerDNs = []
-if not res["Value"]:
-    print("Nothing to update in Transformations")
-else:
-    tsOwnerDNs = [t[0] for t in res["Value"]]
-
-# get the owners
-for ownerDN in set(tqOwnerDNs).union(tsOwnerDNs):
-    res = getUsernameForDN(ownerDN)
-    if not res["OK"]:
-        print(f"ERROR -- {res['Message']}")
-        if res["Message"].startswith("No username found for dn"):
-            owner = "unknown"
-        else:
-            exit(1)
-    else:
-        owner = res["Value"]
-    dnToOwner[ownerDN] = owner
-
-# updates
-for ownerDN, owner in dnToOwner.items():
-    # TaskQueues
-    query = f"UPDATE `tq_TaskQueues` SET Owner = '{owner}' WHERE OwnerDN = '{ownerDN}'"
-    res = tqDB._query(query)
-    if not res["OK"]:
-        print(f"ERROR -- {res['Message']}")
-        exit(1)
-    # Transformations
-    query = f"UPDATE `Transformations` SET Author = '{owner}' WHERE AuthorDN = '{ownerDN}'"
-    res = tsDB._query(query)
-    if not res["OK"]:
-        print(f"ERROR -- {res['Message']}")
-        exit(1)
-    # PilotAgents
-
-print("Done!")
-
-```
+5. Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a.js) in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
 Then run with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
 
