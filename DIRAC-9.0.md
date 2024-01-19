@@ -51,9 +51,14 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 With the changes to the permission enforcement for the Transformation one has to make sure that the Hosts running TransformationSystem Agents have the ProductionManagement property.
 The same is true for a shifterProxy and groups that are used for Transformations
 
-## Remove of DIRACSetup and OwnerDN in WMS and Transformations
+## Remove of DIRACSetup and OwnerDN in WMS and Transformations, plus several other simplifications and changes
 
-Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://github.com/DIRACGrid/DIRAC/pull/6566, https://github.com/DIRACGrid/DIRAC/pull/7157, https://github.com/DIRACGrid/DIRAC/pull/7124:
+Following changes in PRs including:
+- https://github.com/DIRACGrid/DIRAC/pull/6164
+- https://github.com/DIRACGrid/DIRAC/pull/6566
+- https://github.com/DIRACGrid/DIRAC/pull/7157
+- https://github.com/DIRACGrid/DIRAC/pull/7124
+- https://github.com/DIRACGrid/DIRAC/pull/7110
 
 1. Stop job submission, e.g. by stopping the JobManager service(s)
 2. Stop pilots submission, e.g. by stopping the SiteDirector agent(s)
@@ -64,11 +69,13 @@ Following changes in PRs https://github.com/DIRACGrid/DIRAC/pull/6164, https://g
 use JobDB;
 ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
 ALTER TABLE `Jobs` DROP COLUMN `OwnerDN`;
+ALTER TABLE `Jobs` ADD COLUMN `VO` VARCHAR(64);
 use PilotAgentsDB;
 ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
 ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
 ALTER TABLE `PilotAgents` DROP COLUMN `ParentID`;
-ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(128);
+ALTER TABLE `PilotAgents` DROP COLUMN `TaskQueueID`;
+ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(64);
 use SandboxMetadataDB;
 ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
@@ -76,20 +83,24 @@ use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` MODIFY COLUMN `OwnerDN` VARCHAR(255);
+ALTER TABLE `tq_TaskQueues` ADD COLUMN VO VARCHAR(64);
 use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 ```
 
-5. Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a.js) in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
+5. Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a) and the following [script](https://gist.github.com/fstagni/c9978bf07f5b30acac48e727201e7c9c) in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
-Then run with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
+Then run them with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
 
 5. Restart the JobManager service(s)
 6. Restart the TransformationManager service(s)
+7. Restart the SiteDirector(s)
 
-And also (this table should be empty by now):
+7. Further DB changes can take place now:
 ```sql
+use PilotAgentsDB;
+ALTER TABLE `PilotAgents` DROP COLUMN `OwnerGroup`;
 use TaskQueueDB;
 DROP TABLE `tq_TQToSubmitPools`
 ```
@@ -100,106 +111,6 @@ Following https://github.com/DIRACGrid/DIRAC/issues/7335
 
 ```sql
 ALTER TABLE `Transformations` ADD INDEX `status_index` (`Status`), ADD INDEX `type_index` (`Type`), ALGORITHM=INPLACE;
-```
-
-### Make TaskQueueDB VO-aware
-
-1. Before updating to 8.1, create the VO column:
-```SQL
-use TaskQueueDB;
-ALTER TABLE tq_TaskQueues ADD COLUMN VO VARCHAR(64);
-```
-
-2. One the WMS service is updated to 8.1, the following script can be ran:
-```python
-import MySQLdb
-from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getVOForGroup
-
-# MySQL database connection parameters (those values are for the CI environment)
-db_host = "mysql"
-db_user = "Dirac"
-db_password = "Dirac"
-db_name = "TaskQueueDB"
-
-# Create a connection to the MySQL database
-db = MySQLdb.connect(host=db_host, user=db_user, passwd=db_password, db=db_name)
-cursor = db.cursor()
-
-# Fetch data from the table and update the 'VO' column
-try:
-    cursor.execute("SELECT DISTINCT OwnerGroup FROM tq_TaskQueues")
-    rows = cursor.fetchall()
-    for row in rows:
-        owner_group = row[0]
-        vo = getVOForGroup(owner_group)
-        if not vo:
-            db.rollback()
-            raise Exception(f"VO not found for OwnerGroup '{owner_group}'")
-        update_query = "UPDATE tq_TaskQueues SET VO = %s WHERE OwnerGroup = %s"
-        cursor.execute(update_query, (vo, owner_group))
-    db.commit()
-    print("Updated 'VO' column with values from OwnerGroup.")
-except MySQLdb.Error as e:
-    db.rollback()
-    print(f"Error updating 'VO' column: {e}")
-
-# Set the 'VO' column to be NOT NULL
-try:
-    cursor.execute("ALTER TABLE tq_TaskQueues MODIFY COLUMN VO VARCHAR(64) NOT NULL")
-    db.commit()
-    print("Set 'VO' column to NOT NULL.")
-except MySQLdb.Error as e:
-    db.rollback()
-    print(f"Error setting 'VO' column to NOT NULL: {e}")
-
-
-# Close the database connection
-db.close()
-```
-
-### Make JobDB VO-aware
-
-1. Before updating to 8.1, create the VO column:
-```SQL
-use JobDB;
-ALTER TABLE Jobs ADD COLUMN VO VARCHAR(64) DEFAULT 'Unknown';
-```
-
-2. One the WMS service is updated to 8.1, the following script can be ran:
-```python
-import MySQLdb
-from DIRAC.ConfigurationSystem.Client.Helpers.Registry import getVOForGroup
-
-# MySQL database connection parameters (those values are for the CI environment)
-db_host = "mysql"
-db_user = "Dirac"
-db_password = "Dirac"
-db_name = "JobDB"
-
-# Create a connection to the MySQL database
-db = MySQLdb.connect(host=db_host, user=db_user, passwd=db_password, db=db_name)
-cursor = db.cursor()
-
-# Fetch data from the table and update the 'VO' column
-try:
-    cursor.execute("SELECT DISTINCT OwnerGroup FROM Jobs")
-    rows = cursor.fetchall()
-    for row in rows:
-        owner_group = row[0]
-        vo = getVOForGroup(owner_group)
-        if not vo:
-            db.rollback()
-            raise Exception(f"VO not found for OwnerGroup '{owner_group}'")
-        update_query = "UPDATE tq_TaskQueues SET VO = %s WHERE OwnerGroup = %s"
-        cursor.execute(update_query, (vo, owner_group))
-    db.commit()
-    print("Updated 'VO' column with values from OwnerGroup.")
-except MySQLdb.Error as e:
-    db.rollback()
-    print(f"Error updating 'VO' column: {e}")
-
-# Close the database connection
-db.close()
 ```
 
 ### Remove VMDIRAC
@@ -272,21 +183,6 @@ ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255);
 ```
 3. Restart the ReqManager service(s)
 
-## WMS
-
-### Speed up the SiteDirector
-#### DB changes
-
-Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/7110, `TaskQueue` are not part of the `PilotAgentsDB` anymore: 
-
-1. Stop the Site Directors
-2. Alter the following table
-
-```sql
-use PilotAgentsDB;
-ALTER TABLE `PilotAgents` DROP COLUMN `TaskQueueID`;
-```
-3. Restart the Site Directors
 
 #### Configuration
 
