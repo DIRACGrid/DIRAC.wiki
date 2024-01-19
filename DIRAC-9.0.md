@@ -68,7 +68,7 @@ use PilotAgentsDB;
 ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
 ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
 ALTER TABLE `PilotAgents` DROP COLUMN `ParentID`;
-ALTER TABLE `PilotAgents` CHANGE `OwnerGroup` `VO` VARCHAR(128);
+ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(128);
 use SandboxMetadataDB;
 ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
