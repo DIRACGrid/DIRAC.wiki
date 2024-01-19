@@ -1,4 +1,4 @@
-[gist](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a.js)## General
+## General
 
 The concept of "Setup" is in the process of disappearing. The concept (which is explained in https://dirac.readthedocs.io/en/latest/AdministratorGuide/Introduction/diraccomponents.html) has a long history and effectively enabled the possibility to use one single machine as a server for multiple setups/installations (e.g. production and testing setups on the same node). This possibility is recognized now as being not useful. Therefore, this functionality is being removed. 
 
@@ -42,8 +42,6 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 ```
 (again, replace `'DIRAC-Certification%'` with the name of your setup).
 
-
-
 3. Restart the DataStore service(s)
 
 ## Transformations
@@ -60,8 +58,8 @@ Following changes in PRs including:
 - https://github.com/DIRACGrid/DIRAC/pull/7124
 - https://github.com/DIRACGrid/DIRAC/pull/7110
 
-1. Stop job submission, e.g. by stopping the JobManager service(s)
-2. Stop pilots submission, e.g. by stopping the SiteDirector agent(s)
+1. Stop pilots submission, e.g. by stopping the SiteDirector agent(s)
+2. Stop job and PilotManager registration and jobs matching, e.g. by stopping the JobManager, PilotManager, Matcher service(s)
 3. Stop transformations submission, e.g. by stopping the TransformationManager service(s)
 4. Alter the following tables:
 
@@ -89,11 +87,11 @@ ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 ```
 
-5. Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a) and the following [script](https://gist.github.com/fstagni/c9978bf07f5b30acac48e727201e7c9c) in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
+5. Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a) in a (whatever, e.g. in `/opt/dirac`) directory of a DIRAC server machine:
 
-Then run them with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
+Then run it with `python script_name.py -o /DIRAC/Security/UseServerCertificate=yes`
 
-5. Restart the JobManager service(s)
+5. Restart the JobManager, PilotManager and Matcher service(s) 
 6. Restart the TransformationManager service(s)
 7. Restart the SiteDirector(s)
 
