@@ -84,6 +84,16 @@ Then run it with `python script_name.py -o /DIRAC/Security/UseServerCertificate=
 use JobDB;
 ALTER TABLE `Jobs` DROP COLUMN `DIRACSetup`;
 ALTER TABLE `Jobs` DROP COLUMN `OwnerDN`;
+ALTER TABLE `Jobs` DROP COLUMN `JobSplitType`;
+ALTER TABLE `Jobs` DROP COLUMN `MasterJobID`;
+ALTER TABLE `Jobs` DROP COLUMN `ApplicationNumStatus`;
+ALTER TABLE `Jobs` DROP COLUMN `SystemPriority`;
+ALTER TABLE `Jobs` DROP COLUMN `DeletedFlag`;
+ALTER TABLE `Jobs` DROP COLUMN `KilledFlag`;
+ALTER TABLE `Jobs` DROP COLUMN `FailedFlag`;
+ALTER TABLE `Jobs` DROP COLUMN `ISandboxReadyFlag`;
+ALTER TABLE `Jobs` DROP COLUMN `OSandboxReadyFlag`;
+ALTER TABLE `Jobs` DROP COLUMN `RetrievedFlag`;
 use PilotAgentsDB;
 ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
 ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
@@ -97,7 +107,6 @@ DROP TABLE `tq_TQToSubmitPools`;
 use SandboxMetadataDB;
 ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
-
 ```
 
 
