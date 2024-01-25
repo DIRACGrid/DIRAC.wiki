@@ -66,6 +66,8 @@ ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(64);
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN VO VARCHAR(64);
+use SandboxMetadataDB;
+ALTER TABLE `sb_Owners` ADD COLUMN `VO` VARCHAR(64);
 use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
