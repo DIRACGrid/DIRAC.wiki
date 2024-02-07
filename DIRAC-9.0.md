@@ -111,6 +111,10 @@ ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 ```
 
+## Workload Management System
+
+PR https://github.com/DIRACGrid/DIRAC/pull/7439 removes the possibility to use external StorageElements as SandboxStore. Most probably you have nothing to do.
+
 
 ## Transformations
 
