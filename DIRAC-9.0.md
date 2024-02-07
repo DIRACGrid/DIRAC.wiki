@@ -19,6 +19,12 @@ ALTER TABLE `HostLogging` DROP COLUMN `Setup`;
 
 * PR https://github.com/DIRACGrid/DIRAC/pull/6605 removes Framework/CAUpdateAgent. So, remove it using the `dirac-admin-sysadmin-cli` if you have it installed
 
+* PR https://github.com/DIRACGrid/DIRAC/pull/7442 removes the NotificationDB. Very likely you never used its tables, but please check if you have something stored in it. Then:
+
+```sql
+DROP DATABASE NotificationDB;
+```
+
 ## Accounting
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6565/ makes several simplifications to the Accounting system, and removes the concept of "Setup". This concept has always been reflected in the MySQL database table names, which need to be updated. In order to do so:
