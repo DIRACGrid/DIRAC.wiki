@@ -108,6 +108,8 @@ ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
 ALTER TABLE `PilotAgents` DROP COLUMN `ParentID`;
 ALTER TABLE `PilotAgents` DROP COLUMN `TaskQueueID`;
 ALTER TABLE `PilotAgents` DROP COLUMN `OwnerGroup`;
+ALTER TABLE `PilotAgents` DROP COLUMN `Broker`;
+ALTER TABLE `PilotAgents` DROP COLUMN `OutputReady`;
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `Setup`;
 ALTER TABLE `tq_TaskQueues` DROP COLUMN `OwnerDN`;
