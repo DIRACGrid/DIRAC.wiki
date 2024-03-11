@@ -121,8 +121,13 @@ ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
 
 ## Workload Management System
 
+### SandboxStore
+
 PR https://github.com/DIRACGrid/DIRAC/pull/7439 removes the possibility to use external StorageElements as SandboxStore. Most probably you have nothing to do.
 
+### Pilot
+
+You can add the command `RegisterPilot` in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
 
 ## Transformations
 
