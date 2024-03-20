@@ -117,6 +117,9 @@ DROP TABLE `tq_TQToSubmitPools`;
 use SandboxMetadataDB;
 ALTER TABLE `sb_EntityMapping` DROP COLUMN `EntitySetup`;
 ALTER TABLE `sb_Owners` DROP COLUMN `OwnerDN`;
+use ProxyDB;
+DROP TABLE ProxyDB_Proxies;
+DROP TABLE ProxyDB_Tokens;
 ```
 
 ## Workload Management System
