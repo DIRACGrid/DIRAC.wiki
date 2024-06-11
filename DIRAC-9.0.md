@@ -214,3 +214,30 @@ ALTER TABLE `Request` DROP COLUMN `DIRACSetup`;
 ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255);
 ```
 3. Restart the ReqManager service(s)
+
+## Resources
+
+`ARC` and `ARC6` have been removed and should be replaced with `AREX`.
+1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
+
+```bash
+$ arcinfo -c <ce name>
+Computing service: arc (production)
+  Information endpoint: ldap://<ce name>:2135/Mds-Vo-Name=local,o=grid (org.nordugrid.ldapng)
+  Information endpoint: ldap://<ce name>:2135/o=glue (org.nordugrid.ldapglue2)
+  Information endpoint: https://<ce name>:443/arex (org.nordugrid.arcrest) <------------ get the port used here
+  Information endpoint: https://<ce name>:443/arex (org.ogf.glue.emies.resourceinfo)
+  Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.nordugrid.arcrest)
+  Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.ogf.glue.emies.activitycreation)
+  Submission endpoint: gsiftp://<ce name>:2811/jobs (status: ok, interface: org.nordugrid.gridftpjob)
+```
+
+2. Simply replace `CEType=ARC` or `ARC6` with `CEType=AREX` in the configuration
+3. If the port is not `443` (the default one), then you also need to add the following option to your configuration:
+
+```bash
+Port = <AREX port>
+```
+
+
+
