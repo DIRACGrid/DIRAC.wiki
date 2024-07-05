@@ -145,7 +145,7 @@ Following https://github.com/DIRACGrid/DIRAC/issues/7335
 ALTER TABLE `Transformations` ADD INDEX `status_index` (`Status`), ADD INDEX `type_index` (`Type`), ALGORITHM=INPLACE;
 ```
 
-## Remove VMDIRAC
+### Remove VMDIRAC
 
 VMDIRAC has been removed from the release.
 
@@ -166,7 +166,7 @@ DROP DATABASE VirtualMachineDB;
 4. remove any credentials you might have used from the server
 
 
-## Enable remote pilot logging
+### Enable remote pilot logging
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6208 introduces a possibility to store pilot log files to remote storage. It is foreseen to use a plugin for this purpose. The PR contains a `FileCacheLoggingPlugin` which sends the logs to a SE.
 
@@ -183,6 +183,10 @@ Configuration is done in a VO by VO basis, in a VO-specific Pilot section in `Op
 
 The `TornadoPilotLoggingHandler` service requires a plugin name to be specified under `Services/TornadoPilotLogging`:
 *  `LoggingPlugin = FileCacheLoggingPlugin`
+
+### Remove OptimizerModule
+
+PR https://github.com/DIRACGrid/DIRAC/pull/7710 removes the old OptimizerModule. Chances are you have nothing to do, but in case your extension use it, move its corresponding optimizers to the Executor framework.
 
 ## ProductionsManagement
 
