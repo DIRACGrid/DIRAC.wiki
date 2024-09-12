@@ -207,7 +207,6 @@ ALTER TABLE `Productions` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 
 ### DB changes
 
-
 Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/6419 and https://github.com/DIRACGrid/DIRAC/pull/6653
 
 1. Stop submission of requests, e.g. by stopping the ReqManager service(s)
@@ -218,6 +217,11 @@ ALTER TABLE `Request` DROP COLUMN `DIRACSetup`;
 ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255);
 ```
 3. Restart the ReqManager service(s)
+
+## RSS
+
+Following changes in PR https://github.com/DIRACGrid/DIRAC/pull/7762, RSS is now mandatory. If RSS is not yet active for you, **BEFORE** installing Dirac v9, you need to activate it by following instructions at https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/ResourceStatus/install.html
+
 
 ## Resources
 
