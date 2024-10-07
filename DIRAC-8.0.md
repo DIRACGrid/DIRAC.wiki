@@ -52,6 +52,14 @@ In terms of behavior changes:
 
 Except for the API changes, we do not think that there will be any disruption caused by the behavior changes, as they are limited to edge cases.
 
+## FTS Token support
+
+Following https://github.com/DIRACGrid/DIRAC/pull/7440 the ``Files`` table should be updated
+
+```sql
+alter table Files CHANGE `status` `status` enum('New','Submitted','Ready','Active','Finished','Canceled','Staging','Failed','Defunct','Started','Not_used','Archiving', 'Token_prep') DEFAULT 'New'
+```
+
 ## LHCb DFC manager update
 
 Following https://github.com/DIRACGrid/DIRAC/pull/6402, the stored procedure should be updated in the `FileCatalogDB`
