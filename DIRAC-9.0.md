@@ -102,6 +102,8 @@ ALTER TABLE `Jobs` DROP COLUMN `FailedFlag`;
 ALTER TABLE `Jobs` DROP COLUMN `ISandboxReadyFlag`;
 ALTER TABLE `Jobs` DROP COLUMN `OSandboxReadyFlag`;
 ALTER TABLE `Jobs` DROP COLUMN `RetrievedFlag`;
+DROP TABLE `SiteMask`
+DROP TABLE `SiteMaskLogging`
 use PilotAgentsDB;
 ALTER TABLE `PilotAgents` DROP COLUMN `GridRequirements`;
 ALTER TABLE `PilotAgents` DROP COLUMN `OwnerDN`;
