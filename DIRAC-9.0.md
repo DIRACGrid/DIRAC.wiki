@@ -25,6 +25,10 @@ ALTER TABLE `HostLogging` DROP COLUMN `Setup`;
 DROP DATABASE NotificationDB;
 ```
 
+## Configuration
+
+PR https://github.com/DIRACGrid/DIRAC/pull/7671 removes the concepts of Setup and System instances. The code of the components is updated not to use it any more. However, the Configuration should be also updated in order to drop unnecessary information and simplify the schema of the Systems section. The update of the configuration is performed with the [convert_nosetup.py](https://gist.github.com/atsareg/080682ed97f329e65c2458e99eca89e5) script. After the upgrade of the DIRAC installation to 9.0, run this script with the dirac_admin privileges and restart all the services.   
+
 ## Accounting
 
 PR https://github.com/DIRACGrid/DIRAC/pull/6565/ makes several simplifications to the Accounting system, and removes the concept of "Setup". This concept has always been reflected in the MySQL database table names, which need to be updated. In order to do so:
