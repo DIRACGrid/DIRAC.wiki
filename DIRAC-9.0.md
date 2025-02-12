@@ -256,4 +256,13 @@ Port = <AREX port>
 ```
 
 
+### StorageManagement
+
+Not related to v9, but to the update to MySQL 8.4 (from https://github.com/DIRACGrid/DIRAC/pull/8039):
+
+```
+USE StorageManagementDB;
+ALTER TABLE Tasks DROP PRIMARY KEY, ADD PRIMARY KEY (`TaskID`);
+ALTER TABLE CacheReplicas DROP PRIMARY KEY, ADD PRIMARY KEY (`ReplicaID`);
+```
 
