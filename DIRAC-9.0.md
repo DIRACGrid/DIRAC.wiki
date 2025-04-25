@@ -71,6 +71,7 @@ Following changes in PRs including:
 4. Alter the following tables:
 
 ```sql
+GRANT CREATE TEMPORARY TABLES ON *.* TO 'Dirac'@'%';
 use JobDB;
 ALTER TABLE `Jobs` ADD COLUMN `VO` VARCHAR(64);
 use PilotAgentsDB;
