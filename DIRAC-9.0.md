@@ -2,6 +2,10 @@
 
 The concept of "Setup" is in the process of disappearing. The concept (which is explained in https://dirac.readthedocs.io/en/latest/AdministratorGuide/Introduction/diraccomponents.html) has a long history and effectively enabled the possibility to use one single machine as a server for multiple setups/installations (e.g. production and testing setups on the same node). This possibility is recognized now as being not useful. Therefore, this functionality is being removed. 
 
+### DISET -> JSON encoding
+
+In `v9`, the default encoding is `JSON`, which has been in preparation for long. You may end up having issues in particular if you have dictionaries indexed by integers, which are converted into strings. To help you test your extensions, `DIRAC_DEBUG_DENCODE_CALLSTACK` will print out any such situation. Note that this already works in `v8`
+
 ## Core/Framework
 
 * 1024-bit proxies no longer work. ProxyDB should be cleared of 1024 bit proxies before updating to minimise the problems.
