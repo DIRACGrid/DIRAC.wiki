@@ -60,6 +60,10 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 3. Restart the DataStore service(s)
 
+## Monitoring
+
+Install the new Monitoring/WebApp service. Usual `dirac-admin-cli` procedure
+
 ## Remove of DIRACSetup and OwnerDN in WMS and Transformations, plus several other simplifications and changes
 
 Following changes in PRs including:
