@@ -96,6 +96,7 @@ CREATE TABLE `JobsHistorySummary` (
   `RescheduleSum` INT,
   PRIMARY KEY (Status, Site, Owner, OwnerGroup, JobGroup, JobType, ApplicationStatus, MinorStatus)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 use PilotAgentsDB;
 ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(64);
 DROP TABLE IF EXISTS `PilotsHistorySummary`;
