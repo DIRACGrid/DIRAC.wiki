@@ -84,34 +84,49 @@ use JobDB;
 ALTER TABLE `Jobs` ADD COLUMN `VO` VARCHAR(64);
 DROP TABLE IF EXISTS `JobsHistorySummary`;
 CREATE TABLE `JobsHistorySummary` (
+  `ID` INT AUTO_INCREMENT PRIMARY KEY,
   `Status` VARCHAR(32),
   `Site` VARCHAR(100),
   `Owner` VARCHAR(32),
   `OwnerGroup` VARCHAR(128),
+  `VO` VARCHAR(64),
   `JobGroup` VARCHAR(32),
   `JobType` VARCHAR(32),
   `ApplicationStatus` VARCHAR(255),
   `MinorStatus` VARCHAR(128),
   `JobCount` INT,
-  `RescheduleSum` INT,
-  PRIMARY KEY (Status, Site, Owner, OwnerGroup, JobGroup, JobType, ApplicationStatus, MinorStatus)
+  RescheduleSum INT,
+  UNIQUE KEY uq_summary (
+    `Status`,
+    `Site`,
+    `Owner`,
+    `OwnerGroup`(32),
+    `VO`,
+    `JobGroup`,
+    `JobType`,
+    `ApplicationStatus`(128),
+    `MinorStatus`
+  )
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 use PilotAgentsDB;
-ALTER TABLE `PilotAgents` ADD COLUMN `VO` VARCHAR(64);
-DROP TABLE IF EXISTS `PilotsHistorySummary`;
 CREATE TABLE `PilotsHistorySummary` (
   `GridSite` VARCHAR(128),
-  `GridType` VARCHAR(32),
+  `ComputingElement` VARCHAR(128),
+  `GridType` VARCHAR(128),
   `Status` VARCHAR(32),
+  `VO` VARCHAR(64),
   `PilotCount` INT,
-  PRIMARY KEY (`GridSite`,`GridType`,`Status`)
+  PRIMARY KEY (`GridSite`,`ComputingElement`,`GridType`,`Status`, `VO`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 use TaskQueueDB;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ALTER TABLE `tq_TaskQueues` ADD COLUMN VO VARCHAR(64);
+
 use SandboxMetadataDB;
 ALTER TABLE `sb_Owners` ADD COLUMN `VO` VARCHAR(64);
+
 use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
