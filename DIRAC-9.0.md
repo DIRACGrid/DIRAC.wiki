@@ -313,3 +313,20 @@ ALTER TABLE Tasks DROP PRIMARY KEY, ADD PRIMARY KEY (`TaskID`);
 ALTER TABLE CacheReplicas DROP PRIMARY KEY, ADD PRIMARY KEY (`ReplicaID`);
 ```
 
+# DiracX
+
+
+[ref1](https://github.com/DIRACGrid/diracx/issues/331)
+
+
+Generate a [Legacy Exchange key](https://diracx.diracgrid.org/en/latest/admin/how-to/rotate-a-secret/#legacy-exchange-secret) and write the API key as `DiracX/LegacyExchangeApiKey`
+
+
+Create a new root section in your CS
+```
+DiracX
+{
+    DisabledVOs = <vo1>, <vo2>
+    LegacyExchangeApiKey = blablabla
+}
+```
