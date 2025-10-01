@@ -29,9 +29,6 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 - [ ] If you have not done it before, you'll need to [install and use RSS](https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/ResourceStatus/install.html)
     - No need to go through the "Advanced Configuration"
     - to make data management operations working, the different StorageElements must be set to `Status` `Active` in the RSS
-- [ ] Register a DiracX `client` in the IdP
-    - this will be needed in order for DiracX to authenticate
-    - multi-VO: one client per VO
 - [ ] if you have a DIRAC extension, update it considering the many changes. Few special notes to consider:
         - `Setup` disappeared from many places.
 - [ ] if you have a DIRAC extension you *might* need to code an empty `vodiracx` extension, depending on what your extension does
