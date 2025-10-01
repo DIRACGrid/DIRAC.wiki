@@ -29,7 +29,7 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 - [ ] Install the latest DIRAC v8
 - [ ] The `SecurityLogging` Service is not anymore used by default: follow one of these 2 options:
     - If you use the [centralized logging](https://dirac.readthedocs.io/en/latest/AdministratorGuide/ServerInstallations/centralizedLogging.html#logstash-and-elk-configurations) together with message queue and `logstash`, follow the instructions above to configure `logstash`
-    - If you do not want to use `centralized logging`, set the flag `/Operations/[vo]/EnableSecurityLogging = True`
+    - If you do not want to use `centralized logging`, set the CS flag `/Operations/[vo]/EnableSecurityLogging = True` (this is `False` by default)
 - [ ] JobParameters need to be stored in OpenSearch. See last bullet of [this documentation](https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/WorkloadManagement/architecture.html#databases)
 - [ ] If you have not done it before, you'll need to [install and use RSS](https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/ResourceStatus/install.html)
     - No need to go through the "Advanced Configuration"
@@ -48,93 +48,30 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
         - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx-web/tree/main/packages/extensions)
         - [lhcbdiracx-web](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx-web) as "real" example
 - [ ] Satisfy the [minimal requirements for running DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/minimal-requirements/)
-- [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
-- In case you are updating the MySQL character set to utfmb4
-    If you are using the standard DFC:
-    ```sql
-    ALTER TABLE FC_DirectoryLevelTree 
-    DROP INDEX DirName, 
-    ADD INDEX DirName (DirName(767))
-    ```
-
-
-## (almost) any time before the update
-- [ ] add in DIRAC CS the DiracX section. CsSync subsection must have subsections for all the VOs in the DIRAC service:
-```
-URL = 
-DisabledVO = 
-LegacyClientEnabled
-{
-    WorkloadManagement
-    {
-       JobStateUpdate = True
-    }
-}
-CsSync
-{
-    VOs
-    {
-        dteam
-        {
-            DefaultGroup = 
-            IdP
-            {
-                ClientID =
-                URL
-            }
-            UserSubjects
-            {
-    
-            }
-        }
-        one_more_VO
-        {
-           ...
-        }
-    }
-}
-LegacyExchangeApiKey = diracx:legacy:abcd123
-```
- - [ ] Generate a legacy exchange api key:
-    ```python
-    import secrets
-    import base64
-    import hashlib
-    token = secrets.token_bytes()
-    # This is the secret to include in the request by setting the
-    # /DiracX/LegacyExchangeApiKey CS option in your legacy DIRAC installation (in the local -- secluded -- dirac.cfg file)
-    print(f"API key is diracx:legacy:{base64.urlsafe_b64encode(token).decode()}")
-
-    # This is the environment variable to set on the DiracX server
-    print(f"DIRACX_LEGACY_EXCHANGE_HASHED_API_KEY={hashlib.sha256(token).hexdigest()}")
-    ```
-    - set the `Diracx/LegacyExchangeApiKey` option 
-    - set the env variable `DIRACX_LEGACY_EXCHANGE_HASHED_API_KEY` under `diracx.settings` in the charts.
- - [ ] Add `WorkloadManagement > Services > SandboxStore > UseDiracXBackend = True` to use the S3 sandboxe store
- - [ ] Check ProxyDB for 1024 bit proxies
- - [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
-- [ ] [replace ARC and ARC6 with AREX](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-9.0#resources)
 - [ ] Create the MySQL DB `DiracXAuthDB`:
   ```sql
   DROP DATABASE IF EXISTS DiracXAuthDB;
   CREATE DATABASE DiracXAuthDB;
   GRANT SELECT,INSERT,LOCK TABLES,UPDATE,DELETE,CREATE,DROP,ALTER,REFERENCES,CREATE VIEW,SHOW VIEW,INDEX,TRIGGER,ALTER ROUTINE,CREATE ROUTINE ON DiracXAuthDB.* TO Dirac@'%' IDENTIFIED BY 'must_be_set';
   ```
+- [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
+- [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
+- [ ] [replace ARC and ARC6 with AREX](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-9.0#resources)
 
 ## the day before the update
 - [ ] Install the latest DIRAC v8
-- [ ] partial drain of the system (can't fully drain) by stopping Transformation/WorkflowTask agents
+- [ ] partial drain of the system (can't fully drain) by stopping the `Transformation/WorkflowTask` agents
 
 ## few hours before the update
-- [ ] stop Transformation/RequestTask agents
-- [ ] stop Transformation/Transformation agents
-- [ ] stop RequestManagement/RequestExecuting agent
+- [ ] stop `Transformation/RequestTask` agents
+- [ ] stop `Transformation/Transformation` agents
+- [ ] stop `RequestManagement/RequestExecuting` agent
 
 ## Update phase ("deep downtime")
 - [ ] stop all DIRAC components (agents, services, executors) with the exception of:
-    - Configuration Services
-    - Framework/SystemAdministrator (of these, there will be one per server)
-- [ ] synchronize CS to DiracX: https://github.com/DIRACGrid/diracx/blob/main/docs/CONFIGURATION.md#modifying-configuration
+    - `Configuration/Server` Services
+    - `Framework/SystemAdministrator` (of these, there will be one per server)
+- [ ] Make sure that you are [synchronizing the CS to DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/convert-cs/)
 - [ ] update DBs with the following:
 ```sql
 GRANT CREATE TEMPORARY TABLES ON *.* TO 'Dirac'@'%';
@@ -207,7 +144,7 @@ python script_name.py -o /DIRAC/Security/UseServerCertificate=yes
 - [ ] convert the Operations part of CS to "NoSetup" by running https://github.com/DIRACGrid/DIRAC/pull/7218/files (or do by hand if you know what you are doing)
 - [ ] install DIRAC v9 (usual procedure)
 - [ ] the OpenSearch indexes used for jobs parameters changed name (e.g. from "lhcb-production_elasticjobparameters_index_1014.0m" to "job_parameters_lhcb_1014m" -- this name is configurable, what is given is the standard naming). Update the name of the old indexes accordingly.
-- [ ] the OpenSearch indexes used for WMSHistory have an added "VO" field. I
+- [ ] the OpenSearch indexes used for WMSHistory have an added "VO" field.
 
 
 ## Restart phase
