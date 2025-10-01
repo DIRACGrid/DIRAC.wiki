@@ -131,7 +131,23 @@ ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL
 python script_name.py -o /DIRAC/Security/UseServerCertificate=yes
 ```
 - [ ] update DBs with following SQL statements: https://gist.github.com/fstagni/d977b4f3ebe5432ee7bb2743145dc837
-- [ ] update Accounting DB by following instructions of point 2 of https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-9.0#accounting
+- [ ] update Accounting DB: you will have several tables for which the name has to be altered. The following selection will print out the SQL command that you will need to issue to have things done (beware to replace "DIRAC-Certification" with the name of your setup).
+
+```sql
+SET group_concat_max_len=5000;SELECT group_concat(v.name separator '; ')
+ FROM (
+     SELECT concat('RENAME TABLE `', t.table_name, '` TO `', replace(t.table_name, '_DIRAC-Certification_', '_'), '`') name
+     FROM information_schema.tables t
+     WHERE table_name like '%_DIRAC-Certification_%'
+ ) v;
+```
+(you might need to run the above more than once).
+
+And then:
+```sql
+DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
+```
+(again, replace `'DIRAC-Certification%'` with the name of your setup).
 - [ ] install service Monitoring/WebApp
 - [ ] remove agent Framework/CAUpdateAgent
 - [ ] remove agent WorkloadManagement/CloudDirector
