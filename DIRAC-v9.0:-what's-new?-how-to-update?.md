@@ -5,13 +5,11 @@ DIRAC v9 is the first version of DIRAC that needs to be deployed together with D
 
 # Specific notes on DIRAC v9
 
-## The concept of "Setup" is disappearing
+* **The concept of "Setup" is disappearing**. The concept (which is explained in https://dirac.readthedocs.io/en/latest/AdministratorGuide/Introduction/diraccomponents.html) has a long history and effectively enabled the possibility to use one single machine as a server for multiple setups/installations (e.g. production and testing setups on the same node). This possibility is recognized now as being not useful. Therefore, this functionality is being removed. 
 
-The concept (which is explained in https://dirac.readthedocs.io/en/latest/AdministratorGuide/Introduction/diraccomponents.html) has a long history and effectively enabled the possibility to use one single machine as a server for multiple setups/installations (e.g. production and testing setups on the same node). This possibility is recognized now as being not useful. Therefore, this functionality is being removed. 
+* **DISET -> JSON encoding**. The default encoding becomes `JSON`: PR https://github.com/DIRACGrid/DIRAC/pull/6466 removes environment variable DIRAC_USE_JSON_DECODE and flips the default of DIRAC_USE_JSON_ENCODE. Most probably nothing has to be done, unless you've overwritten these values in the past. You may end up having issues in particular if you have dictionaries indexed by integers, which are converted into strings. To help you test your extensions, `DIRAC_DEBUG_DENCODE_CALLSTACK` will print out any such situation. Note that this already works in `v8`
 
-## DISET -> JSON encoding
-
-The default encoding becomes `JSON`. You may end up having issues in particular if you have dictionaries indexed by integers, which are converted into strings. To help you test your extensions, `DIRAC_DEBUG_DENCODE_CALLSTACK` will print out any such situation. Note that this already works in `v8`
+* **1024-bit proxies no longer work.**
 
 
 
