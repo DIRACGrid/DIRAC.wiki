@@ -29,16 +29,13 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 - [ ] If you have not done it before, you'll need to [install and use RSS](https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/ResourceStatus/install.html)
     - No need to go through the "Advanced Configuration"
     - to make data management operations working, the different StorageElements must be set to `Status` `Active` in the RSS
-- [ ] if you have a DIRAC extension, update it considering the many changes. Few special notes to consider:
-        - `Setup` disappeared from many places.
-- [ ] if you have a DIRAC extension you *might* need to code an empty `vodiracx` extension, depending on what your extension does
-    - for examples, see:
-        - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx/tree/main/extensions)
-        - [lhcbdiracx](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx) as "real" example 
-- [ ] if you have a WebAppDIRAC extension, code an empty `vodiracx-web` extension
-    - for examples, see:
-        - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx-web/tree/main/packages/extensions)
-        - [lhcbdiracx-web](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx-web) as "real" example
+- [ ] if you have a DIRAC extension, update it considering the many changes. Special note: `Setup` disappeared from many places.
+- [ ] if you have a DIRAC extension you *might* need to code an empty `vodiracx` extension, depending on what your extension does. For examples:
+    - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx/tree/main/extensions)
+    - Check [lhcbdiracx](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx) as "real" example 
+- [ ] if you have a WebAppDIRAC extension, code an empty `vodiracx-web` extension. For examples:
+    - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx-web/tree/main/packages/extensions)
+    - [lhcbdiracx-web](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx-web) as "real" example
 - [ ] Satisfy the [minimal requirements for running DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/minimal-requirements/)
 - [ ] Create the MySQL DB `DiracXAuthDB`:
   ```sql
