@@ -157,7 +157,7 @@ SET group_concat_max_len=5000;SELECT group_concat(v.name separator '; ')
 ```
 (you might need to run the above more than once).
 
-And then:
+Only **after** the above is completed, you can issue:
 ```sql
 DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 ```
