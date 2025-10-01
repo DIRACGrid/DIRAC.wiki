@@ -11,10 +11,7 @@ DIRAC v9 is the first version of DIRAC that needs to be deployed together with D
 
 * **1024-bit proxies no longer work.**
 
-
-
-
-
+* PR https://github.com/DIRACGrid/DIRAC/pull/7439 **removes the possibility to use external StorageElements as SandboxStore**. Most probably you have nothing to do.
 
 Migration from v8 to v9+DiracX
 ===
@@ -55,6 +52,29 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 - [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
 - [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] [replace ARC and ARC6 with AREX](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-9.0#resources)
+1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
+
+```bash
+$ arcinfo -c <ce name>
+Computing service: arc (production)
+  Information endpoint: ldap://<ce name>:2135/Mds-Vo-Name=local,o=grid (org.nordugrid.ldapng)
+  Information endpoint: ldap://<ce name>:2135/o=glue (org.nordugrid.ldapglue2)
+  Information endpoint: https://<ce name>:443/arex (org.nordugrid.arcrest) <------------ get the port used here
+  Information endpoint: https://<ce name>:443/arex (org.ogf.glue.emies.resourceinfo)
+  Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.nordugrid.arcrest)
+  Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.ogf.glue.emies.activitycreation)
+  Submission endpoint: gsiftp://<ce name>:2811/jobs (status: ok, interface: org.nordugrid.gridftpjob)
+```
+
+2. Simply replace `CEType=ARC` or `ARC6` with `CEType=AREX` in the configuration
+3. If the port is not `443` (the default one), then you also need to add the following option to your configuration:
+
+```bash
+Port = <AREX port>
+```
+- [ ] You can add the **Pilot command `RegisterPilot`** in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
+- [ ] make sure that the Hosts running TransformationSystem Agents have the `ProductionManagement` property.
+The same is true for a shifterProxy and groups that are used for Transformations
 
 ## the day before the update
 - [ ] Install the latest DIRAC v8
@@ -179,4 +199,20 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 
 
 ## Later:
-- (optional) enable https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-9.0#enable-remote-pilot-logging
+
+### (**optional**) enable the remote pilot logger:
+PR https://github.com/DIRACGrid/DIRAC/pull/6208 introduces a possibility to store pilot log files to remote storage. It is foreseen to use a plugin for this purpose. The PR contains a `FileCacheLoggingPlugin` which sends the logs to a SE.
+
+* Install `WorkloadManagement/TornadoPilotLoggingHandler` service
+* Install `WorkloadManagement/PilotLoggingAgent` agent
+
+Configuration:
+Configuration is done in a VO by VO basis, in a VO-specific Pilot section in `Operations`. `Defaults` section can be used as usual to set up initial settings for all VOs.  
+* Enable remote login in the Pilot section of a VO: `RemoteLogging = True`
+* Set the service URL: `RemoteLoggerURL = https://dirac.host.name:8444/WorkloadManagement/TornadoPilotLogging`
+* Set the upload SE, e.g.: `UploadSE = UKI-LT2-IC-HEP-disk`
+* Uploading is done by a Shifter called `DataManager`, so a shifter of this name should be defined in a shifter section of the VO
+* Set the upload path a VO can write to, e.g.: `UploadPath = /gridpp/pilotlogs`
+
+The `TornadoPilotLoggingHandler` service requires a plugin name to be specified under `Services/TornadoPilotLogging`:
+*  `LoggingPlugin = FileCacheLoggingPlugin`
