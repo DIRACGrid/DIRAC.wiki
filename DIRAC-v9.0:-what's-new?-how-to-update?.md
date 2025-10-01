@@ -51,7 +51,7 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
   ```
 - [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
 - [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
-- [ ] [replace ARC and ARC6 with AREX](https://github.com/DIRACGrid/DIRAC/wiki/DIRAC-9.0#resources)
+- [ ] replace ARC and ARC6 with AREX by following these instructions:
 1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
 
 ```bash
