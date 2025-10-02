@@ -43,30 +43,30 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
   CREATE DATABASE DiracXAuthDB;
   GRANT SELECT,INSERT,LOCK TABLES,UPDATE,DELETE,CREATE,DROP,ALTER,REFERENCES,CREATE VIEW,SHOW VIEW,INDEX,TRIGGER,ALTER ROUTINE,CREATE ROUTINE ON DiracXAuthDB.* TO Dirac@'%' IDENTIFIED BY 'must_be_set';
   ```
-  This 
+  This is the only DiracX-specific database. Its tables will be added by DiracX at runtime.
 - [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
 - [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] replace ARC and ARC6 with AREX by following these instructions:
   1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
+  ```bash
+  $ arcinfo -c <ce name>`
+  Computing service: arc (production)`
+    `Information endpoint: ldap://<ce name>:2135/Mds-Vo-Name=local,o=grid (org.nordugrid.ldapng)`
+    Information endpoint: ldap://<ce name>:2135/o=glue (org.nordugrid.ldapglue2)
+    Information endpoint: https://<ce name>:443/arex (org.nordugrid.arcrest) <------------ get the port used here
+    Information endpoint: https://<ce name>:443/arex (org.ogf.glue.emies.resourceinfo)
+    Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.nordugrid.arcrest)
+    Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.ogf.glue.emies.activitycreation)
+    Submission endpoint: gsiftp://<ce name>:2811/jobs (status: ok, interface: org.nordugrid.gridftpjob)
+  ```
 
-```bash
-$ arcinfo -c <ce name>
-Computing service: arc (production)
-  Information endpoint: ldap://<ce name>:2135/Mds-Vo-Name=local,o=grid (org.nordugrid.ldapng)
-  Information endpoint: ldap://<ce name>:2135/o=glue (org.nordugrid.ldapglue2)
-  Information endpoint: https://<ce name>:443/arex (org.nordugrid.arcrest) <------------ get the port used here
-  Information endpoint: https://<ce name>:443/arex (org.ogf.glue.emies.resourceinfo)
-  Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.nordugrid.arcrest)
-  Submission endpoint: https://<ce name>:443/arex (status: ok, interface: org.ogf.glue.emies.activitycreation)
-  Submission endpoint: gsiftp://<ce name>:2811/jobs (status: ok, interface: org.nordugrid.gridftpjob)
-```
+  2. Simply replace `CEType=ARC` or `ARC6` with `CEType=AREX` in the configuration
+  3. If the port is not `443` (the default one), then you also need to add the following option to your configuration:
 
-2. Simply replace `CEType=ARC` or `ARC6` with `CEType=AREX` in the configuration
-3. If the port is not `443` (the default one), then you also need to add the following option to your configuration:
+  ```bash
+  Port = <AREX port>
+  ```
 
-```bash
-Port = <AREX port>
-```
 - [ ] You can add the **Pilot command `RegisterPilot`** in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
 - [ ] make sure that the Hosts running TransformationSystem Agents have the `ProductionManagement` property.
 The same is true for a shifterProxy and groups that are used for Transformations
