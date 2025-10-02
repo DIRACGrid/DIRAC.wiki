@@ -133,10 +133,15 @@ use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
 ```
-- [ ] Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a) for adding "VO" info to few DBs, in a (whatever, e.g. in /opt/dirac) directory of a DIRAC server machine, then run it with 
-```
-python script_name.py -o /DIRAC/Security/UseServerCertificate=yes
-```
+- [ ] Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a) for adding "VO" info to few DBs, in a (whatever, e.g. in /opt/dirac) directory of a DIRAC server machine, then:
+  - if you **do not** use the _TransformationSystem_ nor the _ProductionSystem_, run it with:
+  ```
+  python script_name.py -o /DIRAC/Security/UseServerCertificate=yes
+  ```
+  while if you use one or both of them (adjust the flags) run it with:
+  ```
+  python script_name.py --transformation --production -o /DIRAC/Security/UseServerCertificate=yes
+  ```
 - [ ] update DBs with following SQL statements: https://gist.github.com/fstagni/d977b4f3ebe5432ee7bb2743145dc837
 - [ ] update Accounting DB: you will have several tables for which the name has to be altered. The following selection will print out the SQL command that you will need to issue to have things done (beware to replace "DIRAC-Certification" with the name of your setup).
 
