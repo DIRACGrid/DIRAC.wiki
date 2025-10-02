@@ -49,6 +49,7 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
   ```bash
   Port = <AREX port>
   ```
+- [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] if you have a DIRAC extension, update it considering the many changes. Special note: `Setup` disappeared from many places.
 - [ ] if you have a DIRAC extension you *might* need to code an empty `vodiracx` extension, depending on what your extension does. For examples:
     - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx/tree/main/extensions)
@@ -65,7 +66,6 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
   ```
   This is the only DiracX-specific database. Its tables will be added by DiracX at runtime.
 - [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
-- [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] You can add the **Pilot command `RegisterPilot`** in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
 - [ ] make sure that the Hosts running TransformationSystem Agents have the `ProductionManagement` property.
 The same is true for a shifterProxy and groups that are used for Transformations
