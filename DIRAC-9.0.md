@@ -43,10 +43,11 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
   CREATE DATABASE DiracXAuthDB;
   GRANT SELECT,INSERT,LOCK TABLES,UPDATE,DELETE,CREATE,DROP,ALTER,REFERENCES,CREATE VIEW,SHOW VIEW,INDEX,TRIGGER,ALTER ROUTINE,CREATE ROUTINE ON DiracXAuthDB.* TO Dirac@'%' IDENTIFIED BY 'must_be_set';
   ```
+  This 
 - [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
 - [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] replace ARC and ARC6 with AREX by following these instructions:
-1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
+  1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
 
 ```bash
 $ arcinfo -c <ce name>
