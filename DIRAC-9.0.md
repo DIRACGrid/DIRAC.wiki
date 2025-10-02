@@ -29,23 +29,6 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 - [ ] If you have not done it before, you'll need to [install and use RSS](https://dirac.readthedocs.io/en/latest/AdministratorGuide/Systems/ResourceStatus/install.html)
     - No need to go through the "Advanced Configuration"
     - to make data management operations working, the different StorageElements must be set to `Status` `Active` in the RSS
-- [ ] if you have a DIRAC extension, update it considering the many changes. Special note: `Setup` disappeared from many places.
-- [ ] if you have a DIRAC extension you *might* need to code an empty `vodiracx` extension, depending on what your extension does. For examples:
-    - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx/tree/main/extensions)
-    - Check [lhcbdiracx](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx) as "real" example 
-- [ ] if you have a WebAppDIRAC extension, code an empty `vodiracx-web` extension. For examples:
-    - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx-web/tree/main/packages/extensions)
-    - [lhcbdiracx-web](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx-web) as "real" example
-- [ ] Satisfy the [minimal requirements for running DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/minimal-requirements/)
-- [ ] Create the MySQL DB `DiracXAuthDB`:
-  ```sql
-  DROP DATABASE IF EXISTS DiracXAuthDB;
-  CREATE DATABASE DiracXAuthDB;
-  GRANT SELECT,INSERT,LOCK TABLES,UPDATE,DELETE,CREATE,DROP,ALTER,REFERENCES,CREATE VIEW,SHOW VIEW,INDEX,TRIGGER,ALTER ROUTINE,CREATE ROUTINE ON DiracXAuthDB.* TO Dirac@'%' IDENTIFIED BY 'must_be_set';
-  ```
-  This is the only DiracX-specific database. Its tables will be added by DiracX at runtime.
-- [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
-- [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] replace ARC and ARC6 with AREX by following these instructions:
   1. From a DIRAC client, execute the following command to get the port used by the CE to provide the AREX interface:
   ```bash
@@ -66,7 +49,23 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
   ```bash
   Port = <AREX port>
   ```
-
+- [ ] if you have a DIRAC extension, update it considering the many changes. Special note: `Setup` disappeared from many places.
+- [ ] if you have a DIRAC extension you *might* need to code an empty `vodiracx` extension, depending on what your extension does. For examples:
+    - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx/tree/main/extensions)
+    - Check [lhcbdiracx](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx) as "real" example 
+- [ ] if you have a WebAppDIRAC extension, code an empty `vodiracx-web` extension. For examples:
+    - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx-web/tree/main/packages/extensions)
+    - [lhcbdiracx-web](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx-web) as "real" example
+- [ ] Satisfy the [minimal requirements for running DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/minimal-requirements/)
+- [ ] Create the MySQL DB `DiracXAuthDB`:
+  ```sql
+  DROP DATABASE IF EXISTS DiracXAuthDB;
+  CREATE DATABASE DiracXAuthDB;
+  GRANT SELECT,INSERT,LOCK TABLES,UPDATE,DELETE,CREATE,DROP,ALTER,REFERENCES,CREATE VIEW,SHOW VIEW,INDEX,TRIGGER,ALTER ROUTINE,CREATE ROUTINE ON DiracXAuthDB.* TO Dirac@'%' IDENTIFIED BY 'must_be_set';
+  ```
+  This is the only DiracX-specific database. Its tables will be added by DiracX at runtime.
+- [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
+- [ ] if your `.cfg` files (e.g. `dirac.cfg`) are managed by puppet (or something else) prepare an update for removing the `Setup` and `instanceName`
 - [ ] You can add the **Pilot command `RegisterPilot`** in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
 - [ ] make sure that the Hosts running TransformationSystem Agents have the `ProductionManagement` property.
 The same is true for a shifterProxy and groups that are used for Transformations
