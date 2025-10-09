@@ -96,6 +96,9 @@ ALTER TABLE `sb_Owners` ADD COLUMN `VO` VARCHAR(64);
 use TransformationDB;
 ALTER TABLE `Transformations` ADD COLUMN `Author` VARCHAR(255) NOT NULL;
 ALTER TABLE `Transformations` MODIFY COLUMN `AuthorDN` VARCHAR(255) DEFAULT NULL;
+
+use ReqDB;
+ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
 ```
 - [ ] Save the following [script](https://gist.github.com/fstagni/5d1d52f7185fc0d2adfb197a5c921b2a) for adding "VO" info to few DBs, in a (whatever, e.g. in /opt/dirac) directory of a DIRAC server machine, then:
   - if you **do not** use the _TransformationSystem_ nor the _ProductionSystem_, run it with:
