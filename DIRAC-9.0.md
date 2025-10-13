@@ -110,6 +110,35 @@ ALTER TABLE `Request` ADD COLUMN `Owner` VARCHAR(255) NOT NULL;
   python script_name.py --transformation --production -o /DIRAC/Security/UseServerCertificate=yes
   ```
 - [ ] update DBs with following SQL statements: https://gist.github.com/fstagni/d977b4f3ebe5432ee7bb2743145dc837
+  - **NOTE** if you are running an older versions of MySQL or MariaDB, the following might fail:
+  ```sql
+    WITH xxx AS (
+        SELECT MAX(OwnerId) AS badId,
+               MIN(OwnerId) AS goodId
+        FROM sb_Owners
+        GROUP BY Owner, OwnerGroup, VO
+        HAVING COUNT(*) > 1
+        )
+        UPDATE sb_SandBoxes AS s
+        JOIN xxx ON s.OwnerId = xxx.badId
+        SET s.OwnerId = xxx.goodId;
+    ```
+    If that's the case, you have 2 options:
+    - update your server
+    - replace the above with
+    ```sql
+    UPDATE sb_SandBoxes AS s
+    JOIN (
+        SELECT 
+            MAX(OwnerId) AS badId,
+            MIN(OwnerId) AS goodId
+        FROM sb_Owners
+        GROUP BY Owner, OwnerGroup, VO
+        HAVING COUNT(*) > 1
+    ) AS xxx
+    ON s.OwnerId = xxx.badId
+    SET s.OwnerId = xxx.goodId;
+    ```
 - [ ] update Accounting DB: you will have several tables for which the name has to be altered. The following selection will print out the SQL command that you will need to issue to have things done (beware to replace "DIRAC-Certification" with the name of your setup).
 
 ```sql
