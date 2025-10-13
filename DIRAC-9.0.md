@@ -127,7 +127,6 @@ Only **after** the above is completed, you can issue:
 DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 ```
 (again, replace `'DIRAC-Certification%'` with the name of your setup).
-- [ ] install service Monitoring/WebApp
 - [ ] remove agent Framework/CAUpdateAgent
 - [ ] remove agent WorkloadManagement/CloudDirector
 - [ ] remove service WorkloadManagement/VirtualMachineManager
@@ -136,6 +135,7 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
 - [ ] convert the local cfg file to "NoSetup" (`/opt/dirac/etc/dirac.cfg`) (use the puppet update previously configured, if needed)
 - [ ] convert the Operations part of CS to "NoSetup" by running https://github.com/DIRACGrid/DIRAC/pull/7218/files (or do by hand if you know what you are doing)
 - [ ] install DIRAC v9 (usual procedure)
+- [ ] install service Monitoring/WebApp
 - [ ] the OpenSearch indexes used for jobs parameters changed name (e.g. from "lhcb-production_elasticjobparameters_index_1014.0m" to "job_parameters_lhcb_1014m" -- this name is configurable, what is given is the standard naming). Update the name of the old indexes accordingly.
 - [ ] the OpenSearch indexes used for WMSHistory have an added "VO" field.
 
