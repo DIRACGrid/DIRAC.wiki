@@ -58,6 +58,7 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
     - First, check the [gubbins extension](https://github.com/DIRACGrid/diracx-web/tree/main/packages/extensions)
     - [lhcbdiracx-web](https://gitlab.cern.ch/lhcb-dirac/lhcbdiracx-web) as "real" example
 - [ ] Satisfy the [minimal requirements for running DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/minimal-requirements/)
+- [ ] Add in CS a `DiracX` section. Inside, for the moment add only the option `DisabledVOs`. The value of this option is a list of all the Virtual Organizations that your DIRAC installation supports. This list will be reduced and possibly completely removed after the DiracX full installation (more info [here](https://diracx.diracgrid.org/en/latest/admin/how-to/install/register-a-vo/))
 - [ ] deploy (vo)DiracX(-web) by following [the instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/install/)
 - [ ] You can add the **Pilot command `RegisterPilot`** in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
 - [ ] make sure that the Hosts running TransformationSystem Agents have the `ProductionManagement` property.
