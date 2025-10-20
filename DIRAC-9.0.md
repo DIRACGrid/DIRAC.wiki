@@ -63,6 +63,7 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 - [ ] You can add the **Pilot command `RegisterPilot`** in the list of commands run by the Pilot (this is already the default, and it only applies if you were previously running with a non-default list of commands)
 - [ ] make sure that the Hosts running TransformationSystem Agents have the `ProductionManagement` property.
 The same is true for a shifterProxy and groups that are used for Transformations
+- [ ] If you have been previously using the "Elastic Job Parameters DB" (see [v8 doc here](https://dirac.diracgrid.org/en/rel-v8r0/AdministratorGuide/Systems/WorkloadManagement/architecture.html#databases), by setting `/Operations/<Defaults|setup>/Services/JobMonitoring/useESForJobParametersFlag=True`) then copy the section `Systems/<instance>/WorkloadManagement/Databases/ElasticJobParametersDB` to `Systems/<instance>/WorkloadManagement/Databases/JobParametersDB`.
 
 ## the day before the update
 - [ ] Install the latest DIRAC v8
@@ -77,7 +78,6 @@ The same is true for a shifterProxy and groups that are used for Transformations
 - [ ] stop all DIRAC components (agents, services, executors) with the exception of:
     - `Configuration/Server` Services
     - `Framework/SystemAdministrator` (of these, there will be one per server)
-- [ ] Make sure that you are [synchronizing the CS to DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/convert-cs/)
 - [ ] update DBs with the following:
 ```sql
 GRANT CREATE TEMPORARY TABLES ON *.* TO 'Dirac'@'%';
@@ -164,8 +164,10 @@ DELETE FROM `ac_catalog_Types` where name LIKE 'DIRAC-Certification%'
     - [ ] and add CS option `/DIRAC/NoSetup = True` for backward compatibility
 - [ ] convert the local cfg file to "NoSetup" (`/opt/dirac/etc/dirac.cfg`) (use the puppet update previously configured, if needed)
 - [ ] convert the Operations part of CS to "NoSetup" by running https://github.com/DIRACGrid/DIRAC/pull/7218/files (or do by hand if you know what you are doing)
+- [ ] Make sure that you can, and actually are [synchronizing the CS to DiracX](https://diracx.diracgrid.org/en/latest/admin/how-to/install/convert-cs/)
 - [ ] install DIRAC v9 (usual procedure)
 - [ ] install service Monitoring/WebApp
+- [ ] if existing, remove the section `Systems/WorkloadManagement/Databases/ElasticJobParametersDB`
 - [ ] the OpenSearch indexes used for jobs parameters changed name (e.g. from "lhcb-production_elasticjobparameters_index_1014.0m" to "job_parameters_lhcb_1014m" -- this name is configurable, what is given is the standard naming). Update the name of the old indexes accordingly.
 - [ ] the OpenSearch indexes used for WMSHistory have an added "VO" field.
 
