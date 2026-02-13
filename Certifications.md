@@ -21,21 +21,3 @@ You need to follow [this](https://configtraining.web.cern.ch/configtraining/intr
 
 **VOs**: dteam, gridpp
 
-
-
-## OAuth certification hackathons
-
-**box**: lbcertifdiracoauth.cern.ch [monitoring](https://monit-grafana.cern.ch/d/000000116/host-metrics?orgId=1&var-environment=All&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifoauth&var-hostname=lbcertifdiracoauth.cern.ch&var-availability_zone=All&var-rp=one_week&var-bin=$__auto_interval_bin)
-* CC7
-* hostgroup: volhcb/dirac/diraccertifoauth
-* puppet conf: https://judy.cern.ch/hosts/lbcertifdiracoauth.cern.ch
-
-**MySQL**: dbod-oauthcertif.cern.ch:5502 [monitoring](https://dbod.web.cern.ch/#/pages/instance/oauthcertif)
-
-**ES**: no (but es-lhcb-dirac7.cern.ch could possibly be used, but not for logs aggregation) 
-
-**MQ**: no
-
-**installed**: DIRAC + WebApp
-
-**Setup**: 
