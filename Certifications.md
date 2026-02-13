@@ -3,7 +3,7 @@
 
 You need to follow [this](https://configtraining.web.cern.ch/configtraining/introduction/permissions.html) to have access
 
-## Regular certification hackathons (VOMS)
+## DIRAC and DiracX certifications through a test Grid setup
 
 **box**: lbcertifdirac70.cern.ch [monitoring](https://monit-grafana.cern.ch/d/000000116/host-metrics?orgId=1&var-environment=All&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifmaster&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifoauth&var-hostname=lbcertifdirac70.cern.ch&var-availability_zone=All&var-rp=one_week&var-bin=$__auto_interval_bin)
 * CC7
