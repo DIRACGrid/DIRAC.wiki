@@ -48,3 +48,20 @@ The setup is there to allow developers to test pull requests before merging them
 - Drop a message in https://mattermost.web.cern.ch/diracx/channels/developments-and-certifications about it.
 - Find instructions on how to run the tests in the cards at https://github.com/orgs/DIRACGrid/projects/9. For example follow https://github.com/orgs/DIRACGrid/projects/9?pane=issue&itemId=55571614 for submitting user jobs.
 - When you are done, notify again the mattermost channel.
+
+#### How to install non-released versions of Dirac/X/web whatever
+
+- DIRAC:
+  - general [instructions](https://dirac.diracgrid.org/en/latest/AdministratorGuide/HowTo/SystemAdministratorInterface.html)
+
+- WebAppDIRAC:
+  - general [instructions](https://dirac.diracgrid.org/en/integration/DeveloperGuide/WebAppDIRAC/InstallWebAppDIRAC/index.html)
+
+- Pilot branch:
+  - Set pilotRepoBranch as explained [here](https://dirac.diracgrid.org/en/integration/AdministratorGuide/Systems/WorkloadManagement/Pilots/Pilots3.html#pilots-bootstrapping)
+
+- DIRAC branch installed by the Pilot:
+  - general [instructions](https://dirac.diracgrid.org/en/integration/AdministratorGuide/Systems/WorkloadManagement/Pilots/index.html#debugging)
+
+- For DiracX and diracx-web
+  - general [instructions](https://diracx.diracgrid.org/en/latest/admin/how-to/debugging/)
