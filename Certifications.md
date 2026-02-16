@@ -9,7 +9,7 @@ The setup is there to allow developers to test pull requests before merging them
 
 ## Setup
 
-TLDR: DIRAC is installed in a el9 machine, DiracX runs on k8, all DBs provided by CERN
+**TLDR**: DIRAC is installed in a el9 machine, DiracX runs on k8, all DBs provided by CERN
 
 #### MySQL (maintaned by CERN [dbod service](https://dbod-user-guide.web.cern.ch) : https://dbod.web.cern.ch/pages/instance/dcertif)
 - host: dbod-dcertif.cern.ch:5501
@@ -30,9 +30,12 @@ TLDR: DIRAC is installed in a el9 machine, DiracX runs on k8, all DBs provided b
   - gridpp (https://iam-preprod.grid.hep.ph.ic.ac.uk/)
   - diracx_admin (for diracx)
 - webapp: https://lbcertifdirac70.cern.ch/DIRAC/
+- openstack provided: https://openstack.cern.ch/project/e4b4a7e3-fcf5-4734-960e-e03b5f2cfcc6/
 - host [monitoring](https://monit-grafana.cern.ch/d/bf5zhkbhdssg0b/host-metrics?orgId=46&var-environment=All&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifmaster&var-hostname=lbcertifdirac70.cern.ch&var-availability_zone=All&var-rp=one_week&var-bin=$__auto_interval_bin)
 - Managed via puppet (hostgroup: volhcb/dirac/diraccertifmaster), for which you need to follow [this](https://configtraining.web.cern.ch/configtraining/introduction/permissions.html) to have access:
   - puppet module: https://gitlab.cern.ch/ai/it-puppet-module-dirac
   - puppet hostgroup conf: https://gitlab.cern.ch/ai/it-puppet-hostgroup-volhcb
 
 
+#### DiracX deployment (hosted at [CERN openshift](https://paas.cern.ch/k8s/cluster/projects/diracx-cert))
+- hosted a
