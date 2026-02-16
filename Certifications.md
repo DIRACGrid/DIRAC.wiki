@@ -38,4 +38,5 @@ The setup is there to allow developers to test pull requests before merging them
 
 
 #### DiracX deployment (hosted at [CERN openshift](https://paas.cern.ch/k8s/cluster/projects/diracx-cert))
-- https://diracx-cert.app.cern.ch/
+- url: https://diracx-cert.app.cern.ch/
+- APIs docs: https://diracx-cert.app.cern.ch/api/docs
