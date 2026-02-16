@@ -7,6 +7,18 @@ We maintain a "real life" "certification" setup where allowed team members can i
 
 The setup is there to allow developers to test pull requests before merging them. This document summarizes how the setup is made, and how to use it.
 
+## Setup
+
+TLDR: DIRAC is installed in a el9 machine, DiracX runs on k8, all DBs provided by CERN
+
+### MySQL: 
+host: dbod-dcertif.cern.ch:5501 
+host monitoring: https://dbod.web.cern.ch/instance.zul?instance=dcertif
+
+**ES**:  https://es-dirac-certification.cern.ch/ (includes logs and wmshistory dashboards) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-dirac-certification1-settings)
+
+**MQ**: 
+
 
 * puppet module: https://gitlab.cern.ch/ai/it-puppet-module-dirac
 * puppet hostgroup conf: https://gitlab.cern.ch/ai/it-puppet-hostgroup-volhcb
@@ -17,11 +29,7 @@ You need to follow [this](https://configtraining.web.cern.ch/configtraining/intr
 * CC7
 * hostgroup: volhcb/dirac/diraccertifmaster
 
-**MySQL**: dbod-dcertif.cern.ch:5501 [monitoring](https://dbod.web.cern.ch/instance.zul?instance=dcertif)
 
-**ES**:  https://es-dirac-certification.cern.ch/ (includes logs and wmshistory dashboards) [conf](https://gitlab.cern.ch/it-elasticsearch-project/endpoint-dirac-certification1-settings)
-
-**MQ**: 
 
 **installed**: DIRAC + WebApp
 
