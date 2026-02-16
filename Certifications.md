@@ -12,13 +12,13 @@ The setup is there to allow developers to test pull requests before merging them
 TLDR: DIRAC is installed in a el9 machine, DiracX runs on k8, all DBs provided by CERN
 
 #### MySQL
-host: dbod-dcertif.cern.ch:5501 
-instance monitoring: https://monit-grafana.cern.ch/d/lOvHqqiIk/mysql-monitoring?orgId=75&var-instance=dcertif&var-server=dbod-gc007.cern.ch
+- host: dbod-dcertif.cern.ch:5501 
+- instance [monitoring](https://monit-grafana.cern.ch/d/lOvHqqiIk/mysql-monitoring?orgId=75&var-instance=dcertif&var-server=dbod-gc007.cern.ch)
 
 #### OpenSearch
-host: os-dirac-certification.cern.ch/os
-webapp: https://os-dirac-certification.cern.ch/dashboards/app/home#/
-monitoring: https://monit-grafana.cern.ch/d/c3b868f4-99a3-4a0b-98e1-af5c8bd6a291/cluster-metrics?orgId=43&var-datasource=fc720e8f-e24b-484f-b10a-29b3ccaee2c4&var-cluster=dirac-certification1&var-node=All&var-bundle=prod2&var-breaker=All
+- host: os-dirac-certification.cern.ch/os
+- webapp: https://os-dirac-certification.cern.ch/dashboards/app/home#/
+- instance [monitoring](https://monit-grafana.cern.ch/d/c3b868f4-99a3-4a0b-98e1-af5c8bd6a291/cluster-metrics?orgId=43&var-datasource=fc720e8f-e24b-484f-b10a-29b3ccaee2c4&var-cluster=dirac-certification1&var-node=All&var-bundle=prod2&var-breaker=All)
 
 
 **MQ**: 
