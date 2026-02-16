@@ -1,4 +1,4 @@
-# DIRAC and DiracX certifications through a test Grid setup
+# DIRAC and DiracX "certifications" setup
 
 We maintain a "real life" "certification" setup where allowed team members can interact with the Grid. This allows to exercise and test all aspects of a DIRAC/DiracX setup, including:
 - jobs and pilots submission
