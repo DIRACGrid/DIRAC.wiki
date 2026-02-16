@@ -40,3 +40,11 @@ The setup is there to allow developers to test pull requests before merging them
 #### DiracX deployment (hosted at [CERN openshift](https://paas.cern.ch/k8s/cluster/projects/diracx-cert))
 - url: https://diracx-cert.app.cern.ch/
 - APIs docs: https://diracx-cert.app.cern.ch/api/docs
+
+
+## How to use the setup
+- Be a member of either dteam or gridpp VO. Then ask @fstagni or @aldbr to allow you in.
+- Install the version of the software that you want to test (see below for detailed instructions).
+- Drop a message in https://mattermost.web.cern.ch/diracx/channels/developments-and-certifications about it.
+- Find instructions on how to run the tests in the cards at https://github.com/orgs/DIRACGrid/projects/9. For example follow https://github.com/orgs/DIRACGrid/projects/9?pane=issue&itemId=55571614 for submitting user jobs.
+- When you are done, notify again the mattermost channel.
