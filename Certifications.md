@@ -20,24 +20,19 @@ TLDR: DIRAC is installed in a el9 machine, DiracX runs on k8, all DBs provided b
 - webapp: https://os-dirac-certification.cern.ch/dashboards/app/home#/
 - instance [monitoring](https://monit-grafana.cern.ch/d/c3b868f4-99a3-4a0b-98e1-af5c8bd6a291/cluster-metrics?orgId=43&var-datasource=fc720e8f-e24b-484f-b10a-29b3ccaee2c4&var-cluster=dirac-certification1&var-node=All&var-bundle=prod2&var-breaker=All)
 
+#### MQ
+- host: 
 
-**MQ**: 
+#### DIRAC deployment
+- host: lbcertifdirac70.cern.ch (hosting all DIRAC services, including WebAppDIRAC)
+- VOs: 
+  - dteam (dteam-auth.cern.ch)
+  - gridpp (https://iam-preprod.grid.hep.ph.ic.ac.uk/)
+  - diracx_admin (for diracx)
+- webapp: https://lbcertifdirac70.cern.ch/DIRAC/
+- host [monitoring](https://monit-grafana.cern.ch/d/bf5zhkbhdssg0b/host-metrics?orgId=46&var-environment=All&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifmaster&var-hostname=lbcertifdirac70.cern.ch&var-availability_zone=All&var-rp=one_week&var-bin=$__auto_interval_bin)
+- Managed via puppet (hostgroup: volhcb/dirac/diraccertifmaster), for which you need to follow [this](https://configtraining.web.cern.ch/configtraining/introduction/permissions.html) to have access:
+  - puppet module: https://gitlab.cern.ch/ai/it-puppet-module-dirac
+  - puppet hostgroup conf: https://gitlab.cern.ch/ai/it-puppet-hostgroup-volhcb
 
-
-* puppet module: https://gitlab.cern.ch/ai/it-puppet-module-dirac
-* puppet hostgroup conf: https://gitlab.cern.ch/ai/it-puppet-hostgroup-volhcb
-
-You need to follow [this](https://configtraining.web.cern.ch/configtraining/introduction/permissions.html) to have access
-
-**box**: lbcertifdirac70.cern.ch [monitoring](https://monit-grafana.cern.ch/d/000000116/host-metrics?orgId=1&var-environment=All&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifmaster&var-hostgroup=volhcb%2Fdirac%2Fdiraccertifoauth&var-hostname=lbcertifdirac70.cern.ch&var-availability_zone=All&var-rp=one_week&var-bin=$__auto_interval_bin)
-* CC7
-* hostgroup: volhcb/dirac/diraccertifmaster
-
-
-
-**installed**: DIRAC + WebApp
-
-**Setup**: DIRAC-Certification
-
-**VOs**: dteam, gridpp
 
