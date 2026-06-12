@@ -5,6 +5,8 @@ DIRAC v9.1 is ...
 
 # Specific notes on DIRAC v9
 
+Time management has been fixed ([a83fa25](https://github.com/DIRACGrid/DIRAC/commit/a83fa25d4a21c90a3811fce5425bd508034bfc58)). Please double check your `CPUTime` values in your JDLs (expressed in DB12.seconds) as well as in your CEs configuration (expressed in minutes) as you might get payloads running out of time if they are not correct.
+
 Migration from v9.0 to v9.1
 ===
 ### skeleton document for migration
