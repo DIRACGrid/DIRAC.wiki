@@ -87,3 +87,12 @@ CREATE TABLE `PilotsHistorySummary` (
 
 ## Later:
 
+# RMS
+
+Following #8714 a new index needs to be added to the `RequestDB`
+
+```sql
+CREATE INDEX idx_request_status_notbefore_lastupdate ON Request (Status, NotBefore, LastUpdate) ALGORITHM=INPLACE LOCK=NONE;
+```
+
+
