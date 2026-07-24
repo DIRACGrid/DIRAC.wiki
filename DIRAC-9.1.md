@@ -70,7 +70,7 @@ CREATE TABLE `PilotsHistorySummary` (
   `PilotCount` INT,
   PRIMARY KEY (`GridSite`,`ComputingElement`,`GridType`,`Status`, `VO`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
+```
 - [ ] update DBs with following SQL statements: https://gist.github.com/fstagni/6ecafad305ad83fcc94b163ca853ed73
 
 ## Restart phase
