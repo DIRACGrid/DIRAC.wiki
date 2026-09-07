@@ -19,3 +19,14 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 
 ## the day before the update
 - [ ] Install the latest DIRAC v9.0
+
+
+
+# RMS
+
+Following #8714 a new index needs to be added to the `RequestDB`
+
+```sql
+CREATE INDEX idx_request_status_notbefore_lastupdate ON Request (Status, NotBefore, LastUpdate) ALGORITHM=INPLACE LOCK=NONE;
+```
+
