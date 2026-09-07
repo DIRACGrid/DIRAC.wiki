@@ -20,14 +20,20 @@ Migration from v9.0 to v9.1
 
 from #8473:
 ```sql
-USE ResourceManagementDB; DROP TABLE AccountingCache;
+USE ResourceManagementDB;
+DROP TABLE AccountingCache;
 ```
 
 from #8642 and #8643, #8446:
 
 ```sql
-USE JobDB; ALTER TABLE `Jobs` ADD INDEX `JobName` (`JobName`), ALGORITHM=INPLACE, LOCK=NONE;
-USE PilotAgentsDB; ALTER Table `PilotAgents` ADD INDEX `idx_dest_queue_status` (`DestinationSite`,`Queue`,`Status`), ALGORITHM=INPLACE, LOCK=NONE;
+USE JobDB;
+ALTER TABLE `Jobs` ADD INDEX `JobName` (`JobName`), ALGORITHM=INPLACE, LOCK=NONE;
+
+USE PilotAgentsDB;
+ALTER Table `PilotAgents` ADD INDEX `idx_dest_queue_status` (`DestinationSite`,`Queue`,`Status`), ALGORITHM=INPLACE, LOCK=NONE;
+
+USE TaskQueueDB;
 ALTER TABLE tq_TQToBannedSites ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
 ALTER TABLE tq_TQToGridCEs ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
 ALTER TABLE tq_TQToGridMiddlewares ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
@@ -35,12 +41,17 @@ ALTER TABLE tq_TQToJobTypes ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
 ALTER TABLE tq_TQToPlatforms ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
 ALTER TABLE tq_TQToSites ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
 ALTER TABLE tq_TQToTags ADD PRIMARY KEY (TQId, Value), DROP INDEX TaskIndex;
-USE ResourceStatusDB; DROP TABLE `NodeHistory`; DROP TABLE `NodeLog`; DROP TABLE `NodeStatus`;
+
+USE ResourceStatusDB;
+DROP TABLE `NodeHistory`;
+DROP TABLE `NodeLog`;
+DROP TABLE `NodeStatus`;
 ```
 
 from #8714:
 
 ```sql
+USE ReqDB;
 CREATE INDEX idx_request_status_notbefore_lastupdate ON Request (Status, NotBefore, LastUpdate) ALGORITHM=INPLACE LOCK=NONE;
 ```
 
@@ -56,6 +67,12 @@ What follows is a skeleton of migration. We suggest to copy/paste/edit what is b
 ### Things that have to be done in v9.0, before you even start considering a migration
 - [ ] Update to the latest v9.0.X release
 
-## the day before the update
-- [ ] 
+### the day before the update
+- [ ] Partial drain
+
+### deep downtime
+- [ ] stop services
+- [ ] update the databases (instructions above)
+- [ ] update the version
+- [ ] restart everything
 
