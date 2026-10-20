@@ -55,6 +55,16 @@ USE ReqDB;
 CREATE INDEX idx_request_status_notbefore_lastupdate ON Request (Status, NotBefore, LastUpdate) ALGORITHM=INPLACE LOCK=NONE;
 ```
 
+from #8842:
+
+```sql
+USE FileCatalogDB;
+ALTER TABLE FC_Replicas MODIFY COLUMN RepID BIGINT NOT NULL AUTO_INCREMENT, ALGORITHM=COPY;
+ALTER TABLE FC_ReplicaInfo MODIFY COLUMN RepID BIGINT NOT NULL AUTO_INCREMENT, ALGORITHM=COPY;
+```
+
+Note that data-type changes are not eligible for `INPLACE`/`INSTANT`, so `ALGORITHM=COPY` rebuilds the table and blocks concurrent DML for its duration. On very large `FC_Replicas` tables consider using `pt-online-schema-change` or `gh-ost` instead.
+
 ## CS changes
 
 - Remove CS entry `/Operations/<>/ResourceStatus/StatusTypes`
