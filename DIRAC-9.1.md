@@ -68,6 +68,8 @@ Note that data-type changes are not eligible for `INPLACE`/`INSTANT`, so `ALGORI
 ## CS changes
 
 - Remove CS entry `/Operations/<>/ResourceStatus/StatusTypes`
+- from #8520
+  - for users of advanced RSS policies: the configuration is only partially backward compatible. The incompatibility is that the old policy type names (DTOngoing, DTScheduled*, FreeDiskSpaceTB/GB/MB, PropagationPolicy) were consolidated into Downtime, FreeDiskSpace and Propagation. Existing CS sections referencing the old names are silently skipped, so affected deployments must rename those sections/types and move hours/unit into the new args. Additionally, two default behaviors change with no CS change: the FreeDiskSpace policy now also applies fraction thresholds (1% Banned / 5% Degraded), so large SEs may flip to Degraded.
 
 # Skeleton document for migration
 
