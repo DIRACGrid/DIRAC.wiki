@@ -19,13 +19,13 @@ Migration from v9.0 to v9.1
 
 ## Database changes
 
-from #8473:
+from [#8473](https://github.com/DIRACGrid/DIRAC/pull/8473):
 ```sql
 USE ResourceManagementDB;
 DROP TABLE AccountingCache;
 ```
 
-from #8642 and #8643, #8446:
+from [#8642](https://github.com/DIRACGrid/DIRAC/pull/8642) and [#8643](https://github.com/DIRACGrid/DIRAC/pull/8643), [#8446](https://github.com/DIRACGrid/DIRAC/pull/8446):
 
 ```sql
 USE JobDB;
@@ -49,14 +49,14 @@ DROP TABLE `NodeLog`;
 DROP TABLE `NodeStatus`;
 ```
 
-from #8714:
+from [#8714](https://github.com/DIRACGrid/DIRAC/pull/8714):
 
 ```sql
 USE ReqDB;
 CREATE INDEX idx_request_status_notbefore_lastupdate ON Request (Status, NotBefore, LastUpdate) ALGORITHM=INPLACE LOCK=NONE;
 ```
 
-from #8842:
+from [#8842](https://github.com/DIRACGrid/DIRAC/pull/8842):
 
 ```sql
 USE FileCatalogDB;
@@ -66,7 +66,7 @@ ALTER TABLE FC_ReplicaInfo MODIFY COLUMN RepID BIGINT NOT NULL AUTO_INCREMENT, A
 
 Note that data-type changes are not eligible for `INPLACE`/`INSTANT`, so `ALGORITHM=COPY` rebuilds the table and blocks concurrent DML for its duration. On very large `FC_Replicas` tables consider using `pt-online-schema-change` or `gh-ost` instead.
 
-from #8854 (following the removal of TornadoREST and AuthHandler in #8816):
+from [#8854](https://github.com/DIRACGrid/DIRAC/pull/8854) (following the removal of TornadoREST and AuthHandler in [#8816](https://github.com/DIRACGrid/DIRAC/pull/8816)):
 
 ```sql
 DROP DATABASE AuthDB;
@@ -77,7 +77,7 @@ Sites that ran the old `AuthHandler` (or `AuthServer`) can drop the `AuthDB` dat
 ## CS changes
 
 - Remove CS entry `/Operations/<>/ResourceStatus/StatusTypes`
-- from #8520
+- from [#8520](https://github.com/DIRACGrid/DIRAC/pull/8520)
   - for users of advanced RSS policies: the configuration is only partially backward compatible. The incompatibility is that the old policy type names (DTOngoing, DTScheduled*, FreeDiskSpaceTB/GB/MB, PropagationPolicy) were consolidated into Downtime, FreeDiskSpace and Propagation. Existing CS sections referencing the old names are silently skipped, so affected deployments must rename those sections/types and move hours/unit into the new args. Additionally, two default behaviors change with no CS change: the FreeDiskSpace policy now also applies fraction thresholds (1% Banned / 5% Degraded), so large SEs may flip to Degraded.
 
 # Skeleton document for migration
