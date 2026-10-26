@@ -25,11 +25,6 @@ USE ResourceManagementDB;
 DROP TABLE AccountingCache;
 ```
 
-from #8854:
-```sql
-DROP DATABASE AuthDB;
-```
-
 from #8642 and #8643, #8446:
 
 ```sql
