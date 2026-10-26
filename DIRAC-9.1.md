@@ -6,6 +6,7 @@ DIRAC v9.1 main features include:
 - possibility to specify a global index prefix for OpenSearch indices
 - added DiracTime utility
 - RSS simplifications
+- removed TornadoREST and AuthHandler ([#8816](https://github.com/DIRACGrid/DIRAC/pull/8816)), followed by the removal of the unused legacy AuthServer, its OAuth2 grants and AuthDB ([#8854](https://github.com/DIRACGrid/DIRAC/pull/8854)): this OAuth functionality is provided by DiracX and never found a usage in DIRAC
 - security and performance improvements
 
 Time management within allocations has been fixed ([a83fa25](https://github.com/DIRACGrid/DIRAC/commit/a83fa25d4a21c90a3811fce5425bd508034bfc58)). Please double check your `CPUTime` values in your JDLs (expressed in DB12.seconds) as well as in your CEs configuration (expressed in minutes) as you might get payloads running out of time if they are not correct.
@@ -64,6 +65,14 @@ ALTER TABLE FC_ReplicaInfo MODIFY COLUMN RepID BIGINT NOT NULL AUTO_INCREMENT, A
 ```
 
 Note that data-type changes are not eligible for `INPLACE`/`INSTANT`, so `ALGORITHM=COPY` rebuilds the table and blocks concurrent DML for its duration. On very large `FC_Replicas` tables consider using `pt-online-schema-change` or `gh-ost` instead.
+
+from #8854 (following the removal of TornadoREST and AuthHandler in #8816):
+
+```sql
+DROP DATABASE AuthDB;
+```
+
+Sites that ran the old `AuthHandler` (or `AuthServer`) can drop the `AuthDB` database. If you never ran these services, there is nothing to do.
 
 ## CS changes
 
