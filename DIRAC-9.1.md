@@ -29,7 +29,7 @@ ALTER TABLE SpaceTokenOccupancyCache DROP COLUMN endpoint;
 If the last command fails follow this manual fix:
 
 1. Check what's duplicated:
-```
+```sql
 SELECT Token, COUNT(*) AS n, GROUP_CONCAT(Endpoint)
 FROM SpaceTokenOccupancyCache
 GROUP BY Token
@@ -37,14 +37,14 @@ HAVING n > 1;
 ```
 2. Stop the CacheFeederAgent (and any ResourceManagement service) to avoid writes during the migration — the table is small, so this takes seconds.
 3. Deduplicate — keep only the most recent row per Token:
-```
+```sql
 DELETE t1 FROM SpaceTokenOccupancyCache AS t1
 JOIN SpaceTokenOccupancyCache AS t2
   ON t1.Token = t2.Token
  AND (t1.LastCheckTime, t1.Endpoint) < (t2.LastCheckTime, t2.Endpoint);
 ```
 4. Now drop the column:
-```
+```sql
 ALTER TABLE SpaceTokenOccupancyCache DROP COLUMN Endpoint;
 ```
 5. Restart the agent/service.
